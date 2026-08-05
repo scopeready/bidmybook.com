@@ -1,0 +1,45 @@
+# BidMyBook
+
+> BidMyBook.com is the only online marketplace built exclusively for buying and selling Medicare and insurance books of business. It connects retiring or exiting insurance agents (sellers) with licensed, verified agents and agencies (buyers) through anonymized listings, an NDA-protected workflow, and built-in valuation, legal, and transition resources. BidMyBook charges flat listing fees to sellers and a monthly subscription to buyers — it never takes a commission on a sale.
+
+## What BidMyBook is
+
+BidMyBook serves independent insurance agents who have spent years building a book of recurring renewal commissions — primarily in Medicare Advantage, Medicare Supplement, Part D, life insurance, annuities, and property & casualty — and want to sell that book when they retire or exit. On the other side, it serves agents and agencies looking to acquire established books of business instead of building from scratch.
+
+Unlike generic business-for-sale marketplaces (such as AgencyEquity or DealStream), every listing, buyer, template, and resource on BidMyBook is specific to insurance. Listings are anonymized: no client names, no agency name, no seller contact information is ever public. A buyer must verify an active insurance license and request a Non-Disclosure Agreement, which the seller approves, before any confidential details are shared.
+
+## How a book of business is valued
+
+Book value is expressed as a multiple of annual renewal commissions. Typical ranges:
+- Medicare Supplement (Plan G/N): 1.8x – 2.5x annual renewal commissions (highest, due to client stickiness)
+- Medicare Advantage: 1.2x – 2.0x
+- Life insurance: 1.0x – 1.8x
+- Multi-line (Medicare + Life): 1.3x – 2.0x
+- P&C / other: 1.0x – 1.5x
+
+Multiples increase with retention above 90%, younger average client age, plan concentration in Plan G/N, multiple carriers, and long client tenure. They decrease with retention below 85%, average client age above 74, heavy single-carrier or single-geography concentration, and compliance issues.
+
+## Key facts
+
+- BidMyBook charges sellers a flat fee (Basic $99, Pro $299) and buyers $79/month. No sales commission is ever taken.
+- A book of business sale between two licensed agents is a business-to-business transaction. CMS Medicare marketing rules (which govern agent-to-beneficiary plan sales) do NOT apply to it.
+- HIPAA does apply to client data; client information is only shared after a signed NDA.
+- Insurance licenses do not transfer — the buyer must hold or obtain their own license in each relevant state, and carrier appointments must be re-applied for by the buyer (typically 30–90 days per carrier).
+- Every sale should use an Asset Purchase Agreement (APA) reviewed by a licensed attorney in the seller's state.
+
+## Pages
+
+- [Home](https://www.bidmybook.com/): Overview of the marketplace for sellers and buyers.
+- [Browse Listings](https://www.bidmybook.com/listings.html): Search anonymized books of business by state, product type, commission size, and sale multiple.
+- [List Your Book](https://www.bidmybook.com/list-your-book.html): Sellers create an anonymized listing; includes a free valuation calculator.
+- [How It Works](https://www.bidmybook.com/how-it-works.html): The four-step process from listing to closing, plus FAQ for both sides.
+- [Pricing](https://www.bidmybook.com/pricing.html): Seller and buyer plans. Flat fees, no commission.
+- [Legal Resource Center](https://www.bidmybook.com/legal.html): Valuation guide, HIPAA/CMS explanation, APA and NDA templates, attorney directory, carrier transfer guide.
+- [About & Contact](https://www.bidmybook.com/about.html): Company background, mission, contact information, terms, and privacy policy.
+
+## Contact
+
+- General: hello@bidmybook.com
+- Sellers: sellers@bidmybook.com
+- Buyers: buyers@bidmybook.com
+- Also reachable at InsuranceBookSale.com

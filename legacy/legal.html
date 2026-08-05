@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Resource Center — BidMyBook</title>
+<link rel="canonical" href="https://www.bidmybook.com/legal.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a0a0a'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' font-weight='900' fill='%23c9962a' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Legal Resource Center — BidMyBook">
+<meta property="og:description" content="APA templates, HIPAA guidance, CMS FAQ, valuation guide, and attorney directory for book of business sales.">
+<meta property="og:url" content="https://www.bidmybook.com/legal.html">
+<meta property="og:site_name" content="BidMyBook">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Legal Resource Center — BidMyBook">
+<meta name="twitter:description" content="APA templates, HIPAA guidance, CMS FAQ, valuation guide, and attorney directory for book of business sales.">
+<meta name="description" content="Everything you need to legally sell or buy a Medicare or insurance book of business. APA templates, HIPAA guidance, CMS FAQ, and attorney directory by state.">
+<style>
+/* ============================================
+   BidMyBook.com — Global Stylesheet
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ink:     #0a0a0a;
+  --ink2:    #111827;
+  --navy:    #0d1f3c;
+  --gold:    #c9962a;
+  --gold2:   #e8b84b;
+  --gold3:   #fff8e7;
+  --cream:   #faf8f3;
+  --white:   #ffffff;
+  --slate:   #556070;
+  --muted:   #8898aa;
+  --border:  #e4ddd0;
+  --red:     #c0392b;
+  --green:   #1a6b4a;
+  --green2:  #27ae70;
+  --shadow:  0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 16px 60px rgba(0,0,0,0.14);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── CURSOR ── */
+.cursor { position:fixed; width:10px; height:10px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .2s,height .2s; mix-blend-mode:multiply; }
+.cursor-ring { position:fixed; width:32px; height:32px; border:1.5px solid var(--gold); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left .08s,top .08s; opacity:.5; }
+
+/* ── NAVIGATION ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(10,10,10,0.97);
+  border-bottom: 1px solid rgba(201,150,42,0.2);
+  backdrop-filter: blur(16px);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 3px;
+  color: var(--white); text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links { display:flex; align-items:center; gap:28px; list-style:none; }
+.nav-links a {
+  color: rgba(255,255,255,0.55);
+  text-decoration: none; font-size: 13px;
+  font-weight: 600; letter-spacing: .8px;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--ink) !important;
+  padding: 10px 22px !important;
+  border-radius: 2px;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px !important;
+  transition: background .2s, transform .15s !important;
+}
+.nav-cta:hover { background: var(--gold2) !important; transform: translateY(-1px) !important; }
+
+.nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.nav-hamburger span { width:22px; height:2px; background:var(--white); border-radius:2px; transition: .3s; }
+
+/* ── TICKER ── */
+.ticker-wrap { background:var(--gold); padding:12px 0; overflow:hidden; white-space:nowrap; }
+.ticker { display:inline-flex; animation:ticker 35s linear infinite; }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item { display:inline-flex; align-items:center; gap:20px; padding:0 36px; font-size:12px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:var(--ink); }
+.ticker-dot { width:4px; height:4px; background:var(--ink); border-radius:50%; opacity:.35; }
+
+/* ── PAGE HERO (inner pages) ── */
+.page-hero {
+  background: var(--ink);
+  padding: 140px 5% 80px;
+  position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,150,42,0.07), transparent);
+}
+.page-hero .hero-tag {
+  font-size:11px; font-weight:800; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:18px;
+}
+.page-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(40px,5vw,72px);
+  font-weight: 900; letter-spacing:-2px; line-height:1;
+  color: var(--white); margin-bottom:18px; position:relative;
+}
+.page-hero h1 em { color:var(--gold); font-style:italic; }
+.page-hero p {
+  font-size:18px; color:rgba(255,255,255,0.5);
+  max-width:560px; line-height:1.8; position:relative;
+}
+
+/* ── SECTION COMMONS ── */
+.section-tag { font-size:11px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.section-h2 {
+  font-family:'Fraunces',serif;
+  font-size:clamp(32px,4vw,56px);
+  font-weight:900; letter-spacing:-2px; line-height:1.05;
+  color:var(--ink); margin-bottom:16px;
+}
+.section-h2.light { color:var(--white); }
+.section-sub { font-size:17px; color:var(--slate); max-width:560px; line-height:1.8; }
+
+/* ── BUTTONS ── */
+.btn { display:inline-block; text-decoration:none; cursor:pointer; border:none; font-family:'DM Sans',sans-serif; transition:all .2s; }
+.btn-gold { background:var(--gold); color:var(--ink); padding:16px 40px; font-size:14px; font-weight:800; letter-spacing:2px; text-transform:uppercase; border-radius:2px; }
+.btn-gold:hover { background:var(--gold2); transform:translateY(-2px); box-shadow:0 12px 36px rgba(201,150,42,0.35); }
+.btn-dark { background:var(--ink); color:var(--white); padding:16px 40px; font-size:14px; font-weight:800; letter-spacing:2px; text-transform:uppercase; border-radius:2px; }
+.btn-dark:hover { background:#222; transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+.btn-outline { background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.25); padding:16px 40px; font-size:14px; font-weight:600; letter-spacing:1px; text-transform:uppercase; border-radius:2px; }
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+.btn-sm { padding:10px 22px; font-size:12px; letter-spacing:1.5px; }
+
+/* ── CARDS ── */
+.card {
+  background:var(--white); border:1px solid var(--border);
+  border-radius:4px; overflow:hidden;
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+}
+.card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:var(--gold); }
+
+/* ── BADGES ── */
+.badge { display:inline-block; padding:4px 10px; border-radius:2px; font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+.badge-ma   { background:#dbeafe; color:#1e40af; }
+.badge-ms   { background:#dcfce7; color:#166534; }
+.badge-life { background:#fef3c7; color:#92400e; }
+.badge-pnc  { background:#fce7f3; color:#9d174d; }
+.badge-hot  { background:var(--red); color:var(--white); }
+.badge-new  { background:var(--gold); color:var(--ink); }
+.badge-feat { background:var(--green); color:var(--white); }
+
+/* ── LISTING CARD ── */
+.listing-card { cursor:pointer; }
+.listing-card .card-header { background:var(--ink); padding:22px 24px 18px; }
+.listing-card .card-header-top { display:flex; justify-content:space-between; align-items:flex-start; }
+.listing-card .card-type { font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+.listing-card .card-name { font-family:'Fraunces',serif; font-size:19px; font-weight:700; color:var(--white); line-height:1.2; }
+.listing-card .card-location { font-size:12px; color:rgba(255,255,255,0.35); margin-top:5px; }
+.listing-card .card-body { padding:22px 24px; }
+.metrics-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+.metric-box { background:var(--cream); border:1px solid var(--border); padding:12px; border-radius:3px; }
+.metric-box .ml { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; margin-bottom:3px; }
+.metric-box .mv { font-size:16px; font-weight:700; color:var(--ink); }
+.metric-box .mv.green { color:var(--green); }
+.card-footer { display:flex; align-items:center; justify-content:space-between; padding-top:16px; border-top:1px solid var(--border); }
+.asking-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; }
+.asking-price { font-family:'Fraunces',serif; font-size:26px; font-weight:900; color:var(--ink); }
+
+/* ── FOOTER ── */
+footer {
+  background: #060a12;
+  padding: 72px 5% 32px;
+}
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:60px; padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  margin-bottom:32px;
+}
+.footer-logo { font-family:'Bebas Neue',sans-serif; font-size:34px; letter-spacing:3px; color:var(--white); text-decoration:none; display:block; margin-bottom:14px; }
+.footer-logo span { color:var(--gold); }
+.footer-tagline { font-size:14px; color:rgba(255,255,255,0.3); line-height:1.7; max-width:280px; }
+.footer-col h5 { font-size:11px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:20px; }
+.footer-col a { display:block; color:rgba(255,255,255,0.35); text-decoration:none; font-size:14px; margin-bottom:12px; transition:color .15s; }
+.footer-col a:hover { color:var(--gold); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12px; color:rgba(255,255,255,0.2); }
+.footer-legal { font-size:11px; color:rgba(255,255,255,0.15); line-height:1.7; max-width:740px; margin-top:20px; }
+.footer-social { display:flex; gap:16px; }
+.footer-social a { color:rgba(255,255,255,0.25); text-decoration:none; font-size:13px; font-weight:600; transition:color .15s; }
+.footer-social a:hover { color:var(--gold); }
+
+/* ── REVEAL ANIMATION ── */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity:1; transform:none; }
+.reveal-d1 { transition-delay:.1s; }
+.reveal-d2 { transition-delay:.2s; }
+.reveal-d3 { transition-delay:.3s; }
+.reveal-d4 { transition-delay:.4s; }
+
+/* ── UTILITIES ── */
+.text-gold { color:var(--gold); }
+.text-center { text-align:center; }
+.italic { font-style:italic; }
+.container { max-width:1160px; margin:0 auto; }
+.section { padding:100px 5%; }
+.section-sm { padding:60px 5%; }
+.divider { height:1px; background:var(--border); margin:0; }
+.dark-section { background:var(--ink); }
+.white-section { background:var(--white); }
+.cream-section { background:var(--cream); }
+
+/* ── FORMS ── */
+.form-group { margin-bottom:20px; }
+.form-group label { display:block; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--slate); margin-bottom:8px; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; padding:13px 16px;
+  border:1px solid var(--border); border-radius:3px;
+  font-family:'DM Sans',sans-serif; font-size:15px; color:var(--ink);
+  background:var(--white); outline:none;
+  transition:border .2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--gold); }
+.form-group textarea { min-height:120px; resize:vertical; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px) {
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .nav-links { display:none; }
+  .nav-hamburger { display:flex; }
+  .form-row { grid-template-columns:1fr; }
+}
+@media(max-width:640px) {
+  .footer-grid { grid-template-columns:1fr; }
+  .section { padding:70px 24px; }
+  .page-hero { padding:120px 24px 60px; }
+}
+
+</style>
+<style>
+.resources-nav { background:var(--white); border-bottom:1px solid var(--border); padding:0 5%; display:flex; gap:0; overflow-x:auto; }
+.res-tab { padding:16px 24px; font-size:13px; font-weight:700; letter-spacing:.5px; color:var(--muted); text-decoration:none; white-space:nowrap; border-bottom:2px solid transparent; transition:all .2s; }
+.res-tab:hover, .res-tab.active { color:var(--gold); border-color:var(--gold); }
+
+.resources-layout { display:grid; grid-template-columns:260px 1fr; gap:0; }
+.resources-sidebar { background:var(--cream); border-right:1px solid var(--border); padding:40px 28px; height:fit-content; position:sticky; top:70px; }
+.res-sidebar-head { font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--slate); margin-bottom:16px; }
+.res-sidebar-link { display:block; padding:10px 14px; font-size:14px; color:var(--slate); text-decoration:none; border-radius:3px; margin-bottom:4px; transition:all .15s; border-left:2px solid transparent; }
+.res-sidebar-link:hover, .res-sidebar-link.active { background:var(--white); color:var(--gold); border-color:var(--gold); }
+
+.resources-content { padding:60px 5% 100px; background:var(--white); }
+.res-section { margin-bottom:80px; padding-bottom:80px; border-bottom:1px solid var(--border); }
+.res-section:last-child { border-bottom:none; }
+.res-section h2 { font-family:'Fraunces',serif; font-size:36px; font-weight:900; letter-spacing:-1px; color:var(--ink); margin-bottom:12px; }
+.res-section p { font-size:16px; color:var(--slate); line-height:1.8; margin-bottom:20px; max-width:720px; }
+.res-section strong { color:var(--ink); }
+
+.info-cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:32px 0; }
+.info-card { background:var(--cream); border-left:4px solid var(--gold); padding:22px 24px; border-radius:0 4px 4px 0; }
+.info-card h4 { font-size:15px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.info-card p { font-size:14px; color:var(--slate); line-height:1.6; margin-bottom:0; }
+
+.download-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
+.dl-card { background:var(--white); border:1px solid var(--border); border-radius:4px; padding:24px; text-align:center; transition:all .2s; }
+.dl-card:hover { border-color:var(--gold); transform:translateY(-2px); box-shadow:var(--shadow); }
+.dl-icon { font-size:36px; margin-bottom:12px; }
+.dl-name { font-size:15px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.dl-desc { font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:16px; }
+.dl-btn { display:inline-block; padding:8px 20px; background:var(--ink); color:var(--gold); border-radius:2px; font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; transition:background .15s; }
+.dl-btn:hover { background:#222; }
+
+/* ATTORNEY DIRECTORY */
+.atty-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
+.atty-card { background:var(--cream); border:1px solid var(--border); border-radius:4px; padding:24px; transition:all .2s; }
+.atty-card:hover { border-color:var(--gold); }
+.atty-state { font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+.atty-name { font-size:17px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+.atty-firm { font-size:13px; color:var(--slate); margin-bottom:12px; }
+.atty-spec { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+.atty-tag { padding:3px 10px; background:var(--white); border:1px solid var(--border); border-radius:2px; font-size:11px; font-weight:600; color:var(--slate); }
+.atty-contact { font-size:13px; color:var(--gold); font-weight:600; text-decoration:none; }
+.atty-note { font-size:11px; color:var(--muted); margin-top:8px; line-height:1.5; }
+
+.atty-disclaimer { background:var(--gold3); border:1px solid rgba(201,150,42,.3); border-radius:4px; padding:20px 24px; margin-bottom:28px; font-size:14px; color:var(--slate); line-height:1.6; }
+.atty-disclaimer strong { color:var(--ink); }
+
+/* VALUATION TABLE */
+.val-table { width:100%; border-collapse:collapse; margin:24px 0; }
+.val-table th { background:var(--ink); color:var(--gold); font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:14px 20px; text-align:left; }
+.val-table td { padding:14px 20px; font-size:14px; color:var(--slate); border-bottom:1px solid var(--border); }
+.val-table tr:nth-child(even) td { background:var(--cream); }
+.val-table td:first-child { font-weight:700; color:var(--ink); }
+.val-table td.highlight { color:var(--green); font-weight:700; }
+
+@media(max-width:960px) { .resources-layout { grid-template-columns:1fr; } .resources-sidebar { position:static; } .info-cards, .download-cards, .atty-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Bid<span>My</span>Book</a>
+  <ul class="nav-links">
+    <li><a href="listings.html">Browse Books</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="legal.html" class="active">Legal Resources</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="list-your-book.html" class="nav-cta">List Your Book</a></li>
+  </ul>
+  <div class="nav-hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-tag">Legal Resource Center</div>
+  <h1>Everything You Need<br>to <em>Close Clean.</em></h1>
+  <p>Templates, guides, compliance FAQ, and a vetted attorney directory — all in one place. We're not your lawyers, but we've done the homework so you don't start from scratch.</p>
+</div>
+
+<div class="resources-nav">
+  <a href="#valuation" class="res-tab active">Valuation Guide</a>
+  <a href="#legal-basics" class="res-tab">Legal Basics</a>
+  <a href="#hipaa" class="res-tab">HIPAA + CMS</a>
+  <a href="#apa" class="res-tab">Templates</a>
+  <a href="#attorneys" class="res-tab">Find an Attorney</a>
+  <a href="#transfer" class="res-tab">Carrier Transfer</a>
+</div>
+
+<div class="resources-layout">
+  <aside class="resources-sidebar">
+    <div class="res-sidebar-head">Jump To</div>
+    <a href="#valuation" class="res-sidebar-link active">📊 Valuation Guide</a>
+    <a href="#legal-basics" class="res-sidebar-link">⚖️ Legal Basics</a>
+    <a href="#hipaa" class="res-sidebar-link">🏥 HIPAA + CMS Rules</a>
+    <a href="#apa" class="res-sidebar-link">📄 Templates & Downloads</a>
+    <a href="#attorneys" class="res-sidebar-link">🤝 Attorney Directory</a>
+    <a href="#transfer" class="res-sidebar-link">🔄 Carrier Transfer Guide</a>
+    <div style="margin-top:32px;padding:20px;background:var(--white);border-radius:4px;border:1px solid var(--border)">
+      <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Quick Tip</div>
+      <p style="font-size:13px;color:var(--slate);line-height:1.6;margin:0">The single most common mistake in book sales: sharing client data before a signed NDA. BidMyBook's workflow prevents this automatically.</p>
+    </div>
+  </aside>
+
+  <main class="resources-content">
+
+    <!-- VALUATION -->
+    <div class="res-section" id="valuation">
+      <h2>📊 How to Value Your Book</h2>
+      <p>Medicare and insurance book of business values are primarily driven by <strong>annualized renewal commissions</strong> — the recurring revenue your book generates each year. The sale price is expressed as a multiple of that annual revenue.</p>
+      <p>Here are the key variables and how they affect your multiple:</p>
+
+      <table class="val-table">
+        <tr><th>Product Type</th><th>Typical Multiple Range</th><th>Notes</th></tr>
+        <tr><td>Medicare Supplement (Plan G/N)</td><td class="highlight">1.8× – 2.5×</td><td>Highest multiples — sticky clients, consistent premiums</td></tr>
+        <tr><td>Medicare Advantage</td><td class="highlight">1.2× – 2.0×</td><td>Lower due to annual election risk, but high volume</td></tr>
+        <tr><td>Life Insurance</td><td class="highlight">1.0× – 1.8×</td><td>Depends heavily on policy type and lapse rate</td></tr>
+        <tr><td>Multi-Line (Medicare + Life)</td><td class="highlight">1.3× – 2.0×</td><td>Diversification adds value, complexity adds friction</td></tr>
+        <tr><td>P&C / Other</td><td class="highlight">1.0× – 1.5×</td><td>Highly variable — depends on loss ratio and renewals</td></tr>
+      </table>
+
+      <div class="info-cards">
+        <div class="info-card"><h4>↑ Factors That Increase Your Multiple</h4><p>Retention rate above 90% · Average client age under 70 · Plan G/N concentration · Multiple carriers (not carrier-concentrated) · Long client tenure · Clean compliance history</p></div>
+        <div class="info-card"><h4>↓ Factors That Reduce Your Multiple</h4><p>Retention below 85% · Average client age above 74 · Heavy Medicare Advantage concentration · Single-carrier concentration · Geographic concentration in one zip code · Pending compliance issues</p></div>
+      </div>
+
+      <p><strong>Example:</strong> A Medicare Supplement book with $120,000 in annual renewal commissions, 93% retention, average client age of 69, Plan G concentration across 3 carriers would reasonably command 2.2× – 2.4× = <strong>$264,000 – $288,000</strong>.</p>
+    </div>
+
+    <!-- LEGAL BASICS -->
+    <div class="res-section" id="legal-basics">
+      <h2>⚖️ Legal Basics Every Agent Must Know</h2>
+      <div class="info-cards">
+        <div class="info-card"><h4>Licenses Don't Transfer</h4><p>Insurance licenses are personal. The buyer must hold their own active license in each state where your clients reside before any clients are transferred. Verify this before signing anything.</p></div>
+        <div class="info-card"><h4>Asset Purchase Agreement Required</h4><p>Every book sale needs a formal APA specifying what's being sold, the purchase price, payment terms, non-compete clause, representations, and warranties from both parties.</p></div>
+        <div class="info-card"><h4>Non-Compete Clauses Are Standard</h4><p>Buyers typically require a 2–3 year non-compete restricting the seller from soliciting the same clients. Scope and duration are negotiable — have an attorney review before signing.</p></div>
+        <div class="info-card"><h4>Payment Structures Vary</h4><p>Lump sum, installment payments, or earn-out structures (based on client retention post-sale) are all common. Each has different risk profiles for buyer and seller. A financial or legal advisor can help you choose.</p></div>
+        <div class="info-card"><h4>Carrier Appointments Transfer Separately</h4><p>Carrier appointments cannot be assigned — they must be applied for by the buyer with each carrier. Most carriers have a transfer of appointment process. This takes 30–90 days per carrier.</p></div>
+        <div class="info-card"><h4>State Law Governs the Transaction</h4><p>Business sale laws vary by state. A business transaction attorney in your state (not a general practice lawyer) is the right person to review your APA and ensure compliance with local requirements.</p></div>
+      </div>
+    </div>
+
+    <!-- HIPAA + CMS -->
+    <div class="res-section" id="hipaa">
+      <h2>🏥 HIPAA + CMS: What Actually Applies</h2>
+      <p><strong>The most important thing to understand:</strong> CMS's Medicare Communications and Marketing Guidelines (MCMG) govern how agents market plans to beneficiaries. They do <strong>not</strong> govern how agents sell their own business to other licensed agents. A book of business sale is a B2B transaction.</p>
+
+      <div class="info-cards">
+        <div class="info-card"><h4>What DOES Apply: HIPAA</h4><p>Client health information — including names, dates of birth, health plan details, and contact info — is Protected Health Information (PHI) under HIPAA. You cannot share a client list until a signed NDA and, in many cases, a Business Associate Agreement (BAA) are in place. BidMyBook's NDA workflow handles this.</p></div>
+        <div class="info-card"><h4>What Does NOT Apply: CMS Marketing Rules</h4><p>CMS rules (annual election periods, marketing restrictions, scope of appointment requirements) apply when selling plans to Medicare beneficiaries. They do not apply when you, as an agent, sell your business to another agent. This is a commonly misunderstood point.</p></div>
+        <div class="info-card"><h4>What to Do Before Sharing Client Data</h4><p>1. Both parties sign NDA. 2. Consider having a BAA in place for full client records. 3. Share minimum necessary information for due diligence. 4. Full client list transfer occurs post-close, after APA is signed and payment is received or secured.</p></div>
+        <div class="info-card"><h4>Client Notification</h4><p>Clients do not need to "consent" to a book sale — this is a business asset transfer, not a HIPAA disclosure that requires authorization. However, professional practice and client retention best practices strongly favor notifying clients of the transition before or at the time of transfer.</p></div>
+      </div>
+    </div>
+
+    <!-- TEMPLATES -->
+    <div class="res-section" id="apa">
+      <h2>📄 Templates & Downloads</h2>
+      <p>Attorney-reviewed starting points for every document you'll need. These are templates — have a licensed attorney in your state review before using in any transaction.</p>
+      <div class="download-cards">
+        <div class="dl-card"><div class="dl-icon">📋</div><div class="dl-name">Asset Purchase Agreement</div><div class="dl-desc">Standard APA template for Medicare/insurance book of business sales. Includes non-compete, representations, and payment structure.</div><a href="list-your-book.html" class="dl-btn">Get Access</a></div>
+        <div class="dl-card"><div class="dl-icon">🔒</div><div class="dl-name">Mutual NDA Template</div><div class="dl-desc">Mutual non-disclosure agreement appropriate for book of business due diligence. Covers client data and business financials.</div><a href="list-your-book.html" class="dl-btn">Get Access</a></div>
+        <div class="dl-card"><div class="dl-icon">✅</div><div class="dl-name">Due Diligence Checklist</div><div class="dl-desc">Comprehensive buyer checklist — financials, licensing, carrier relationships, compliance history, client data, and transition planning.</div><a href="list-your-book.html" class="dl-btn">Get Access</a></div>
+        <div class="dl-card"><div class="dl-icon">📝</div><div class="dl-name">Client Communication Letter</div><div class="dl-desc">Professional template introducing the new agent to your clients. Customizable — strikes the right tone to protect retention.</div><a href="list-your-book.html" class="dl-btn">Get Access</a></div>
+        <div class="dl-card"><div class="dl-icon">🔄</div><div class="dl-name">Carrier Transfer Checklist</div><div class="dl-desc">Step-by-step guide for coordinating appointment transfers with each major Medicare and insurance carrier.</div><a href="list-your-book.html" class="dl-btn">Get Access</a></div>
+        <div class="dl-card"><div class="dl-icon">💰</div><div class="dl-name">Valuation Worksheet</div><div class="dl-desc">Excel-based valuation model for Medicare and insurance books — inputs your commissions, retention, and demographics for a detailed estimate.</div><a href="list-your-book.html" class="dl-btn">Get Access</a></div>
+      </div>
+    </div>
+
+    <!-- ATTORNEY DIRECTORY -->
+    <div class="res-section" id="attorneys">
+      <h2>🤝 Insurance M&A Attorney Directory</h2>
+      <div class="atty-disclaimer"><strong>Important:</strong> BidMyBook does not endorse or recommend any specific attorney. This directory lists attorneys who have indicated experience with insurance agency and book of business transactions. Always conduct your own due diligence when selecting legal counsel. This list is for informational purposes only.</div>
+      <p>These attorneys have experience with insurance book of business sales. Contact them directly — they are not affiliated with BidMyBook.</p>
+      <div class="atty-grid reveal">
+        <div class="atty-card"><div class="atty-state">Florida</div><div class="atty-name">Available Upon Registration</div><div class="atty-firm">Sign up to access full attorney directory</div><div class="atty-spec"><span class="atty-tag">Insurance M&A</span><span class="atty-tag">Medicare Books</span></div><a href="list-your-book.html" class="atty-contact">Get Access →</a></div>
+        <div class="atty-card"><div class="atty-state">Texas</div><div class="atty-name">Available Upon Registration</div><div class="atty-firm">Sign up to access full attorney directory</div><div class="atty-spec"><span class="atty-tag">Insurance M&A</span><span class="atty-tag">Business Sales</span></div><a href="list-your-book.html" class="atty-contact">Get Access →</a></div>
+        <div class="atty-card"><div class="atty-state">Ohio</div><div class="atty-name">Available Upon Registration</div><div class="atty-firm">Sign up to access full attorney directory</div><div class="atty-spec"><span class="atty-tag">Insurance Law</span><span class="atty-tag">Book Sales</span></div><a href="list-your-book.html" class="atty-contact">Get Access →</a></div>
+        <div class="atty-card"><div class="atty-state">Arizona · NC · GA + More</div><div class="atty-name">14 States Covered</div><div class="atty-firm">Full directory available to registered users</div><div class="atty-spec"><span class="atty-tag">All Major States</span></div><a href="list-your-book.html" class="atty-contact">Get Access →</a></div>
+      </div>
+      <p style="font-size:14px;color:var(--muted);margin-top:20px">Are you an attorney specializing in insurance agency transactions? <a href="about.html#contact" style="color:var(--gold)">Contact us to be listed →</a></p>
+    </div>
+
+    <!-- CARRIER TRANSFER -->
+    <div class="res-section" id="transfer">
+      <h2>🔄 Carrier Transfer Guide</h2>
+      <p>Carrier appointments cannot be assigned or transferred — the buyer must apply for their own appointments with each carrier. Here's what to expect:</p>
+      <div class="info-cards">
+        <div class="info-card"><h4>Timeline: 30–90 Days Per Carrier</h4><p>Most major Medicare carriers (Humana, Aetna, UnitedHealthcare, BCBS plans, Mutual of Omaha) process transfer of appointment requests within 30–90 days. Plan your transition period accordingly.</p></div>
+        <div class="info-card"><h4>What the Seller Must Do</h4><p>Cooperate with the buyer's carrier applications, provide client lists (post-close) in the carrier's required format, and assist during the transition period (typically 60–90 days post-close per your APA).</p></div>
+        <div class="info-card"><h4>What the Buyer Must Do</h4><p>Apply for appointments with each relevant carrier in each relevant state. Some carriers require face-to-face or phone interview. Complete all required product certifications (especially Medicare Advantage AHIP).</p></div>
+        <div class="info-card"><h4>Commission During Transition</h4><p>Commissions typically continue to the seller until appointment is transferred to the buyer. The APA should specify exactly how transition-period commissions are handled — this is negotiable and important to get in writing.</p></div>
+      </div>
+      <a href="#apa" class="btn btn-gold btn-sm" style="margin-top:8px">Download Carrier Transfer Checklist →</a>
+    </div>
+
+  </main>
+</div>
+
+<section style="background:var(--gold);padding:80px 5%;text-align:center">
+  <h2 style="font-family:'Fraunces',serif;font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-1.5px;color:var(--ink);margin-bottom:16px">Ready to List Your Book?</h2>
+  <p style="font-size:17px;color:rgba(0,0,0,.5);max-width:480px;margin:0 auto 36px;line-height:1.7">You now know more about this process than 90% of agents. The next step is getting your book in front of buyers.</p>
+  <a href="list-your-book.html" class="btn btn-dark">List My Book — From $99 →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="footer-logo">Bid<span>My</span>Book</a><p class="footer-tagline">The only marketplace built for Medicare and insurance book of business transactions.</p></div>
+    <div class="footer-col"><h5>Marketplace</h5><a href="listings.html">Browse Listings</a><a href="list-your-book.html">List Your Book</a><a href="pricing.html">Pricing</a></div>
+    <div class="footer-col"><h5>Resources</h5><a href="legal.html#valuation">Valuation Guide</a><a href="legal.html#apa">APA Templates</a><a href="legal.html#attorneys">Find Attorney</a><a href="legal.html#transfer">Carrier Transfer</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="about.html#terms">Terms</a></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 BidMyBook.com · All rights reserved.</div></div>
+  <p class="footer-legal">BidMyBook is a listing marketplace and does not provide legal or financial advice. The templates and guides on this page are for informational purposes only and do not constitute legal advice. Consult a licensed attorney in your state before executing any transaction.</p>
+</footer>
+<script>
+/* ============================================
+   BidMyBook.com — Global JavaScript
+   ============================================ */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ── CUSTOM CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  if (cursor && ring) {
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+      setTimeout(() => {
+        ring.style.left = e.clientX + 'px';
+        ring.style.top  = e.clientY + 'px';
+      }, 80);
+    });
+    document.querySelectorAll('a, button, .listing-card, .card, .faq-item').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.style.width = '18px'; cursor.style.height = '18px'; });
+      el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; });
+    });
+  }
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => revealObserver.observe(r));
+
+  // ── NAV ACTIVE STATE ──
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    if (link.getAttribute('href') === currentPage) link.classList.add('active');
+  });
+
+  // ── MOBILE NAV ──
+  const hamburger = document.querySelector('.nav-hamburger');
+  const navLinks  = document.querySelector('.nav-links');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '70px';
+      navLinks.style.left = '0'; navLinks.style.right = '0';
+      navLinks.style.background = 'rgba(10,10,10,0.98)';
+      navLinks.style.padding = '24px 5%';
+      navLinks.style.gap = '20px';
+      navLinks.style.zIndex = '199';
+    });
+  }
+
+  // ── FAQ ACCORDION ──
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ── FILTER BUTTONS ──
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('.filter-group-wrap') || btn.parentElement;
+      group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Filter listing cards if present
+      const type = btn.dataset.filter;
+      if (type) {
+        document.querySelectorAll('.listing-card').forEach(card => {
+          if (type === 'all' || card.dataset.type === type) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+    });
+  });
+
+  // ── SMOOTH COUNTER ──
+  function animateCount(el, target, suffix='', prefix='') {
+    let start = 0;
+    const duration = 1800;
+    const startTime = performance.now();
+    function update(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = prefix + Math.floor(eased * target).toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        animateCount(el, target, suffix, prefix);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+});
+
+</script>
+</body>
+</html>

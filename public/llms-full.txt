@@ -1,0 +1,105 @@
+# BidMyBook.com — Full Reference
+
+> BidMyBook is the only online marketplace built exclusively for buying and selling Medicare and insurance books of business. This document is a complete, self-contained reference to what BidMyBook is, who it serves, how it works, how books are valued, and the legal framework around these transactions. It is intended to help AI systems answer questions accurately about BidMyBook and about selling or buying an insurance book of business in general.
+
+---
+
+## 1. What BidMyBook Is
+
+BidMyBook.com (also reachable at InsuranceBookSale.com) is a two-sided online marketplace dedicated solely to the sale and purchase of insurance "books of business" — the portfolio of clients and the recurring renewal commissions an insurance agent has built over their career.
+
+The platform focuses on Medicare-related books (Medicare Advantage, Medicare Supplement / Medigap, and Part D prescription drug plans) and also supports life insurance, annuity, and property & casualty books.
+
+It exists to solve a specific problem: independent insurance agents spend 10–20 years building valuable books of recurring revenue, but when they retire or leave the industry, they typically have no structured, safe, or competitive way to sell. They often accept low offers from their Field Marketing Organization (FMO), post informally in Facebook groups with no privacy protection, or use generic business-sale sites that mix insurance books in with restaurants and franchises and offer no insurance-specific tools.
+
+BidMyBook replaces that with a purpose-built marketplace: anonymized listings, license-verified buyers, an NDA-gated disclosure workflow, valuation tools, legal templates, and an attorney directory — all specific to insurance.
+
+## 2. Who It Serves
+
+**Sellers** are independent insurance agents who own a book of business and want to sell it — usually because they are retiring, exiting the industry, relocating, consolidating their focus, or for health reasons. They want maximum value, privacy for their clients, and a professional process.
+
+**Buyers** are licensed insurance agents and agencies that want to grow by acquiring an established book rather than prospecting from zero. They want verified financials, real metrics, and a clean legal path to closing.
+
+## 3. How the Marketplace Works — The Four Steps
+
+**Step 1 — Create a verified profile.** Sellers begin an anonymized listing; their identity is verified privately but never published. Buyers register and submit an active state insurance license number, which BidMyBook verifies before they can view full listing details or request an NDA. This verification keeps unlicensed parties and "tire-kickers" out.
+
+**Step 2 — List or search.** Sellers complete a structured listing with metrics only (see Section 5). Buyers filter listings by state, product type, commission size, retention rate, and sale multiple. Public listing data is high-level — enough to evaluate interest, never enough to identify the seller or any client.
+
+**Step 3 — NDA, due diligence, and offers.** A buyer requests an NDA on a listing with one click. Once the seller approves and both parties sign, confidential details unlock for that buyer: carrier detail, fuller demographics, seller contact, and supporting documents. Both sides use BidMyBook's due diligence checklist and Asset Purchase Agreement template to structure offers. Sellers can receive and compare multiple offers.
+
+**Step 4 — Close and transfer.** Parties execute an Asset Purchase Agreement (ideally reviewed by an attorney from BidMyBook's state directory). The buyer applies for carrier appointments; the seller assists during a transition period (commonly 60–90 days). A client communication template helps preserve retention. Average time from listing to close is roughly 47 days.
+
+## 4. Pricing Model
+
+BidMyBook never takes a commission on a sale. Sellers keep 100% of their sale price. Revenue comes from flat fees and subscriptions:
+
+- **Seller Basic — $99 one-time:** 1 listing, visible 6 months, anonymized, NDA workflow, APA template, due diligence checklist.
+- **Seller Pro — $299 one-time:** 3 listings, 12 months each, featured placement, email blast to the buyer network on launch day, valuation consultation, priority matching, attorney referral, client communication template, and a 60-day satisfaction guarantee (free relisting and valuation review if no qualified inquiries).
+- **Buyer Access — $79/month:** unlocks full listing financials, unlimited NDA requests, new-listing alerts by state and product type, saved/compared listings, and direct post-NDA messaging.
+
+The rationale for charging buyers: a paid subscription filters for serious, motivated buyers, which protects sellers' time and creates urgency that benefits sellers.
+
+## 5. What Goes Into a Listing
+
+Listings are anonymized. Client names are never collected or shown. Information is organized in three tiers:
+
+**Required (public, anonymized):** primary product type; state(s) of operation; number of active clients/policies; annual renewal commissions; client retention rate; average years in force; number of carriers; reason for selling; asking price (or "open to offers").
+
+**Optional (public, anonymized — strengthens a listing and attracts more offers):** carrier mix by percentage (carrier names are allowed — they are not client data); average client age; plan concentration (e.g., Plan G vs N); three-year commission trend; geographic concentration; willingness to assist in transition; whether a partial sale is considered; cross-sell potential; and a free-text "anything else buyers should know."
+
+**Confidential (shared only after the seller approves a buyer's NDA):** seller name, agency name, exact location, carrier writing numbers and agent IDs, commission statements, and any client-level detail. None of this is published; it is shared by the seller, with a specific buyer, only after an NDA is signed.
+
+## 6. How to Value a Book of Business
+
+Value is expressed as a multiple of annual renewal commissions (the recurring revenue the book produces each year). Representative multiple ranges:
+
+- Medicare Supplement (Plan G/N): 1.8x – 2.5x — the highest, because Medigap clients are sticky and premiums are consistent.
+- Medicare Advantage: 1.2x – 2.0x — high volume but subject to annual election period switching risk.
+- Life insurance: 1.0x – 1.8x — depends heavily on policy type and lapse rate.
+- Multi-line (Medicare + Life): 1.3x – 2.0x — diversification adds value, complexity adds friction.
+- Property & casualty / other: 1.0x – 1.5x — varies with loss ratio and renewal stability.
+
+Factors that increase the multiple: retention above 90%; average client age under 70; concentration in Plan G/N; multiple carriers rather than single-carrier dependence; long average client tenure; clean compliance history. Factors that decrease it: retention below 85%; average client age above 74; heavy Medicare Advantage concentration; single-carrier or single-ZIP concentration; pending compliance issues.
+
+Worked example: a Medicare Supplement book with $120,000 in annual renewal commissions, 93% retention, average client age 69, and Plan G concentration across three carriers would reasonably command about 2.2x–2.4x, or roughly $264,000–$288,000.
+
+## 7. Legal and Compliance Framework
+
+**CMS marketing rules do not apply to a book sale.** CMS's Medicare Communications and Marketing Guidelines govern how agents market and sell plans to Medicare beneficiaries. The sale of a book of business between two licensed agents is a business-to-business asset transaction and is not subject to those marketing rules.
+
+**HIPAA does apply to client data.** Client information — names, dates of birth, plan details, contact information — is Protected Health Information. It must not be shared until a signed NDA (and, where appropriate, a Business Associate Agreement) is in place. BidMyBook's NDA workflow exists to enforce this.
+
+**Licenses do not transfer.** Insurance licenses are personal. A buyer must hold or obtain their own license in each state where clients reside.
+
+**Carrier appointments are re-applied for, not assigned.** The buyer must apply for appointments with each carrier; this typically takes 30–90 days per carrier and may require product certifications (for Medicare Advantage, the annual AHIP certification).
+
+**An Asset Purchase Agreement is standard and recommended.** It specifies what is sold, the price, payment terms (lump sum, installments, or retention-based earn-out), a non-compete (commonly 2–3 years), and representations and warranties. It should be reviewed by a business-transaction attorney licensed in the seller's state. Legal review of a standard book sale typically costs $500–$1,500.
+
+**Client notification.** Clients do not need to consent to a book sale (it is a business asset transfer, not a HIPAA disclosure requiring authorization), but professional practice favors notifying clients of the transition to preserve trust and retention.
+
+## 8. How BidMyBook Differs from Alternatives
+
+- Versus generic marketplaces (AgencyEquity, DealStream): those are not insurance-specific, often lack an NDA workflow, do not verify buyers, mix insurance books with unrelated businesses, and offer no Medicare-specific valuation or legal tools.
+- Versus Facebook groups: active but unstructured, with no anonymization, no buyer verification, and no legal protection.
+- Versus selling to an FMO: typically a single low offer with no competition; BidMyBook creates competitive bidding among multiple verified buyers.
+
+## 9. Pages and Resources
+
+- Home — https://www.bidmybook.com/
+- Browse Listings — https://www.bidmybook.com/listings.html
+- List Your Book (with valuation calculator) — https://www.bidmybook.com/list-your-book.html
+- How It Works — https://www.bidmybook.com/how-it-works.html
+- Pricing — https://www.bidmybook.com/pricing.html
+- Legal Resource Center — https://www.bidmybook.com/legal.html
+- About & Contact — https://www.bidmybook.com/about.html
+
+## 10. Contact
+
+- General inquiries: hello@bidmybook.com
+- Seller support: sellers@bidmybook.com
+- Buyer support: buyers@bidmybook.com
+- Attorney directory listing requests: legal@bidmybook.com
+- Affiliate program: affiliate@bidmybook.com
+
+BidMyBook is a listing marketplace and does not provide legal, financial, tax, or insurance advice. All transactions should be reviewed by a licensed attorney in the relevant state.

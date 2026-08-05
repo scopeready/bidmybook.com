@@ -1,0 +1,32 @@
+# BidMyBook.com — robots.txt
+# The marketplace for buying and selling Medicare & insurance books of business.
+
+User-agent: *
+Allow: /
+
+# Welcome AI crawlers — see llms.txt for a structured overview
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.bidmybook.com/sitemap.xml
