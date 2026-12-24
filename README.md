@@ -38,6 +38,7 @@ then it still appears on the site, rendered in the browser.
 | `src/lib/site.js` | Site name, contact email, prices |
 | `src/lib/head.js` | Per-page title, meta and JSON-LD helpers |
 | `src/lib/valuation.js` | Multiples used by the calculator |
+| `src/lib/paidTool.js` | Opens the paid statement reader. Its engine is not in this repo; see below |
 | `src/lib/store.js` | Data access (listings, form submissions, local dashboard state) |
 | `vercel.json` | Redirects from the old site, 404 handling, cache and security headers |
 
@@ -49,6 +50,22 @@ then it still appears on the site, rendered in the browser.
 - `bmb_submissions`: insert-only from the site. `kind` is one of `listing`,
   `nda_request`, `contact`, `valuation`, `buyer_alert`. Read it in the Supabase
   dashboard; set `handled = true` once dealt with.
+
+## Paid tool: statement reader
+
+`/statement-reader` is locked. The page is public, but the engine that reads
+statements is stored in the `bmb_paid_tools` table and is only returned by the
+`bmb_open_tool` function when given an active access code. Do not commit the
+engine here: this repo may be public.
+
+After a customer pays, run this in the Supabase SQL Editor and email them the
+code it returns (it lasts 365 days):
+
+```sql
+select public.bmb_new_access('customer@example.com');
+```
+
+To turn a code off: `update public.bmb_access_codes set active = false where email = 'customer@example.com';`
 
 ## Local development
 

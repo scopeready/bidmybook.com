@@ -13,6 +13,7 @@ const ROWS = [
   ['Featured placement', 'no', 'yes', 'n/a'],
   ['Emailed to matching registered buyers', 'no', 'yes', 'n/a'],
   ['Pricing review call', 'no', 'yes', 'n/a'],
+  ['Commission statement reader, 1 year', 'no', 'yes', 'n/a'],
   ['60-day promise', 'no', 'yes', 'n/a'],
   ['Introductions to sellers', 'n/a', 'n/a', 'Unlimited'],
   ['New listing alerts', 'n/a', 'n/a', 'Free'],
@@ -86,6 +87,7 @@ export default function Pricing() {
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Featured placement on the home page and in search</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Emailed to every registered buyer whose criteria match</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> A pricing review call before you go live</li>
+                <li><span className="pf-check"><Icon name="check" size={15} /></span> <Link to="/statement-reader" className="sr-inlink">Commission statement reader</Link> for a year</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> The 60-day promise</li>
               </ul>
               <Link to="/sell?plan=pro" className="p-btn p-btn-gold">List with Pro</Link>

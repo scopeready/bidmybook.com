@@ -58,6 +58,7 @@ export default function Valuation() {
       <section className="section cream-section" style={{ paddingTop: 70 }}>
         <div className="container">
           <div className="val-card">
+            <p className="sr-callout">Don't have these numbers? <Link to="/statement-reader">The statement reader</Link> gets them from your commission statements. It comes with Seller Pro.</p>
             <div className="val-grid">
               <div className="form-group">
                 <label htmlFor="v-type">Product type</label>

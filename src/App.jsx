@@ -8,6 +8,7 @@ import Listings from './pages/Listings'
 import ListingDetail from './pages/ListingDetail'
 import Sell from './pages/Sell'
 import Valuation from './pages/Valuation'
+import StatementReader from './pages/StatementReader'
 import Pricing from './pages/Pricing'
 import HowItWorks from './pages/HowItWorks'
 import Resources from './pages/Resources'
@@ -54,6 +55,7 @@ function Nav() {
         <div className="mobile-menu" id="mobile-menu">
           <NavLink to="/sell">List your book</NavLink>
           {NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+          <NavLink to="/statement-reader">Statement reader</NavLink>
           <NavLink to="/resources">Resources</NavLink>
           <NavLink to="/about">About</NavLink>
           {signedIn ? <NavLink to="/dashboard">Dashboard</NavLink> : <NavLink to="/account">Sign in</NavLink>}
@@ -78,6 +80,7 @@ function Footer() {
           <Link to="/sell">List your book</Link>
           <Link to="/buyers">Register as a buyer</Link>
           <Link to="/valuation">Valuation calculator</Link>
+          <Link to="/statement-reader">Commission statement reader</Link>
           <Link to="/pricing">Pricing</Link>
           <Link to="/how-it-works">How it works</Link>
         </nav>
@@ -123,6 +126,7 @@ export default function App() {
           <Route path="/sell" element={<Sell />} />
           <Route path="/buyers" element={<Buyers />} />
           <Route path="/valuation" element={<Valuation />} />
+          <Route path="/statement-reader" element={<StatementReader />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/resources" element={<Resources />} />
