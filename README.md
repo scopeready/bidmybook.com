@@ -38,6 +38,7 @@ then it still appears on the site, rendered in the browser.
 | `src/lib/site.js` | Site name, contact email, prices |
 | `src/lib/head.js` | Per-page title, meta and JSON-LD helpers |
 | `src/lib/valuation.js` | Multiples used by the calculator |
+| `src/lib/statements.js` | Reads commission statements for `/statement-reader`. Runs only in the browser; never send its rows anywhere |
 | `src/lib/store.js` | Data access (listings, form submissions, local dashboard state) |
 | `vercel.json` | Redirects from the old site, 404 handling, cache and security headers |
 

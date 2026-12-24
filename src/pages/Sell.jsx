@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Seo, Icon, PageHero, useToast } from '../components/ui'
 import { submitListing } from '../lib/store'
 import { estimateValue, fmtMoney } from '../lib/valuation'
@@ -13,6 +13,7 @@ const TYPE_MAP = { 'Medicare Advantage': 'ma', 'Medicare Supplement': 'ms', 'Med
 export default function Sell() {
   const toast = useToast()
   const [params] = useSearchParams()
+  const { state: nav } = useLocation()
   const [step, setStep] = useState(0)
   const [plan, setPlan] = useState('pro')
   useEffect(() => { if (params.get('plan') === 'basic') setPlan('basic') }, [params])
@@ -22,6 +23,7 @@ export default function Sell() {
     carriers: '', reason: '', price: '', openOffers: false,
     carrierMix: '', avgAge: '', planMix: '', trend: '', geo: '', transition: '', partial: '', crossSell: '', notes: '',
     firstName: '', lastName: '', email: '', phone: '', license: '',
+    ...(nav?.prefill || {}),
   })
   const [done, setDone] = useState(false)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
@@ -142,6 +144,10 @@ export default function Sell() {
                 The optional fields answer the first questions every buyer asks, so a complete listing saves you both time.
               </p>
             </div>
+
+            {nav?.prefill
+              ? <p className="sr-callout">We filled in the totals from your statements. Check each one before you continue.</p>
+              : <p className="sr-callout">Want these filled in for you? <Link to="/statement-reader">Read them from your commission statements</Link>. Your files stay on your computer.</p>}
 
             <div className="field-group-head"><span className="fgh-dot req" /> Required</div>
             <div className="form-group">
