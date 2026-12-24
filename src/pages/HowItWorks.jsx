@@ -55,7 +55,7 @@ export default function HowItWorks() {
         jsonLd={[faqLd(FAQS), breadcrumbLd([['Home', '/'], ['How it works', '/how-it-works']])]}
       />
 
-      <PageHero tag="The process" title={<>From listing to <em>transfer.</em></>}>
+      <PageHero art="steps" tag="The process" title={<>From listing to <em>transfer.</em></>}>
         A book of business sale has four stages. Here is what happens in each one, who does what, and where BidMyBook's role starts and stops.
       </PageHero>
 

@@ -18,7 +18,7 @@ export function GuidesIndex() {
           { '@type': 'ItemList', name: 'BidMyBook guides', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: canonicalFor(`/guides/${g.slug}`) })) },
         ]}
       />
-      <PageHero tag="Guides" title={<>How book sales <em>work.</em></>}>
+      <PageHero art="guides" tag="Guides" title={<>How book sales <em>work.</em></>}>
         What books sell for, how deals are structured, what carriers and regulators require. Each guide cites its sources and shows when it was last reviewed.
       </PageHero>
       <section className="section white-section" style={{ paddingTop: 64 }}>

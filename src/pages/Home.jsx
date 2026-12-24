@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Seo, Reveal, Faq, Icon, useListings } from '../components/ui'
 import ListingCard from '../components/ListingCard'
+import { HeroScene } from '../components/art'
 import { getSaved, toggleSaved } from '../lib/store'
 import { isReal, isOpen } from '../lib/listings'
 import { faqLd } from '../lib/head'
@@ -34,6 +35,8 @@ export default function Home() {
         <div className="hero-grid-bg" />
         <div className="hero-glow" />
         <div className="hero-accent" />
+        <div className="hero-inner">
+        <div className="hero-copy">
         <div className="hero-eyebrow">The marketplace for Medicare &amp; insurance books of business</div>
         <h1>Your Book.<br />Their <span className="gold">Bids.</span><br />Your <span className="gold">Payday.</span></h1>
         <p className="hero-body">
@@ -47,6 +50,9 @@ export default function Home() {
           <div className="hero-stat"><div className="stat-num">${PRICES.basic}</div><div className="stat-lbl">Flat listing fee</div></div>
           <div className="hero-stat"><div className="stat-num">0%</div><div className="stat-lbl">Commission on your sale</div></div>
           <div className="hero-stat"><div className="stat-num">NDA</div><div className="stat-lbl">Before documents are shared</div></div>
+        </div>
+        </div>
+        <HeroScene />
         </div>
       </section>
 

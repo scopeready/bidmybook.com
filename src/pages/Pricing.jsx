@@ -51,7 +51,7 @@ export default function Pricing() {
         ]}
       />
 
-      <PageHero tag="Pricing" title={<>One fee to list. <em>Nothing when you sell.</em></>}>
+      <PageHero art="pricing" tag="Pricing" title={<>One fee to list. <em>Nothing when you sell.</em></>}>
         Sellers pay once to publish a listing. Buyers browse free and subscribe when they want introductions. BidMyBook never takes a percentage of a sale.
       </PageHero>
 

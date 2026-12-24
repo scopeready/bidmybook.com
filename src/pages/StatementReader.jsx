@@ -128,7 +128,7 @@ export default function StatementReader() {
         description="Turn your carrier commission statements into the numbers a buyer asks for: active clients, renewal income and retention. Included with Seller Pro. Your files are never uploaded."
         jsonLd={[faqLd(FAQS), breadcrumbLd([['Home', '/'], ['Commission statement reader', '/statement-reader']])]}
       />
-      <PageHero tag="Included with Seller Pro" title={<>Your statements, turned into <em>buyer numbers.</em></>}>
+      <PageHero art="reader" tag="Included with Seller Pro" title={<>Your statements, turned into <em>buyer numbers.</em></>}>
         Pick your carrier commission statements. You get your client count, renewal income, retention and a price range. Your files stay on your computer.
       </PageHero>
       <section className="section cream-section" style={{ paddingTop: 20 }}>

@@ -81,7 +81,7 @@ export default function Sell() {
         jsonLd={[breadcrumbLd([['Home', '/'], ['List your book', '/sell']])]}
       />
 
-      <PageHero tag="Sell your book" title={<>List your book <em>anonymously.</em></>}>
+      <PageHero art="sell" tag="Sell your book" title={<>List your book <em>anonymously.</em></>}>
         About ten minutes, and your best estimates are fine to start. No client names, no agency name. You pay a flat fee after we approve the listing, and nothing when you sell.
       </PageHero>
 

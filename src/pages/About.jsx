@@ -33,7 +33,7 @@ export default function About() {
         ]}
       />
 
-      <PageHero tag="About" title={<>A marketplace for <em>one kind of sale.</em></>}>
+      <PageHero art="about" tag="About" title={<>A marketplace for <em>one kind of sale.</em></>}>
         BidMyBook lists books of business for sale: Medicare Advantage, Medicare Supplement, life, annuity and P&amp;C. Nothing else.
       </PageHero>
 

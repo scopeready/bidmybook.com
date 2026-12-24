@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { PageArt } from './art'
 import { useLocation } from 'react-router-dom'
 import { canonicalFor, normalizeHead, pageGraph } from '../lib/head'
 import { getListings, getInitialListings } from '../lib/store'
@@ -176,12 +177,13 @@ export function Icon({ name, size = 20, className = '' }) {
 }
 
 // ── Small shared pieces ──
-export function PageHero({ tag, title, children }) {
+export function PageHero({ tag, title, art, children }) {
   return (
-    <div className="page-hero">
+    <div className={`page-hero${art ? ' has-art' : ''}`}>
       {tag && <div className="hero-tag">{tag}</div>}
       <h1>{title}</h1>
       {children && <p>{children}</p>}
+      {art && <PageArt name={art} />}
     </div>
   )
 }

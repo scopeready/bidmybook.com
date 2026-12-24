@@ -54,7 +54,7 @@ export default function Valuation() {
           { '@type': 'WebApplication', name: 'Book of Business Valuation Calculator', url: SITE_URL + '/valuation', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
         ]}
       />
-      <PageHero tag="Free valuation calculator" title={<>What is your book <em>worth?</em></>}>
+      <PageHero art="valuation" tag="Free valuation calculator" title={<>What is your book <em>worth?</em></>}>
         Enter your renewal income and a few facts about the book. You'll get an estimated price range straight away, with no sign-up.
       </PageHero>
 

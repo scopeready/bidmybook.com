@@ -24,7 +24,7 @@ export default function Buyers() {
         description="Register your acquisition criteria and get emailed when a matching Medicare, life or P&C book of business is listed. Free alerts, license-checked introductions, NDA before disclosure."
         jsonLd={[faqLd(FAQS), breadcrumbLd([['Home', '/'], ['For buyers', '/buyers']])]}
       />
-      <PageHero tag="For buyers" title={<>Buy a book of <em>renewals.</em></>}>
+      <PageHero art="buyers" tag="For buyers" title={<>Buy a book of <em>renewals.</em></>}>
         Tell us the states, product lines and size you're looking for. We'll email you when a matching book is listed.
       </PageHero>
 

@@ -21,7 +21,7 @@ export default function Resources() {
         description="Guides, checklists and a valuation calculator for insurance agents selling or buying a book of business: valuation multiples, deal structures, carrier transfers, CMS and HIPAA rules, and how to choose an attorney."
         jsonLd={[breadcrumbLd([['Home', '/'], ['Resources', '/resources']])]}
       />
-      <PageHero tag="Resources" title={<>Guides and checklists for <em>both sides.</em></>}>
+      <PageHero art="guides" tag="Resources" title={<>Guides and checklists for <em>both sides.</em></>}>
         Free guides and checklists for both sides of a book sale. We're not your lawyers, and nothing here is legal advice, but it will save you starting from nothing.
       </PageHero>
 
