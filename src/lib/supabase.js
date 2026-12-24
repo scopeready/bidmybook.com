@@ -24,6 +24,14 @@ export async function restInsert(table, row, ms = 10000) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
 }
 
+export async function rpc(fn, args, ms = 15000) {
+  const res = await fetch(`${url}/rest/v1/rpc/${fn}`, {
+    method: 'POST', headers: { ...headers(), 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: timeout(ms),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
+
 // Auth only: loaded on demand.
 let client = null
 export async function getSupabase() {

@@ -75,6 +75,7 @@ export function Privacy() {
 
         <h2>What we never collect</h2>
         <p>BidMyBook does not ask for, store or process the personal information of insurance clients or policyholders. Client data exchanged during due diligence passes directly between seller and buyer. We are not a custodian of it.</p>
+        <p>The commission statement reader opens your files inside your own browser. The files, client names and policy numbers are not sent to us or saved by the site. If you choose to use the results in a listing, only totals are filled in: client count, renewal income, retention, states, carriers and product mix.</p>
 
         <h2>How we use your information</h2>
         <p>To review and publish listings, check licenses against state records, introduce buyers and sellers who have both agreed to be introduced, send the notices you asked for, collect fees and answer your questions. We do not sell personal information.</p>

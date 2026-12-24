@@ -78,6 +78,7 @@ const routes = [
   { path: '/sell', priority: '0.9' },
   { path: '/buyers', priority: '0.8' },
   { path: '/valuation', priority: '0.9' },
+  { path: '/statement-reader', priority: '0.8' },
   { path: '/pricing', priority: '0.8' },
   { path: '/how-it-works', priority: '0.8' },
   { path: '/guides', priority: '0.8' },
@@ -118,7 +119,7 @@ const overview = `# BidMyBook
 
 - Seller Basic: $${PRICES.basic} one time (1 listing, 6 months). Seller Pro: $${PRICES.pro} one time (up to 3 listings, 12 months, featured placement). Buyer Access: $${PRICES.buyer} per month, needed only to be introduced to a seller.
 - BidMyBook takes no commission or success fee. Payment is collected after a listing is reviewed and approved.
-- BidMyBook is a listing marketplace. It is not a broker, law firm, escrow agent or insurance agency, and it never collects client-level data.
+- BidMyBook is a listing marketplace. It is not a broker, law firm, escrow agent or insurance agency, and it never collects client-level data. Its statement reader runs in the seller's browser and uploads nothing.
 - Listings marked "Example listing" illustrate the format and are not for sale. Live listings right now: ${live.length}.
 - Contact: ${CONTACT_EMAIL}
 
@@ -135,6 +136,7 @@ const pagesList = `
 - [List your book](${SITE_URL}/sell): the seller listing form
 - [Register as a buyer](${SITE_URL}/buyers): get alerts for matching books
 - [Valuation calculator](${SITE_URL}/valuation): free estimate from renewal income, retention, client age and carrier count
+- [Commission statement reader](${SITE_URL}/statement-reader): included with Seller Pro. Turns a seller's carrier statements into totals and a file with no client names, inside the browser
 - [Pricing](${SITE_URL}/pricing): fees and what each plan includes
 - [How it works](${SITE_URL}/how-it-works): the four stages of a sale
 - [About and contact](${SITE_URL}/about)
