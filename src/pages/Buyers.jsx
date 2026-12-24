@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Seo, Faq, PageHero } from '../components/ui'
+import { Seo, Faq, PageHero, useListings } from '../components/ui'
+import { isReal, isOpen } from '../lib/listings'
 import BuyerAlertForm from '../components/BuyerAlertForm'
 import { faqLd, breadcrumbLd } from '../lib/head'
 import { PRICES } from '../lib/site'
@@ -14,6 +15,8 @@ const FAQS = [
 ]
 
 export default function Buyers() {
+  const { listings } = useListings()
+  const hasReal = listings.some((l) => isReal(l) && isOpen(l))
   return (
     <>
       <Seo
@@ -35,11 +38,12 @@ export default function Buyers() {
                 <li><strong>Register your criteria.</strong> States, product lines and book size. It's free.</li>
                 <li><strong>We check your license.</strong> Sellers only hear from licensed agents and agencies.</li>
                 <li><strong>You get listings that match.</strong> Each one shows renewal income, retention, client count and the asking multiple.</li>
-                <li><strong>Ask for an introduction.</strong> If the seller approves, you both sign an NDA and the seller shares statements directly with you.</li>
+                <li><strong>Ask for an introduction.</strong> This is where Buyer Access starts: ${PRICES.buyer} a month, cancel any time. If the seller approves, you both sign an NDA and the seller shares statements directly with you.</li>
                 <li><strong>Do your diligence and make an offer.</strong> Price and structure are between you and the seller. We take no cut.</li>
               </ol>
+              {!hasReal && <p className="sr-callout" style={{ marginTop: 22, marginBottom: 0 }}>We're a new marketplace and books are listed one at a time. The listings on the site today are examples, so registering is the way to hear about the first real ones.</p>}
               <p style={{ marginTop: 22 }}>
-                <Link to="/listings" className="text-link">Browse current listings</Link>
+                <Link to="/listings" className="text-link">{hasReal ? 'Browse current listings' : 'See what a listing shows'}</Link>
                 {' · '}
                 <Link to="/guides/how-to-buy-a-book-of-business" className="text-link">Buyer's due diligence guide</Link>
               </p>

@@ -3,8 +3,12 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { InitialData, initialDataFromWindow } from './components/ui'
+import { inject } from '@vercel/analytics'
 import './fonts.css'
 import './styles.css'
+
+// Cookieless page counts (Vercel Web Analytics). Does nothing outside production.
+inject()
 
 const root = document.getElementById('root')
 const app = (

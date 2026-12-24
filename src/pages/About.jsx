@@ -90,7 +90,7 @@ export default function About() {
           </div>
         </Reveal>
         <div className="note-box" style={{ maxWidth: 860, margin: '50px auto 0' }}>
-          <strong>What we don't do.</strong> BidMyBook is not a broker, law firm, escrow agent or insurance agency. We don't negotiate for either side, hold funds, or give legal, tax or valuation advice. Example listings on the site are labeled as examples. We are a new marketplace, and we would rather show you a short list of real books than a long list of invented ones.
+          <strong>What we don't do.</strong> BidMyBook is not a broker, law firm, escrow agent or insurance agency. We don't negotiate for either side, hold funds, or give legal or tax advice. Our price estimates and pricing reviews are informal guidance based on published ranges, not appraisals. We are a new marketplace: the example listings on the site are labeled as examples, and no example is ever presented as a book for sale.
         </div>
       </section>
 
@@ -103,7 +103,7 @@ export default function About() {
             <div>
               <div className="contact-item">
                 <div className="ci-icon"><Icon name="mail" size={22} /></div>
-                <div><div className="ci-label">Email</div><div className="ci-value"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div><div className="ci-sub">Sellers, buyers, attorneys and press</div></div>
+                <div><div className="ci-label">Email</div><div className="ci-value"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div><div className="ci-sub">Sellers, buyers and attorneys</div></div>
               </div>
               <div className="contact-item">
                 <div className="ci-icon"><Icon name="doc" size={22} /></div>
@@ -138,7 +138,6 @@ export default function About() {
                     <option>I want to buy a book</option>
                     <option>I'm an attorney or advisor</option>
                     <option>Affiliate program</option>
-                    <option>Press</option>
                     <option>Something else</option>
                   </select>
                 </div>

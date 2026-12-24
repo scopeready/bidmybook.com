@@ -45,7 +45,7 @@ export function Terms() {
         <p>Sellers pay a one-time listing fee (currently ${PRICES.basic} for Basic and ${PRICES.pro} for Pro). Buyers pay a monthly subscription (currently ${PRICES.buyer}) when they request introductions. BidMyBook does not charge, receive or negotiate any commission, referral fee or transaction fee on the sale or purchase of a book of business.</p>
 
         <h2>6. Refunds and the 60-day promise</h2>
-        <p>Listing fees are collected after a listing is approved and are non-refundable once the listing is published. If a Seller Pro listing receives no qualified buyer inquiry within 60 days of publication, we will extend the listing at no charge, review its pricing with the seller and send it again to matching registered buyers. This is an extension and relaunch, not a cash refund. Buyer subscriptions can be cancelled at any time and are not refunded for the current month.</p>
+        <p>Listing fees are collected after a listing is approved and are non-refundable once the listing is published. If a Seller Pro listing receives no introduction request from a license-checked buyer within 60 days of publication, we will review its pricing with the seller, send it again to matching registered buyers and add 60 days to its term at no charge. This is a relaunch, not a cash refund. Buyer subscriptions can be cancelled at any time and are not refunded for the current month.</p>
 
         <h2>7. Acceptable use</h2>
         <p>You may not submit false information, misrepresent your license status, use information from a listing to identify or solicit a seller's clients, scrape the site, or use BidMyBook for any unlawful purpose. We may suspend any account or listing that breaks these terms.</p>
@@ -71,7 +71,7 @@ export function Privacy() {
       <LegalPage tag="Legal" title="Privacy policy" intro="What we collect, why, and what we never collect.">
         <h2>What we collect</h2>
         <p>Information you give us: your name, email address, phone number, insurance license or National Producer Number, and the details of a listing, buyer registration, introduction request or message. If you pay us, our payment processor handles your card details; we do not store them.</p>
-        <p>Information collected automatically: standard server logs such as IP address, browser type and pages requested. Saved listings and your recent activity are stored in your own browser.</p>
+        <p>Information collected automatically: standard server logs such as IP address, browser type and pages requested. We count page visits with an analytics service that sets no cookies and does not identify individual visitors. Saved listings and your recent activity are stored in your own browser.</p>
 
         <h2>What we never collect</h2>
         <p>BidMyBook does not ask for, store or process the personal information of insurance clients or policyholders. Client data exchanged during due diligence passes directly between seller and buyer. We are not a custodian of it.</p>

@@ -13,6 +13,8 @@ html { scroll-behavior: smooth; }
   --gold:    #c9962a;
   --gold2:   #e8b84b;
   --gold3:   #fff8e7;
+  --gold-t:  #8a6514;   /* gold for small text on light backgrounds (5:1) */
+  --gold-h:  #9c7218;   /* gold for headline words on light backgrounds (4:1) */
   --cream:   #faf8f3;
   --white:   #ffffff;
   --slate:   #556070;
@@ -73,10 +75,10 @@ a { color: inherit; }
 .mobile-menu a.active { color: var(--gold); }
 
 /* ── COMMON ── */
-.section-tag { font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.section-tag { font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-t); margin-bottom: 14px; }
 .section-h2 { font-family: 'Fraunces', serif; font-size: clamp(32px,4vw,56px); font-weight: 900; letter-spacing: -2px; line-height: 1.05; color: var(--ink); margin-bottom: 16px; }
 .section-h2.light { color: var(--white); }
-.section-h2 em { color: var(--gold); font-style: italic; }
+.section-h2 em { color: var(--gold-h); font-style: italic; }
 .section-sub { font-size: 17px; color: var(--slate); max-width: 580px; line-height: 1.8; }
 .section { padding: 100px 5%; }
 .section-sm { padding: 60px 5%; }
@@ -124,7 +126,7 @@ a { color: inherit; }
 .listing-card { cursor: pointer; position: relative; display: flex; flex-direction: column; text-decoration: none; }
 .listing-card .card-header { background: var(--ink); padding: 20px 22px 16px; position: relative; }
 .listing-card .chd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.listing-card .card-type { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.listing-card .card-type { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-t); margin-bottom: 6px; }
 .listing-card .card-name { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 700; color: var(--white); line-height: 1.2; }
 .listing-card .card-location { font-size: 12px; color: rgba(255,255,255,0.62); margin-top: 6px; display: flex; align-items: center; gap: 5px; }
 .listing-card .card-body { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; }
@@ -339,7 +341,7 @@ a { color: inherit; }
 .form-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 36px; margin-bottom: 24px; box-shadow: var(--shadow); }
 .form-card h2 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 900; letter-spacing: -.5px; margin-bottom: 6px; }
 .form-card .fc-sub { font-size: 14px; color: var(--slate); margin-bottom: 26px; line-height: 1.65; }
-.step-label { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); background: var(--gold3); border: 1px solid rgba(201,150,42,.3); padding: 5px 12px; border-radius: 2px; margin-bottom: 14px; }
+.step-label { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-t); background: var(--gold3); border: 1px solid rgba(201,150,42,.3); padding: 5px 12px; border-radius: 2px; margin-bottom: 14px; }
 .plan-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
 .plan-option { border: 1.5px solid var(--border); border-radius: 6px; padding: 22px; cursor: pointer; transition: all .15s; position: relative; background: var(--white); }
 .plan-option:hover { border-color: var(--gold); }
@@ -351,7 +353,7 @@ a { color: inherit; }
 .meter-wrap { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; margin-bottom: 26px; }
 .meter-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
 .meter-label { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--slate); }
-.meter-pct { font-size: 13px; font-weight: 800; color: var(--gold); }
+.meter-pct { font-size: 13px; font-weight: 800; color: var(--gold-t); }
 .meter-track { height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
 .meter-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold2)); border-radius: 4px; transition: width .3s ease; }
 .meter-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
@@ -423,7 +425,7 @@ a { color: inherit; }
 .side-rule { position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: var(--gold); }
 .side h2 { font-family: 'Fraunces', serif; font-size: clamp(32px,3.5vw,48px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 18px; }
 .side-sell h2 { color: var(--white); }
-.side h2 em { color: var(--gold); font-style: italic; }
+.side h2 em { color: var(--gold-h); font-style: italic; }
 .side-buy h2 { color: var(--ink); }
 .side p { font-size: 16px; line-height: 1.75; margin-bottom: 30px; max-width: 420px; }
 .side-sell p { color: rgba(255,255,255,.65); }
@@ -504,7 +506,7 @@ a { color: inherit; }
 /* about page */
 .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto; }
 .story-text h2 { font-family: 'Fraunces', serif; font-size: clamp(36px,4vw,54px); font-weight: 900; letter-spacing: -2px; line-height: 1.05; color: var(--ink); margin-bottom: 24px; }
-.story-text h2 em { color: var(--gold); font-style: italic; }
+.story-text h2 em { color: var(--gold-h); font-style: italic; }
 .story-text p { font-size: 16px; color: var(--slate); line-height: 1.85; margin-bottom: 18px; }
 .story-text p strong { color: var(--ink); }
 .story-visual { background: var(--ink); border-radius: 8px; padding: 48px; position: relative; overflow: hidden; }
@@ -858,4 +860,27 @@ a.dl-card { text-decoration: none; display: block; }
   .sr-table th, .sr-table td { padding: 12px 8px; }
   .sr-table th { letter-spacing: .3px; text-transform: none; font-size: 13px; }
   .sr-actions .btn { width: 100%; }
+}
+
+/* ── HOME PLAN STRIP ── */
+.plan-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; max-width: 1060px; margin: 44px auto 0; align-items: stretch; }
+.plan-tile { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 28px 26px; display: flex; flex-direction: column; align-items: flex-start; }
+.plan-tile.featured { border: 1.5px solid var(--gold); box-shadow: var(--shadow); }
+.plan-tile .pt-name { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--slate); font-weight: 700; }
+.plan-tile .pt-price { font-family: 'Fraunces', serif; font-size: 42px; font-weight: 900; line-height: 1.1; margin: 10px 0 2px; color: var(--ink); }
+.plan-tile .pt-price small { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; color: var(--muted); }
+.plan-tile p { font-size: 14.5px; color: var(--slate); line-height: 1.65; margin: 10px 0 22px; flex: 1; }
+.plan-tile p a { color: var(--ink); }
+@media (max-width: 860px) { .plan-strip { grid-template-columns: 1fr; max-width: 460px; } }
+
+/* ── WHAT HAPPENS NEXT (listing form) ── */
+.next-steps { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; margin-bottom: 22px; font-size: 14px; color: var(--slate); line-height: 1.65; }
+.next-steps strong { color: var(--ink); display: block; margin-bottom: 8px; }
+.next-steps ol { margin: 0 0 10px 18px; }
+.next-steps li { padding: 2px 0; }
+
+/* On dark surfaces the bright gold has plenty of contrast, so use it there. */
+.dark-section, .hero, .page-hero, .detail-hero, .search-hero, .guide-hero, .auth-left, .side-sell, .path-seller,
+.guarantee, .footer, .val-result, .story-visual, .answer-box, .guide-cta, .side-promo, .listing-card .card-header {
+  --gold-t: var(--gold); --gold-h: var(--gold);
 }

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Seo, Reveal, Faq, Icon, useListings } from '../components/ui'
 import ListingCard from '../components/ListingCard'
-import BuyerAlertForm from '../components/BuyerAlertForm'
 import { getSaved, toggleSaved } from '../lib/store'
 import { isReal, isOpen } from '../lib/listings'
 import { faqLd } from '../lib/head'
@@ -51,17 +50,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROOF BAR */}
-      <div className="proof-bar">
-        <div className="proof-item"><Icon name="lock" size={17} /><span className="proof-text">Anonymous listings</span></div>
-        <div className="proof-divider" />
-        <div className="proof-item"><Icon name="shield" size={17} /><span className="proof-text">Buyer licenses checked</span></div>
-        <div className="proof-divider" />
-        <div className="proof-item"><Icon name="doc" size={17} /><span className="proof-text">NDA before disclosure</span></div>
-        <div className="proof-divider" />
-        <div className="proof-item"><Icon name="tag" size={17} /><span className="proof-text">Flat fee, no commission</span></div>
-      </div>
-
       {/* LISTINGS */}
       <section className="section cream-section">
         <div className="container">
@@ -70,7 +58,7 @@ export default function Home() {
               <div className="section-tag">{real.length > 0 ? 'On the market' : 'What a listing looks like'}</div>
               <h2 className="section-h2">{real.length > 0 ? <>Books for sale <em>now.</em></> : <>The numbers buyers see. <em>Nothing else.</em></>}</h2>
               {real.length === 0 && (
-                <p className="section-sub">These are example listings. They show the detail every listing carries: renewal income, retention, client count, carrier mix and asking multiple, with nothing that identifies the seller.</p>
+                <p className="section-sub">These are example listings. They show the detail every listing carries: renewal income, retention, client count, carrier mix and asking multiple, without the seller's name, agency or clients.</p>
               )}
             </div>
             <Link to="/listings" className="btn btn-outline-dark btn-sm">Browse listings</Link>
@@ -89,10 +77,10 @@ export default function Home() {
           <div className="side-rule" />
           <div className="section-tag" style={{ color: 'rgba(255,255,255,.45)' }}>For sellers</div>
           <h2>Turn your renewals<br />into a <em>sale price.</em></h2>
-          <p>You spent years building recurring income. Put it in front of licensed buyers who already understand Medicare renewals, without telling the whole industry you're leaving.</p>
+          <p>Put your renewals in front of licensed buyers who already understand Medicare, without telling the whole industry you're leaving.</p>
           <ul className="side-features">
             <li><span className="feat-check"><Icon name="check" size={16} /></span> Your name and agency stay hidden until you approve a buyer</li>
-            <li><span className="feat-check"><Icon name="check" size={16} /></span> More than one buyer can make an offer</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> Buyers in six states have asked us for books so far</li>
             <li><span className="feat-check"><Icon name="check" size={16} /></span> Sell the whole book, or one product line or state</li>
             <li><span className="feat-check"><Icon name="check" size={16} /></span> Free valuation estimate before you list</li>
             <li><span className="feat-check"><Icon name="check" size={16} /></span> No payment until your listing is approved</li>
@@ -140,6 +128,38 @@ export default function Home() {
         </div>
       </section>
 
+      {/* PLANS */}
+      <section className="section cream-section">
+        <div className="container">
+          <div className="text-center">
+            <div className="section-tag">Pricing</div>
+            <h2 className="section-h2">What it costs.</h2>
+            <p className="section-sub center-sub">Sellers pay once, after the listing is approved. Buyers browse free. Nobody pays a percentage of a sale.</p>
+          </div>
+          <div className="plan-strip">
+            <div className="plan-tile">
+              <div className="pt-name">Seller Basic</div>
+              <div className="pt-price">${PRICES.basic} <small>once</small></div>
+              <p>One anonymous listing for six months. Every buyer's license is checked before a request reaches you.</p>
+              <Link to="/sell?plan=basic" className="btn btn-outline-dark btn-sm">List with Basic</Link>
+            </div>
+            <div className="plan-tile featured">
+              <div className="pt-name">Seller Pro</div>
+              <div className="pt-price">${PRICES.pro} <small>once</small></div>
+              <p>Up to three listings for twelve months, shown first and emailed to every matching buyer. Includes a pricing review call and the <Link to="/statement-reader">commission statement reader</Link>.</p>
+              <Link to="/sell?plan=pro" className="btn btn-gold btn-sm">List with Pro</Link>
+            </div>
+            <div className="plan-tile">
+              <div className="pt-name">Buyer Access</div>
+              <div className="pt-price">${PRICES.buyer} <small>a month</small></div>
+              <p>Browsing and listing alerts are free. Subscribe when you want introductions to sellers, and cancel any time.</p>
+              <Link to="/buyers" className="btn btn-outline-dark btn-sm">Register as a buyer</Link>
+            </div>
+          </div>
+          <p className="text-center" style={{ marginTop: 30 }}><Link to="/pricing" className="text-link">Compare the plans line by line</Link></p>
+        </div>
+      </section>
+
       {/* HOW IT WORKS */}
       <section className="section dark-section">
         <div className="container">
@@ -155,7 +175,7 @@ export default function Home() {
               <div className="step">
                 <div className="step-num">02</div>
                 <h3>Buyers ask for an introduction</h3>
-                <p>A buyer who wants more submits a license number and a note. We check the license and pass the request to you.</p>
+                <p>A buyer who wants more sends a license number and a note. We check the license, the buyer subscribes to Buyer Access, and the request comes to you.</p>
               </div>
               <div className="step">
                 <div className="step-num">03</div>
@@ -165,7 +185,7 @@ export default function Home() {
               <div className="step">
                 <div className="step-num">04</div>
                 <h3>Agree terms and transfer</h3>
-                <p>You negotiate price and structure, sign an asset purchase agreement with your attorneys, and file agent-of-record changes with each carrier.</p>
+                <p>You negotiate price and structure, sign an asset purchase agreement with your attorneys, and the buyer files agent-of-record changes with each carrier.</p>
               </div>
             </div>
           </Reveal>
@@ -175,31 +195,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BUYERS */}
-      <section className="section cream-section" id="buyers">
-        <div className="container">
-          <div className="buyer-split">
-            <div>
-              <div className="section-tag">For buyers</div>
-              <h2 className="section-h2">Tell us what you want to <em>acquire.</em></h2>
-              <p className="section-sub">We're a new marketplace and listings arrive one at a time. Register your criteria and we'll email you when a matching book is listed, before it's promoted anywhere else.</p>
-              <ul className="plain-list">
-                <li>Free to register. You pay nothing until you want an introduction.</li>
-                <li>Sellers see that real buyers are waiting, which brings more books to market.</li>
-                <li>Licensed agents in six states have already asked us for books to buy.</li>
-              </ul>
-            </div>
-            <BuyerAlertForm source="home" compact />
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="section white-section">
         <div className="container">
           <div className="text-center">
             <div className="section-tag">Common questions</div>
-            <h2 className="section-h2">Selling a book of business, <em>answered.</em></h2>
+            <h2 className="section-h2">What sellers ask <em>first.</em></h2>
           </div>
           <Faq items={HOME_FAQS} />
           <p className="text-center" style={{ marginTop: 34 }}><Link to="/guides" className="text-link">Read the guides: valuation, deal structures, carrier transfers and compliance</Link></p>
@@ -212,7 +213,7 @@ export default function Home() {
           <div className="g-badge"><div className="g-num">60</div><div className="g-lbl">Day promise</div></div>
           <div className="g-text">
             <h3>The 60-day Pro promise.</h3>
-            <p>If a Seller Pro listing gets no qualified buyer inquiry in its first 60 days, we extend it at no charge, review the pricing with you, and send it again to every registered buyer whose criteria match.</p>
+            <p>If a Seller Pro listing gets no introduction request from a license-checked buyer in its first 60 days, we review the pricing with you, send the listing again to every registered buyer whose criteria match, and add 60 days to its term at no charge. It is a relaunch, not a cash refund.</p>
           </div>
         </Reveal>
       </div>

@@ -5,7 +5,7 @@ import { faqLd, breadcrumbLd } from '../lib/head'
 import { PRICES } from '../lib/site'
 
 const FAQS = [
-  { q: 'Can a buyer contact my clients after seeing my listing?', a: 'No. A listing carries no name, agency, phone number, website or client detail, so there is nothing to trace back to you. Client-level information is shared only by you, with a buyer you have approved, after both of you have signed an NDA. Most sellers keep client names back until the purchase agreement is signed.' },
+  { q: 'Can a buyer contact my clients after seeing my listing?', a: 'No. A listing carries no name, agency, phone number, website or client detail. Client-level information is shared only by you, with a buyer you have approved, after both of you have signed an NDA. Most sellers keep client names back until the purchase agreement is signed.' },
   { q: 'How do I know a buyer is serious?', a: 'Every buyer gives us a license number, and we check it against state records before the request reaches you. You see who the buyer is, where they are licensed and what they wrote about their plans, and you approve or decline each one. Asking a buyer for proof of funds or a lender pre-approval before sharing statements is normal.' },
   { q: 'Can I sell part of my book?', a: 'Yes. You can list a single product line, state or carrier block. Whether a partial transfer is possible depends on each carrier, because some only move an agent\'s whole block. Confirm with your carriers before you set a price.' },
   { q: 'What happens to my clients during the transition?', a: 'The buyer becomes the agent of record through each carrier\'s transfer process. Most sellers stay involved for 60 to 90 days: they introduce the buyer by letter and phone, and stay available for questions. Retention after the sale is usually tied to the price through an earn-out or holdback, so a careful handoff is in both sides\' interest.' },
@@ -75,7 +75,7 @@ export default function HowItWorks() {
 
       <section className="section cream-section">
         <div className="text-center">
-          <div className="section-tag">Two sides, one process</div>
+          <div className="section-tag">Sellers and buyers</div>
           <h2 className="section-h2">What each side does.</h2>
         </div>
         <Reveal>
@@ -130,11 +130,11 @@ export default function HowItWorks() {
       </section>
 
       <section className="final-cta" style={{ padding: '90px 5%' }}>
-        <h2 style={{ fontSize: 'clamp(38px,5vw,64px)' }}>Ready when you are.</h2>
+        <h2 style={{ fontSize: 'clamp(38px,5vw,64px)' }}>List a book, or register to buy one.</h2>
         <p>Listing takes about ten minutes. You pay only after your listing is approved.</p>
         <div className="cta-group">
           <Link to="/sell" className="btn btn-dark">List my book</Link>
-          <Link to="/listings" className="cta-secondary">Browse listings</Link>
+          <Link to="/buyers" className="cta-secondary">Register as a buyer</Link>
         </div>
       </section>
     </>

@@ -30,6 +30,9 @@ export default function Valuation() {
     avgAge: parseFloat(age) || 0, carriers: parseInt(carriers) || 0,
   }), [type, comms, ret, age, carriers])
 
+  const TYPE_LABEL = { ma: 'Medicare Advantage', ms: 'Medicare Supplement', life: 'Life Insurance Only', multi: 'Life + Medicare', pnc: 'P&C / Multi-Line' }
+  const prefill = { productType: TYPE_LABEL[type] || '', commissions: comms, retention: ret, avgAge: age, carriers }
+
   const save = async (e) => {
     e.preventDefault()
     if (!email) { toast('Enter your email address.', 'error'); return }
@@ -58,7 +61,6 @@ export default function Valuation() {
       <section className="section cream-section" style={{ paddingTop: 70 }}>
         <div className="container">
           <div className="val-card">
-            <p className="sr-callout">Don't have these numbers? <Link to="/statement-reader">The statement reader</Link> gets them from your commission statements. It comes with Seller Pro.</p>
             <div className="val-grid">
               <div className="form-group">
                 <label htmlFor="v-type">Product type</label>
@@ -94,20 +96,22 @@ export default function Valuation() {
               </div>
             </div>
 
+            <div className="text-center" style={{ marginTop: 30 }}>
+              {est
+                ? <Link to="/sell" state={{ prefill, from: 'calculator' }} className="btn btn-gold">List this book with these numbers</Link>
+                : <Link to="/sell" className="btn btn-gold">List my book</Link>}
+              <p className="form-fine" style={{ marginTop: 12 }}>This estimate uses the figures you typed. For figures taken from your commission statements, product by product, Seller Pro includes <Link to="/statement-reader">the statement reader</Link>.</p>
+            </div>
             {est && !sent && (
               <form className="val-email" onSubmit={save} noValidate>
                 <label htmlFor="v-email" className="sr-only">Email address</label>
                 <input id="v-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@youragency.com" autoComplete="email" />
-                <button className="btn btn-dark btn-sm" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Have someone review this with me'}</button>
+                <button className="btn btn-dark btn-sm" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Talk to us about listing'}</button>
               </form>
             )}
-            {est && !sent && <p className="form-fine" style={{ textAlign: 'center' }}>Optional. Leave your email and a person will follow up about your numbers. No mailing list.</p>}
+            {est && !sent && <p className="form-fine" style={{ textAlign: 'center' }}>Not ready to list? Leave your email and a person will follow up. No mailing list.</p>}
             {sent && <p className="form-success" style={{ textAlign: 'center', marginTop: 20 }} role="status">Saved. We'll follow up at {email}, normally within one business day.</p>}
 
-            <div className="text-center" style={{ marginTop: 30 }}>
-              <Link to="/sell" className="btn btn-gold">List my book</Link>
-              <p className="form-fine" style={{ marginTop: 12 }}>A calculator gives a range. Offers from buyers tell you the price.</p>
-            </div>
           </div>
 
           <Reveal>

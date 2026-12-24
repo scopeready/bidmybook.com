@@ -76,7 +76,7 @@ export default function ListingDetail() {
 
       {l.sample && (
         <div className="sample-strip" role="note">
-          <strong>Example listing.</strong> This book is not for sale. It shows what a complete listing looks like. <Link to="/listings">See live listings</Link> or <a href="#alerts">get alerts for books like this</a>.
+          <strong>Example listing.</strong> This book is not for sale. It shows what a complete listing looks like. <Link to="/listings">Back to all listings</Link> or <a href="#alerts">get alerts for books like this</a>.
         </div>
       )}
 
@@ -184,7 +184,7 @@ export default function ListingDetail() {
           {l.sample ? (
             <div className="side-card accent" id="alerts">
               <h3>Looking for a book like this?</h3>
-              <p className="sc-text">This one is an example, but real books in {l.state} and other states are listed as sellers come to market. Tell us what you want and we'll email you when one matches.</p>
+              <p className="sc-text">This one is an example. Tell us what you want and we'll email you when a real book that matches is listed.</p>
               <BuyerAlertForm compact source="example-listing" preset={{ states: l.stateCode, types: [l.type], listingCode: l.code }} />
             </div>
           ) : !isSold ? (

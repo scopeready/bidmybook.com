@@ -51,6 +51,17 @@ then it still appears on the site, rendered in the browser.
   `nda_request`, `contact`, `valuation`, `buyer_alert`. Read it in the Supabase
   dashboard; set `handled = true` once dealt with.
 
+## Private deal scoring
+
+Every listing submission is scored inside the database the moment it arrives and
+the result is saved to `bmb_book_scores` (owner only: row level security on, no
+policies, no grants to the public key). The score is included in the owner's text
+alert. To re-score a submission: `select public.bmb_score_submission('<submission id>');`
+Market roll-up: `select * from public.bmb_market_summary;`
+When a book sells, fill in `sold_price` and `sold_on` on its row so the model can
+be checked against real prices. The scoring rules live in the database, not in
+this repo.
+
 ## Paid tool: statement reader
 
 `/statement-reader` is locked. The page is public, but the engine that reads

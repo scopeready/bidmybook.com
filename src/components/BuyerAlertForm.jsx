@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useToast } from './ui'
 import { submitBuyerAlert } from '../lib/store'
 import { PRODUCT_TYPES } from '../lib/data'
-import { CONTACT_EMAIL } from '../lib/site'
+import { CONTACT_EMAIL, PRICES } from '../lib/site'
 
 const SIZES = ['Any size', 'Under $50K in annual commissions', '$50K to $150K', '$150K to $500K', '$500K+']
 
@@ -34,7 +34,7 @@ export default function BuyerAlertForm({ preset = {}, compact = false, source = 
     return (
       <div className="alert-form alert-done">
         <h3>You're on the buyer list.</h3>
-        <p>We'll check your license, then email you at <strong>{f.email}</strong> when a book matching your criteria is listed. There's no charge to be on the list.</p>
+        <p>We'll check your license, then email you at <strong>{f.email}</strong> when a book matching your criteria is listed. Being on the list is free. Buyer Access (${PRICES.buyer} a month, cancel any time) starts only when you ask for an introduction to a seller.</p>
         <p style={{ marginTop: 10 }}><Link to="/guides/how-to-buy-a-book-of-business">Read the buyer's due diligence guide</Link> while you wait.</p>
       </div>
     )

@@ -38,7 +38,7 @@ export const GUIDES = [
     body: () => (
       <>
         <h2>Published multiples by product line</h2>
-        <p>Private sale prices are almost never disclosed, so nobody has a complete record of what books sell for. What exists are ranges published by FMOs, advisors and trade magazines. They agree more than you might expect.</p>
+        <p>Private sale prices are almost never disclosed, so nobody has a complete record of what books sell for. What exists are ranges published by FMOs, advisors and trade magazines.</p>
         <div className="table-scroll">
           <table className="val-table">
             <thead><tr><th>Product line</th><th>Typical multiple</th><th>Applied to</th><th>Source</th></tr></thead>
@@ -132,7 +132,7 @@ export const GUIDES = [
         <p>Medicare books generally sell for 1.5 to 2.5 times annual renewal commissions. Use the <Link to="/valuation">calculator</Link> for a starting range and read <Link to="/guides/medicare-book-of-business-valuation">how books are valued</Link>. Decide early whether you want cash at closing or the highest total price, because you rarely get both.</p>
 
         <h2>4. Find buyers without announcing your exit</h2>
-        <p>You have four routes: an offer from your FMO, a direct sale to an agent you know, a broker, or a marketplace listing. They differ in price, effort and confidentiality. <Link to="/guides/ways-to-sell-your-book">Compare the options</Link>. Whichever you choose, try to hear from more than one buyer.</p>
+        <p>You have five routes: an offer from your FMO, a direct sale to an agent you know, a broker, a marketplace listing, or a handover to a successor inside your own agency. They differ in price, effort and confidentiality. <Link to="/guides/ways-to-sell-your-book">Compare the options</Link>. Whichever you choose, try to hear from more than one buyer.</p>
 
         <h2>5. Sign an NDA before sharing documents</h2>
         <p>Share statements only after a mutual NDA is signed. Even then, hold back client-level data. Buyers can price a book from carrier reports and aggregates. Names, Medicare numbers and contact details stay with you until the purchase agreement is signed and the handover is permitted under your carrier contracts. See the <Link to="/guides/cms-hipaa-rules-book-of-business-sale">compliance guide</Link>.</p>
@@ -360,7 +360,7 @@ export const GUIDES = [
     short: 'Exit options',
     description: 'FMO buyout, direct sale to another agent, business broker, online marketplace or internal succession: how each way of selling an insurance book of business compares on price, cost, speed and confidentiality.',
     updated: '2026-12-24',
-    answer: 'An agent can sell a book of business five ways: accept a buyout from an FMO or upline, sell directly to another agent, hire a business broker, list on a marketplace, or hand over to a successor inside the agency. FMO buyouts are fastest. Brokers do the most work and charge a percentage. Marketplaces cost the least and reach the most buyers but leave the negotiation to you.',
+    answer: 'An agent can sell a book of business five ways: accept a buyout from an FMO or upline, sell directly to another agent, hire a business broker, list on a marketplace, or hand over to a successor inside the agency. FMO buyouts are fastest. Brokers do the most work and charge a percentage. Marketplaces cost the least and leave the negotiation to you.',
     sources: [],
     faqs: [
       { q: 'What is the best way to sell an insurance book of business?', a: 'It depends on what you value. For speed and simplicity, an FMO or upline buyout. For hands-on help, a broker. For the widest reach at the lowest cost, a marketplace listing. Getting offers from more than one route is the surest way to know you were paid fairly.' },

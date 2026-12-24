@@ -10,7 +10,7 @@ const ROWS = [
   ['Anonymous until you approve a buyer', 'yes', 'yes', 'n/a'],
   ['Listing review and license check', 'yes', 'yes', 'yes'],
   ['Mutual NDA sent for e-signature', 'yes', 'yes', 'yes'],
-  ['Featured placement', 'no', 'yes', 'n/a'],
+  ['Shown first on the home and listings pages', 'no', 'yes', 'n/a'],
   ['Emailed to matching registered buyers', 'no', 'yes', 'n/a'],
   ['Pricing review call', 'no', 'yes', 'n/a'],
   ['Commission statement reader, 1 year', 'no', 'yes', 'n/a'],
@@ -23,9 +23,9 @@ const ROWS = [
 const FAQS = [
   { q: 'Does BidMyBook take a commission on the sale?', a: `No. Sellers pay a one-time listing fee of $${PRICES.basic} or $${PRICES.pro} and buyers pay $${PRICES.buyer} a month while they are requesting introductions. There is no success fee, percentage or closing charge, so the seller keeps the full sale price.` },
   { q: 'When do I pay?', a: 'After your listing has been reviewed and approved. Submitting a listing costs nothing. We email a secure payment link once we have checked your license and confirmed the listing is ready to publish.' },
-  { q: 'Can I upgrade from Basic to Pro later?', a: `Yes. Pay the $${PRICES.pro - PRICES.basic} difference at any time and the listing moves to featured placement and is emailed to matching buyers.` },
-  { q: 'What if my book sells quickly?', a: 'Then the listing did its job. The fee is a one-time charge for publishing the listing, not a subscription, so there is nothing to cancel. Tell us when you have a signed agreement and we will mark the listing sold.' },
-  { q: 'Are listing fees refundable?', a: 'You pay only after your listing is approved, and the fee is not refundable once the listing is published. Pro listings are covered by the 60-day promise: if no qualified buyer inquires in 60 days, we extend the listing free, review the pricing with you and send it to matching buyers again.' },
+  { q: 'Can I upgrade from Basic to Pro later?', a: `Yes. Pay the $${PRICES.pro - PRICES.basic} difference at any time and the listing moves to the top of the listings page and is emailed to matching buyers.` },
+  { q: 'What happens after I submit a listing?', a: 'A person reviews it and checks your license, normally within one business day, and emails you any questions along with a payment link. Once you pay, the listing is published. On Pro it is also emailed to matching buyers, and we send your access code for the commission statement reader so you can check your figures against your statements. When a buyer asks for an introduction, we check their license and send the request to you to approve or decline.' },
+  { q: 'Are listing fees refundable?', a: 'You pay only after your listing is approved, and the fee is not refundable once the listing is published. Pro listings are covered by the 60-day promise: if no license-checked buyer asks for an introduction in 60 days, we review the pricing with you, send the listing to matching buyers again and add 60 days to its term.' },
   { q: 'Why do buyers pay a subscription?', a: `Browsing and listing alerts are free. The $${PRICES.buyer} monthly fee applies once a buyer wants introductions to sellers. It keeps requests to people who intend to buy, which protects sellers' time, and it can be cancelled at any time.` },
 ]
 
@@ -44,7 +44,7 @@ export default function Pricing() {
             '@type': 'OfferCatalog', name: 'BidMyBook plans',
             itemListElement: [
               { '@type': 'Offer', name: 'Seller Basic listing', price: String(PRICES.basic), priceCurrency: 'USD', description: 'One anonymous listing for six months.' },
-              { '@type': 'Offer', name: 'Seller Pro listing', price: String(PRICES.pro), priceCurrency: 'USD', description: 'Up to three listings for twelve months with featured placement and buyer email.' },
+              { '@type': 'Offer', name: 'Seller Pro listing', price: String(PRICES.pro), priceCurrency: 'USD', description: 'Up to three listings for twelve months, shown first and emailed to matching buyers.' },
               { '@type': 'Offer', name: 'Buyer Access', price: String(PRICES.buyer), priceCurrency: 'USD', description: 'Monthly subscription for introductions to sellers.' },
             ],
           },
@@ -84,7 +84,7 @@ export default function Pricing() {
               <ul className="p-features">
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Everything in Basic</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Up to 3 listings, live for 12 months</li>
-                <li><span className="pf-check"><Icon name="check" size={15} /></span> Featured placement on the home page and in search</li>
+                <li><span className="pf-check"><Icon name="check" size={15} /></span> Shown first on the home page and the listings page</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Emailed to every registered buyer whose criteria match</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> A pricing review call before you go live</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> <Link to="/statement-reader" className="sr-inlink">Commission statement reader</Link> for a year</li>
@@ -165,7 +165,7 @@ export default function Pricing() {
           <div className="g-badge"><div className="g-num">60</div><div className="g-lbl">Day promise</div></div>
           <div className="g-text">
             <h3>The 60-day Pro promise.</h3>
-            <p>If a Seller Pro listing gets no qualified buyer inquiry in its first 60 days, we extend it at no charge, review the pricing with you, and send it again to every registered buyer whose criteria match. It is an extension and relaunch, not a cash refund.</p>
+            <p>If a Seller Pro listing gets no introduction request from a license-checked buyer in its first 60 days, we review the pricing with you, send the listing again to every registered buyer whose criteria match, and add 60 days to its term at no charge. It is a relaunch, not a cash refund.</p>
           </div>
         </Reveal>
       </div>

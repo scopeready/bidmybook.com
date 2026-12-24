@@ -117,7 +117,7 @@ const overview = `# BidMyBook
 
 ## Key facts
 
-- Seller Basic: $${PRICES.basic} one time (1 listing, 6 months). Seller Pro: $${PRICES.pro} one time (up to 3 listings, 12 months, featured placement). Buyer Access: $${PRICES.buyer} per month, needed only to be introduced to a seller.
+- Seller Basic: $${PRICES.basic} one time (1 listing, 6 months). Seller Pro: $${PRICES.pro} one time (up to 3 listings, 12 months, shown first and emailed to matching buyers). Buyer Access: $${PRICES.buyer} per month, needed only to be introduced to a seller.
 - BidMyBook takes no commission or success fee. Payment is collected after a listing is reviewed and approved.
 - BidMyBook is a listing marketplace. It is not a broker, law firm, escrow agent or insurance agency, and it never collects client-level data. Its statement reader runs in the seller's browser and uploads nothing.
 - Listings marked "Example listing" illustrate the format and are not for sale. Live listings right now: ${live.length}.

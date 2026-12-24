@@ -155,7 +155,7 @@ export default function StatementReader() {
                 <Link to="/sell?plan=pro" className="btn btn-gold">Get Seller Pro, ${PRICES.pro}</Link>
                 <Link to="/valuation" className="btn btn-outline-dark">Use the free calculator</Link>
               </div>
-              <p className="form-fine">You pay after we approve your listing. Then we email your access code. Questions? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+              <p className="form-fine">You pay after we approve your listing. Then we email your access code, and you can correct the listing with the reader's figures before it goes live. Questions? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
             </div>
           )}
         </div>
@@ -164,7 +164,7 @@ export default function StatementReader() {
       <section className="section white-section">
         <div className="text-center">
           <div className="section-tag">Statement reader questions</div>
-          <h2 className="section-h2">Private by design.</h2>
+          <h2 className="section-h2">What happens to your files.</h2>
         </div>
         <Faq items={FAQS} />
       </section>

@@ -6,8 +6,8 @@ import { estimateValue, fmtMoney } from '../lib/valuation'
 import { breadcrumbLd } from '../lib/head'
 import { CONTACT_EMAIL, PRICES } from '../lib/site'
 
-const REQUIRED = ['productType', 'states', 'clients', 'commissions', 'retention', 'yearsInForce', 'carriers', 'reason']
-const OPTIONAL = ['carrierMix', 'avgAge', 'planMix', 'trend', 'geo', 'transition', 'partial', 'crossSell', 'notes']
+const REQUIRED = ['productType', 'states', 'clients', 'commissions', 'retention', 'yearsInForce', 'carriers']
+const OPTIONAL = ['reason', 'carrierMix', 'avgAge', 'planMix', 'trend', 'geo', 'transition', 'partial', 'crossSell', 'notes']
 const TYPE_MAP = { 'Medicare Advantage': 'ma', 'Medicare Supplement': 'ms', 'Medicare Advantage + Supplement': 'ma', 'Part D / PDP': 'ms', 'Life + Medicare': 'multi', 'Life Insurance Only': 'life', 'Annuities': 'life', 'P&C / Multi-Line': 'pnc' }
 
 export default function Sell() {
@@ -65,10 +65,9 @@ export default function Sell() {
         <p className="done-text">
           We review every listing by hand and check your license before it goes live. We'll email <strong>{f.email}</strong> within one business day with any questions and a secure payment link ({plan === 'pro' ? `Seller Pro, $${PRICES.pro}` : `Seller Basic, $${PRICES.basic}`}). Nothing is published or charged until then.
         </p>
-        <p className="done-sub">While you wait: ask each carrier how it handles agent-of-record transfers, and pull your last 24 months of commission statements. Buyers will ask for both.</p>
+        <p className="done-sub">While you wait: ask each carrier how it handles agent-of-record transfers, and pull your last 24 months of commission statements. Buyers will ask for both.{plan === 'pro' ? ' Your access code for the statement reader arrives with your payment receipt, so you can check your figures against those statements before the listing goes live.' : ''}</p>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link to="/guides/how-to-sell-a-medicare-book-of-business" className="btn btn-gold">Read the seller's guide</Link>
-          <Link to="/listings" className="btn btn-outline-dark">Browse listings</Link>
         </div>
       </div>
     )
@@ -83,13 +82,13 @@ export default function Sell() {
       />
 
       <PageHero tag="Sell your book" title={<>List your book <em>anonymously.</em></>}>
-        About ten minutes. No client names, no agency name. You pay a flat fee after we approve the listing, and nothing when you sell.
+        About ten minutes, and your best estimates are fine to start. No client names, no agency name. You pay a flat fee after we approve the listing, and nothing when you sell.
       </PageHero>
 
       <div className="wizard-wrap" style={{ paddingTop: 50 }}>
         {/* PROGRESS */}
         <div className="wizard-progress">
-          {['Choose plan', 'Book details', 'Your info'].map((label, i) => (
+          {['Book details', 'Your details', 'Choose plan'].map((label, i) => (
             <div key={label} className={`wp-step ${i === step ? 'current' : ''} ${i < step ? 'done' : ''}`}>
               <div className="wp-dot">{i < step ? '✓' : i + 1}</div>
               <div className="wp-label">{label}</div>
@@ -97,10 +96,10 @@ export default function Sell() {
           ))}
         </div>
 
-        {/* STEP 1: PLAN */}
-        {step === 0 && (
+        {/* STEP 3: PLAN */}
+        {step === 2 && (
           <div className="form-card">
-            <span className="step-label">Step 1 of 3</span>
+            <span className="step-label">Step 3 of 3</span>
             <h2>Choose your listing plan</h2>
             <p className="fc-sub">A flat fee, paid once. On a $300,000 sale a 10% broker fee would be $30,000. BidMyBook takes nothing from the sale.</p>
             <div className="plan-selector">
@@ -113,23 +112,33 @@ export default function Sell() {
                 <div className="po-badge">Recommended</div>
                 <div className="po-name">Pro</div>
                 <div className="po-price">${PRICES.pro}</div>
-                <div className="po-desc">Up to 3 listings · 12 months · Featured placement · Emailed to matching buyers · Pricing review call · Statement reader · 60-day promise</div>
+                <div className="po-desc">Up to 3 listings · 12 months · Shown first · Emailed to matching buyers · Pricing review call · Statement reader · 60-day promise</div>
               </div>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, marginBottom: 22 }}>
-              Payment is collected <strong>after</strong> your listing is reviewed and approved. <Link to="/pricing">Compare plans</Link>
-            </p>
-            <div className="wizard-nav">
-              <span />
-              <button className="btn btn-gold" onClick={() => setStep(1)}>Continue</button>
+            <div className="next-steps">
+              <strong>What happens after you submit</strong>
+              <ol>
+                <li>A person reviews the listing and checks your license, normally within one business day.</li>
+                <li>We email you any questions and a payment link. Nothing is charged or published before that.</li>
+                <li>Once you pay, the listing goes live{plan === 'pro' ? ', it is emailed to matching buyers, and we send your statement reader access code' : ''}.</li>
+                <li>Each buyer request comes to you to approve or decline.</li>
+              </ol>
+              <Link to="/pricing">Compare plans</Link>
             </div>
+            <div className="wizard-nav">
+              <button className="btn btn-outline-dark" onClick={() => setStep(1)}>Back</button>
+              <button className="btn btn-gold" disabled={!step2Valid || busy} onClick={submit}>{busy ? 'Submitting…' : 'Submit my listing'}</button>
+            </div>
+            <p style={{ fontSize: 12.5, color: 'var(--muted)', marginTop: 16, lineHeight: 1.65 }}>
+              By submitting you agree to our <Link to="/terms">terms of use</Link>. Payment is collected after approval, not before.
+            </p>
           </div>
         )}
 
-        {/* STEP 2: BOOK DETAILS */}
-        {step === 1 && (
+        {/* STEP 1: BOOK DETAILS */}
+        {step === 0 && (
           <div className="form-card">
-            <span className="step-label">Step 2 of 3</span>
+            <span className="step-label">Step 1 of 3</span>
             <h2>Your book details</h2>
             <p className="fc-sub">This is what appears in your <strong>public, anonymous</strong> listing: the numbers buyers need, with no client names, agency name or contact details.</p>
 
@@ -146,8 +155,8 @@ export default function Sell() {
             </div>
 
             {nav?.prefill
-              ? <p className="sr-callout">We filled in the totals from your statements. Check each one before you continue.</p>
-              : <p className="sr-callout">Want these filled in for you? <Link to="/statement-reader">The statement reader</Link> takes them from your commission statements. It comes with Seller Pro.</p>}
+              ? <p className="sr-callout">{nav.from === 'calculator' ? 'We carried over the numbers you entered in the calculator. Fill in the rest.' : 'We filled in the totals from your statements. Check each one before you continue.'}</p>
+              : <p className="sr-callout">Not sure of a figure? Enter your best estimate. Seller Pro includes <Link to="/statement-reader">the statement reader</Link>, which works the numbers out from your commission statements so you can correct the listing before it goes live.</p>}
 
             <div className="field-group-head"><span className="fgh-dot req" /> Required</div>
             <div className="form-group">
@@ -188,7 +197,7 @@ export default function Sell() {
               </div>
             </div>
             <div className="form-group">
-              <label>Reason for selling <span className="req-star">*</span></label>
+              <label>Reason for selling</label>
               <select value={f.reason} onChange={set('reason')}>
                 <option value="">Select a reason...</option>
                 <option>Retiring</option>
@@ -277,18 +286,18 @@ export default function Sell() {
             </div>
 
             <div className="wizard-nav" style={{ marginTop: 26 }}>
-              <button className="btn btn-outline-dark" onClick={() => setStep(0)}>Back</button>
-              <button className="btn btn-gold" disabled={!step1Valid} onClick={() => { setStep(2); window.scrollTo(0, 0) }}>
+              <span />
+              <button className="btn btn-gold" disabled={!step1Valid} onClick={() => { setStep(1); window.scrollTo(0, 0) }}>
                 {step1Valid ? 'Continue' : 'Complete the required fields'}
               </button>
             </div>
           </div>
         )}
 
-        {/* STEP 3: CONTACT */}
-        {step === 2 && (
+        {/* STEP 2: CONTACT */}
+        {step === 1 && (
           <div className="form-card">
-            <span className="step-label">Step 3 of 3</span>
+            <span className="step-label">Step 2 of 3</span>
             <h2>Your contact details</h2>
             <p className="fc-sub">These are <strong>never shown publicly</strong>. We use them to check your license and to tell you when a buyer asks for an introduction.</p>
             <div className="form-row">
@@ -314,15 +323,14 @@ export default function Sell() {
             <div className="form-group">
               <label>NPN or state license number <span className="req-star">*</span></label>
               <input value={f.license} onChange={set('license')} placeholder="e.g. 12345678" />
-              <span className="field-hint">We check every seller's license against state records before a listing goes live. It's why buyers can trust what they see here.</span>
+              <span className="field-hint">We check every seller's license against state records before a listing goes live. Your number is never shown.</span>
             </div>
             <div className="wizard-nav" style={{ marginTop: 26 }}>
-              <button className="btn btn-outline-dark" onClick={() => setStep(1)}>Back</button>
-              <button className="btn btn-gold" disabled={!step2Valid || busy} onClick={submit}>{busy ? 'Submitting…' : 'Submit my listing'}</button>
+              <button className="btn btn-outline-dark" onClick={() => { setStep(0); window.scrollTo(0, 0) }}>Back</button>
+              <button className="btn btn-gold" disabled={!step2Valid} onClick={() => { setStep(2); window.scrollTo(0, 0) }}>
+                {step2Valid ? 'Continue' : 'Complete the required fields'}
+              </button>
             </div>
-            <p style={{ fontSize: 12.5, color: 'var(--muted)', marginTop: 16, lineHeight: 1.65 }}>
-              By submitting you agree to our <Link to="/terms">terms of use</Link>. We review listings within one business day. Payment is collected after approval, not before.
-            </p>
           </div>
         )}
       </div>
