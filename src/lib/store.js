@@ -1,6 +1,8 @@
-// Data access layer: Supabase when configured, seed data + localStorage otherwise.
-import { supabase, hasBackend } from './supabase'
+// Data access layer: Supabase when reachable, build-time snapshot or example
+// listings otherwise. Form submissions also keep a local copy for the dashboard.
+import { restSelect, restInsert, hasBackend } from './supabase'
 import { LISTINGS } from './data'
+import { LISTING_COLUMNS, rowToListing, sortListings } from './listings'
 
 const LS = {
   get(key, fallback) {
@@ -10,45 +12,27 @@ const LS = {
 }
 
 // ── Listings ──
-function rowToListing(r) {
-  return {
-    id: r.slug || r.id, code: r.code, type: r.type, typeLabel: r.type_label,
-    title: r.title, state: r.state, stateCode: r.state_code, region: r.region,
-    clients: r.clients, commissions: Number(r.annual_commissions), retention: Number(r.retention),
-    avgAge: r.avg_client_age, yearsInForce: Number(r.years_in_force), carriers: r.carriers,
-    carrierMix: r.carrier_mix, planMix: r.plan_mix, trend: r.trend, geo: r.geo,
-    transition: r.transition, partial: r.partial_sale, crossSell: r.cross_sell,
-    price: r.asking_price ? Number(r.asking_price) : null, soldPrice: r.sold_price ? Number(r.sold_price) : null,
-    status: r.status, featured: r.featured, badge: r.badge, badgeLabel: r.badge_label,
-    listedDays: r.created_at ? Math.max(1, Math.round((Date.now() - new Date(r.created_at)) / 86400000)) : 1,
-    summary: r.summary, docs: r.docs || [],
+// Snapshot embedded in prerendered pages, so first paint has data without a round trip.
+export function getInitialListings() {
+  if (typeof window !== 'undefined' && window.__BMB_DATA__ && Array.isArray(window.__BMB_DATA__.listings)) {
+    return window.__BMB_DATA__.listings
   }
+  return null
 }
-
-const withTimeout = (promise, ms) =>
-  Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))])
 
 let listingsCache = null
 export async function getListings() {
   if (listingsCache) return listingsCache
   if (hasBackend) {
     try {
-      const { data, error } = await withTimeout(
-        supabase
-          .from('bmb_listings')
-          .select('*')
-          .in('status', ['active', 'under_offer', 'sold'])
-          .order('featured', { ascending: false })
-          .order('created_at', { ascending: false }),
-        6000
-      )
-      if (!error && data && data.length > 0) {
-        listingsCache = data.map(rowToListing)
+      const data = await restSelect('bmb_listings', `select=${LISTING_COLUMNS}&status=in.(active,under_offer,sold)`)
+      if (Array.isArray(data) && data.length > 0) {
+        listingsCache = sortListings(data.map(rowToListing))
         return listingsCache
       }
-    } catch { /* fall through to seed */ }
+    } catch { /* fall through */ }
   }
-  listingsCache = LISTINGS
+  listingsCache = getInitialListings() || sortListings(LISTINGS)
   return listingsCache
 }
 
@@ -57,42 +41,40 @@ export async function getListing(id) {
   return all.find((l) => l.id === id) || null
 }
 
-// ── Listing submissions (seller wizard) ──
-export async function submitListing(payload) {
+// ── Submissions ──
+async function submit(kind, payload, localKey) {
+  let saved = false
   if (hasBackend) {
     try {
-      const { error } = await withTimeout(supabase.from('bmb_submissions').insert([{ kind: 'listing', payload }]), 5000)
-      if (!error) return { ok: true }
-    } catch { /* fall through to local */ }
+      await restInsert('bmb_submissions', { kind, payload })
+      saved = true
+    } catch { /* keep the local copy below */ }
   }
-  const subs = LS.get('bmb_submissions', [])
-  subs.push({ ...payload, submittedAt: new Date().toISOString() })
-  LS.set('bmb_submissions', subs)
-  return { ok: true, local: !hasBackend }
+  const ok = saved || !hasBackend
+  if (ok && localKey) {
+    const items = LS.get(localKey, [])
+    items.push({ ...payload, submittedAt: new Date().toISOString() })
+    LS.set(localKey, items)
+  }
+  return { ok, saved }
 }
 
-export function getMySubmissions() {
-  return LS.get('bmb_submissions', [])
-}
+export const submitListing = (payload) => submit('listing', payload, 'bmb_submissions')
+export const submitContact = (payload) => submit('contact', payload, 'bmb_contacts')
+export const submitValuationLead = (payload) => submit('valuation', payload, null)
+export const submitBuyerAlert = (payload) => submit('buyer_alert', payload, 'bmb_alerts')
 
-// ── NDA requests ──
-export async function requestNda(listing, buyer) {
+export function requestNda(listing, buyer) {
   const record = {
     listingId: listing.id, listingCode: listing.code, listingTitle: listing.title,
     buyer, status: 'pending', requestedAt: new Date().toISOString(),
   }
-  if (hasBackend) {
-    try { await withTimeout(supabase.from('bmb_submissions').insert([{ kind: 'nda_request', payload: record }]), 5000) } catch { /* keep local copy */ }
-  }
-  const reqs = LS.get('bmb_nda_requests', [])
-  reqs.push(record)
-  LS.set('bmb_nda_requests', reqs)
-  return { ok: true }
+  return submit('nda_request', record, 'bmb_nda_requests')
 }
 
-export function getMyNdaRequests() {
-  return LS.get('bmb_nda_requests', [])
-}
+export const getMySubmissions = () => LS.get('bmb_submissions', [])
+export const getMyNdaRequests = () => LS.get('bmb_nda_requests', [])
+export const getMyAlerts = () => LS.get('bmb_alerts', [])
 
 // ── Saved listings ──
 export function getSaved() { return LS.get('bmb_saved', []) }
@@ -101,30 +83,6 @@ export function toggleSaved(id) {
   const next = saved.includes(id) ? saved.filter((s) => s !== id) : [...saved, id]
   LS.set('bmb_saved', next)
   return next
-}
-
-// ── Contact / leads ──
-export async function submitContact(payload) {
-  if (hasBackend) {
-    try {
-      const { error } = await withTimeout(supabase.from('bmb_submissions').insert([{ kind: 'contact', payload }]), 5000)
-      if (!error) return { ok: true }
-    } catch { /* fall through to local */ }
-  }
-  const msgs = LS.get('bmb_contacts', [])
-  msgs.push({ ...payload, at: new Date().toISOString() })
-  LS.set('bmb_contacts', msgs)
-  return { ok: true, local: !hasBackend }
-}
-
-export async function submitValuationLead(payload) {
-  if (hasBackend) {
-    try {
-      const { error } = await withTimeout(supabase.from('bmb_submissions').insert([{ kind: 'valuation', payload }]), 5000)
-      if (!error) return { ok: true }
-    } catch { /* fall through to local */ }
-  }
-  return { ok: true, local: true }
 }
 
 // ── Lightweight account (profile stored locally; Supabase auth when configured) ──

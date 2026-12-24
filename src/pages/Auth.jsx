@@ -1,28 +1,26 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Seo, useToast } from '../components/ui'
-import { supabase, hasBackend } from '../lib/supabase'
+import React, { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Seo, Icon, useToast } from '../components/ui'
+import { getSupabase, hasBackend } from '../lib/supabase'
 import { saveProfile, getProfile } from '../lib/store'
+import { CONTACT_EMAIL } from '../lib/site'
 
 export default function Auth() {
   const toast = useToast()
   const nav = useNavigate()
-  const existing = getProfile()
   const [mode, setMode] = useState('register')
   const [role, setRole] = useState('seller')
   const [f, setF] = useState({ firstName: '', lastName: '', email: '', password: '', license: '', licenseState: '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
-  if (existing) {
-    nav('/dashboard')
-    return null
-  }
+  useEffect(() => { if (getProfile()) nav('/dashboard', { replace: true }) }, [nav])
 
   const register = async () => {
-    if (!f.firstName || !f.email || (mode === 'register' && !f.license)) {
-      toast('Please complete the required fields.', 'error'); return
+    if (!f.firstName || !f.email || !f.license || (hasBackend && f.password.length < 8)) {
+      toast('Please complete the required fields. Passwords need at least 8 characters.', 'error'); return
     }
     if (hasBackend && f.password) {
+      const supabase = await getSupabase()
       const { error } = await supabase.auth.signUp({
         email: f.email, password: f.password,
         options: { data: { first_name: f.firstName, last_name: f.lastName, role, license: f.license, license_state: f.licenseState } },
@@ -30,13 +28,14 @@ export default function Auth() {
       if (error) { toast(error.message, 'error'); return }
     }
     saveProfile({ ...f, role, verified: false, joinedAt: new Date().toISOString() })
-    toast(`✓ Welcome to BidMyBook, ${f.firstName}! Your ${role} account is created — license verification usually takes under 24 hours.`)
+    toast(`Welcome, ${f.firstName}. Your account is set up. We'll check your license within one business day.`)
     nav('/dashboard')
   }
 
   const signin = async () => {
     if (!f.email) { toast('Enter your email.', 'error'); return }
     if (hasBackend && f.password) {
+      const supabase = await getSupabase()
       const { data, error } = await supabase.auth.signInWithPassword({ email: f.email, password: f.password })
       if (error) { toast(error.message, 'error'); return }
       const meta = data.user?.user_metadata || {}
@@ -44,55 +43,54 @@ export default function Auth() {
     } else {
       saveProfile({ firstName: f.email.split('@')[0], lastName: '', email: f.email, role: 'buyer', license: '', licenseState: '', verified: false })
     }
-    toast('✓ Signed in.')
+    toast('Signed in.')
     nav('/dashboard')
   }
 
   return (
     <>
-      <Seo title="Sign In / Register — BidMyBook" description="Create your verified BidMyBook account to list your book or browse full listing details." />
+      <Seo title="Sign In or Register | BidMyBook" description="Create a BidMyBook account to keep track of your listing, saved books and introduction requests." noindex />
       <div className="auth-wrap">
         <div className="auth-left">
-          <h1>One Account.<br />Both Sides of<br />the <em>Deal.</em></h1>
-          <p>Whether you're selling the book you spent 20 years building or acquiring your next block of renewals — it starts with a verified profile.</p>
+          <h1>One account for<br />selling or <em>buying.</em></h1>
+          <p>An account keeps your listing, saved books and introduction requests in one place. You don't need one to browse, get an estimate or submit a listing.</p>
           <div className="auth-points">
-            <div className="auth-point"><span>✦</span> License verification within 24 hours — it's what keeps tire-kickers out</div>
-            <div className="auth-point"><span>✦</span> Sellers stay 100% anonymous until they approve each NDA</div>
-            <div className="auth-point"><span>✦</span> Buyers see full metrics on every active listing</div>
-            <div className="auth-point"><span>✦</span> APA templates and due diligence tools included</div>
+            <div className="auth-point"><span><Icon name="check" size={16} /></span> We check every license against state records</div>
+            <div className="auth-point"><span><Icon name="check" size={16} /></span> Sellers stay anonymous until they approve a buyer</div>
+            <div className="auth-point"><span><Icon name="check" size={16} /></span> Free to create, with no payment details needed</div>
           </div>
         </div>
         <div className="auth-right">
           <div className="auth-card">
-            <h2>{mode === 'register' ? 'Create Your Account' : 'Welcome Back'}</h2>
-            <p className="auth-sub">{mode === 'register' ? 'Free to create. Verification starts immediately.' : 'Sign in to your dashboard.'}</p>
+            <h2>{mode === 'register' ? 'Create your account' : 'Sign in'}</h2>
+            <p className="auth-sub">{mode === 'register' ? 'Free. Takes about a minute.' : 'Sign in to your dashboard.'}</p>
             <div className="auth-toggle">
               <button className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Register</button>
-              <button className={mode === 'signin' ? 'active' : ''} onClick={() => setMode('signin')}>Sign In</button>
+              <button className={mode === 'signin' ? 'active' : ''} onClick={() => setMode('signin')}>Sign in</button>
             </div>
 
             {mode === 'register' && (
               <>
                 <div className="role-cards">
                   <button className={`role-card ${role === 'seller' ? 'selected' : ''}`} onClick={() => setRole('seller')}>
-                    <div className="rc-icon">💼</div>
-                    <div className="rc-name">I'm Selling</div>
+                    <div className="rc-icon"><Icon name="tag" size={24} /></div>
+                    <div className="rc-name">I'm selling</div>
                     <div className="rc-desc">List my book of business</div>
                   </button>
                   <button className={`role-card ${role === 'buyer' ? 'selected' : ''}`} onClick={() => setRole('buyer')}>
-                    <div className="rc-icon">🔍</div>
-                    <div className="rc-name">I'm Buying</div>
-                    <div className="rc-desc">Acquire books & renewals</div>
+                    <div className="rc-icon"><Icon name="chart" size={24} /></div>
+                    <div className="rc-name">I'm buying</div>
+                    <div className="rc-desc">Acquire a book of renewals</div>
                   </button>
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label>First Name <span className="req-star">*</span></label>
-                    <input value={f.firstName} onChange={set('firstName')} placeholder="John" />
+                    <label>First name <span className="req-star">*</span></label>
+                    <input value={f.firstName} onChange={set('firstName')} autoComplete="given-name" />
                   </div>
                   <div className="form-group">
-                    <label>Last Name</label>
-                    <input value={f.lastName} onChange={set('lastName')} placeholder="Smith" />
+                    <label>Last name</label>
+                    <input value={f.lastName} onChange={set('lastName')} autoComplete="family-name" />
                   </div>
                 </div>
               </>
@@ -100,33 +98,33 @@ export default function Auth() {
 
             <div className="form-group">
               <label>Email <span className="req-star">*</span></label>
-              <input type="email" value={f.email} onChange={set('email')} placeholder="john@youragency.com" />
+              <input type="email" value={f.email} onChange={set('email')} autoComplete="email" />
             </div>
             <div className="form-group">
               <label>Password {hasBackend && <span className="req-star">*</span>}</label>
-              <input type="password" value={f.password} onChange={set('password')} placeholder="••••••••" />
+              <input type="password" value={f.password} onChange={set('password')} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} />
             </div>
 
             {mode === 'register' && (
               <div className="form-row">
                 <div className="form-group">
-                  <label>Insurance License # <span className="req-star">*</span></label>
-                  <input value={f.license} onChange={set('license')} placeholder="A-1234567" />
+                  <label>NPN or license number <span className="req-star">*</span></label>
+                  <input value={f.license} onChange={set('license')}  />
                 </div>
                 <div className="form-group">
-                  <label>License State</label>
-                  <input value={f.licenseState} onChange={set('licenseState')} placeholder="FL" />
+                  <label>License state</label>
+                  <input value={f.licenseState} onChange={set('licenseState')} placeholder="e.g. TX" />
                 </div>
               </div>
             )}
 
             <button className="btn btn-gold btn-block" onClick={mode === 'register' ? register : signin}>
-              {mode === 'register' ? (role === 'seller' ? 'Create Seller Account →' : 'Create Buyer Account →') : 'Sign In →'}
+              {mode === 'register' ? 'Create account' : 'Sign in'}
             </button>
             <p className="auth-note">
               {mode === 'register'
-                ? 'By registering you agree to our Terms of Use. We verify every license before granting full marketplace access.'
-                : 'Forgot your password? Email hello@bidmybook.com and we\'ll get you back in.'}
+                ? <>By registering you agree to our <Link to="/terms">terms of use</Link> and <Link to="/privacy">privacy policy</Link>.</>
+                : <>Forgot your password? Email {CONTACT_EMAIL} and we'll reset it.</>}
             </p>
           </div>
         </div>

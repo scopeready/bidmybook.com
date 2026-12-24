@@ -1,29 +1,34 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Seo, useToast } from '../components/ui'
+import { Seo, Icon, useListings, useToast } from '../components/ui'
 import ListingCard from '../components/ListingCard'
-import { getProfile, clearProfile, getMyNdaRequests, getMySubmissions, getSaved, toggleSaved, getListings } from '../lib/store'
-import { supabase, hasBackend } from '../lib/supabase'
+import { getProfile, clearProfile, getMyNdaRequests, getMySubmissions, getMyAlerts, getSaved, toggleSaved } from '../lib/store'
+import { isReal, isOpen } from '../lib/listings'
+import { getSupabase, hasBackend } from '../lib/supabase'
 
 export default function Dashboard() {
   const nav = useNavigate()
   const toast = useToast()
-  const profile = getProfile()
+  const [profile, setProfile] = useState(null)
   const [tab, setTab] = useState('overview')
-  const [all, setAll] = useState([])
-  const [saved, setSaved] = useState(getSaved())
-  const ndas = getMyNdaRequests()
-  const submissions = getMySubmissions()
+  const { listings: all } = useListings()
+  const [saved, setSaved] = useState([])
+  const [ndas, setNdas] = useState([])
+  const [submissions, setSubmissions] = useState([])
+  const [alerts, setAlerts] = useState([])
 
-  useEffect(() => { getListings().then(setAll) }, [])
-  useEffect(() => { if (!profile) nav('/account') }, [profile, nav])
-  if (!profile) return null
+  useEffect(() => {
+    const p = getProfile()
+    if (!p) { nav('/account', { replace: true }); return }
+    setProfile(p); setSaved(getSaved()); setNdas(getMyNdaRequests()); setSubmissions(getMySubmissions()); setAlerts(getMyAlerts())
+  }, [nav])
+  if (!profile) return <><Seo title="My Dashboard | BidMyBook" noindex /><div style={{ minHeight: '60vh' }} /></>
 
   const savedListings = all.filter((l) => saved.includes(l.id))
   const isSeller = profile.role === 'seller'
 
   const signOut = async () => {
-    if (hasBackend) { try { await supabase.auth.signOut() } catch { /* ignore */ } }
+    if (hasBackend) { try { const sb = await getSupabase(); await sb.auth.signOut() } catch { /* ignore */ } }
     clearProfile()
     toast('Signed out.')
     nav('/')
@@ -31,36 +36,36 @@ export default function Dashboard() {
 
   return (
     <>
-      <Seo title="My Dashboard — BidMyBook" />
+      <Seo title="My Dashboard | BidMyBook" noindex />
       <div className="dash">
         <div className="dash-head">
           <div>
-            <h1>Welcome back, {profile.firstName || 'Agent'}.</h1>
+            <h1>Hello, {profile.firstName || 'there'}.</h1>
             <p>
               {profile.verified
-                ? <span className="badge badge-verified">✓ License Verified</span>
-                : <>License verification <strong>in progress</strong> — usually complete within 24 hours. You can browse and prepare listings now.</>}
+                ? <span className="badge badge-verified">License checked</span>
+                : <>This page shows activity from this device. We check your license when you submit a listing or request an introduction.</>}
             </p>
           </div>
           <div style={{ display: 'flex', gap: 12 }}>
             {isSeller
-              ? <Link to="/sell" className="btn btn-gold btn-sm">+ New Listing</Link>
-              : <Link to="/listings" className="btn btn-gold btn-sm">Browse Listings</Link>}
-            <button className="btn btn-outline-dark btn-sm" onClick={signOut}>Sign Out</button>
+              ? <Link to="/sell" className="btn btn-gold btn-sm">New listing</Link>
+              : <Link to="/listings" className="btn btn-gold btn-sm">Browse listings</Link>}
+            <button className="btn btn-outline-dark btn-sm" onClick={signOut}>Sign out</button>
           </div>
         </div>
 
         <div className="dash-stats">
-          <div className="dash-stat"><div className="ds-num">{submissions.length}</div><div className="ds-lbl">My Listings</div></div>
-          <div className="dash-stat"><div className="ds-num">{ndas.length}</div><div className="ds-lbl">NDA Requests</div></div>
-          <div className="dash-stat"><div className="ds-num">{savedListings.length}</div><div className="ds-lbl">Saved Books</div></div>
-          <div className="dash-stat"><div className="ds-num">{all.filter((l) => l.status !== 'sold').length}</div><div className="ds-lbl">Active on Market</div></div>
+          <div className="dash-stat"><div className="ds-num">{submissions.length}</div><div className="ds-lbl">My listings</div></div>
+          <div className="dash-stat"><div className="ds-num">{ndas.length}</div><div className="ds-lbl">Introduction requests</div></div>
+          <div className="dash-stat"><div className="ds-num">{savedListings.length}</div><div className="ds-lbl">Saved books</div></div>
+          <div className="dash-stat"><div className="ds-num">{all.filter((l) => isReal(l) && isOpen(l)).length}</div><div className="ds-lbl">Live on the market</div></div>
         </div>
 
         <div className="dash-tabs">
           <button className={`dash-tab ${tab === 'overview' ? 'active' : ''}`} onClick={() => setTab('overview')}>Overview</button>
-          <button className={`dash-tab ${tab === 'listings' ? 'active' : ''}`} onClick={() => setTab('listings')}>My Listings</button>
-          <button className={`dash-tab ${tab === 'ndas' ? 'active' : ''}`} onClick={() => setTab('ndas')}>NDA Requests</button>
+          <button className={`dash-tab ${tab === 'listings' ? 'active' : ''}`} onClick={() => setTab('listings')}>My listings</button>
+          <button className={`dash-tab ${tab === 'ndas' ? 'active' : ''}`} onClick={() => setTab('ndas')}>Requests</button>
           <button className={`dash-tab ${tab === 'saved' ? 'active' : ''}`} onClick={() => setTab('saved')}>Saved</button>
         </div>
 
@@ -68,43 +73,43 @@ export default function Dashboard() {
           <div>
             {submissions.length === 0 && ndas.length === 0 && savedListings.length === 0 ? (
               <div className="dash-empty">
-                <div className="de-icon">{isSeller ? '💼' : '🔍'}</div>
+                <div className="de-icon"><Icon name={isSeller ? 'tag' : 'chart'} size={34} /></div>
                 <h3>{isSeller ? 'Ready to list your book?' : 'Ready to find your next acquisition?'}</h3>
                 <p>
                   {isSeller
-                    ? 'Your listing stays 100% anonymous until you approve each buyer\'s NDA. It takes about 10 minutes, and payment isn\'t collected until your listing is approved.'
-                    : 'Browse active books, save the ones you like, and request NDA access to unlock full financials. Every listing shows real metrics upfront.'}
+                    ? 'Your listing stays anonymous until you approve a buyer. It takes about ten minutes, and nothing is charged until the listing is approved.'
+                    : 'Browse listings, save the ones you like, and register your criteria so new books reach you first.'}
                 </p>
                 {isSeller
-                  ? <Link to="/sell" className="btn btn-gold">List My Book →</Link>
-                  : <Link to="/listings" className="btn btn-gold">Browse Active Listings →</Link>}
+                  ? <Link to="/sell" className="btn btn-gold">List my book</Link>
+                  : <Link to="/buyers" className="btn btn-gold">Register buying criteria</Link>}
               </div>
             ) : (
               <div>
                 {submissions.length > 0 && (
                   <>
-                    <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: 20, margin: '10px 0 14px' }}>My Listings</h3>
+                    <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: 20, margin: '10px 0 14px' }}>My listings</h3>
                     {submissions.map((s, i) => (
                       <div className="dash-row" key={i}>
                         <div>
                           <div className="dr-title">{s.productType} — {s.states}</div>
-                          <div className="dr-sub">${Number(s.commissions).toLocaleString()} annual comms · {s.plan === 'pro' ? 'Seller Pro' : 'Seller Basic'} · Strength {s.strength}%</div>
+                          <div className="dr-sub">${Number(s.commissions).toLocaleString('en-US')} annual renewals · {s.plan === 'pro' ? 'Seller Pro' : 'Seller Basic'}</div>
                         </div>
-                        <span className="status-pill review">In Review</span>
+                        <span className="status-pill review">In review</span>
                       </div>
                     ))}
                   </>
                 )}
                 {ndas.length > 0 && (
                   <>
-                    <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: 20, margin: '26px 0 14px' }}>My NDA Requests</h3>
+                    <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: 20, margin: '26px 0 14px' }}>My introduction requests</h3>
                     {ndas.map((r, i) => (
                       <div className="dash-row" key={i}>
                         <div>
                           <div className="dr-title">#{r.listingCode} — {r.listingTitle}</div>
                           <div className="dr-sub">Requested {new Date(r.requestedAt).toLocaleDateString()}</div>
                         </div>
-                        <span className={`status-pill ${r.status}`}>{r.status === 'pending' ? 'Pending Seller' : r.status}</span>
+                        <span className={`status-pill ${r.status}`}>{r.status === 'pending' ? 'Awaiting review' : r.status}</span>
                       </div>
                     ))}
                   </>
@@ -117,10 +122,10 @@ export default function Dashboard() {
         {tab === 'listings' && (
           submissions.length === 0 ? (
             <div className="dash-empty">
-              <div className="de-icon">💼</div>
+              <div className="de-icon"><Icon name="tag" size={34} /></div>
               <h3>No listings yet.</h3>
-              <p>List your book in about 10 minutes. It stays anonymous until you approve each buyer's NDA request.</p>
-              <Link to="/sell" className="btn btn-gold">List My Book →</Link>
+              <p>List your book in about ten minutes. It stays anonymous until you approve a buyer.</p>
+              <Link to="/sell" className="btn btn-gold">List my book</Link>
             </div>
           ) : (
             submissions.map((s, i) => (
@@ -128,11 +133,11 @@ export default function Dashboard() {
                 <div>
                   <div className="dr-title">{s.productType} — {s.states}</div>
                   <div className="dr-sub">
-                    ${Number(s.commissions).toLocaleString()} annual comms · {s.clients} clients · {s.retention}% retention
-                    {s.openOffers ? ' · Open to offers' : s.price ? ` · Asking $${Number(s.price).toLocaleString()}` : ''}
+                    ${Number(s.commissions).toLocaleString('en-US')} annual renewals · {s.clients} clients · {s.retention}% retention
+                    {s.openOffers ? ' · Open to offers' : s.price ? ` · Asking $${Number(s.price).toLocaleString('en-US')}` : ''}
                   </div>
                 </div>
-                <span className="status-pill review">In Review — live within 24h</span>
+                <span className="status-pill review">In review</span>
               </div>
             ))
           )
@@ -141,19 +146,19 @@ export default function Dashboard() {
         {tab === 'ndas' && (
           ndas.length === 0 ? (
             <div className="dash-empty">
-              <div className="de-icon">🔒</div>
-              <h3>No NDA requests yet.</h3>
-              <p>When you find a book you're serious about, request NDA access. The seller reviews your profile and approves — then full financials unlock.</p>
-              <Link to="/listings" className="btn btn-gold">Browse Listings →</Link>
+              <div className="de-icon"><Icon name="lock" size={34} /></div>
+              <h3>No requests yet.</h3>
+              <p>When you find a book you're serious about, ask for an introduction. We check your license, the seller decides, and you both sign an NDA.</p>
+              <Link to="/listings" className="btn btn-gold">Browse listings</Link>
             </div>
           ) : (
             ndas.map((r, i) => (
               <div className="dash-row" key={i}>
                 <div>
                   <div className="dr-title">#{r.listingCode} — {r.listingTitle}</div>
-                  <div className="dr-sub">Requested {new Date(r.requestedAt).toLocaleDateString()} · You'll be emailed when the seller responds</div>
+                  <div className="dr-sub">Requested {new Date(r.requestedAt).toLocaleDateString()} · We'll email you after the license check</div>
                 </div>
-                <span className={`status-pill ${r.status}`}>{r.status === 'pending' ? 'Pending Seller' : r.status}</span>
+                <span className={`status-pill ${r.status}`}>{r.status === 'pending' ? 'Awaiting review' : r.status}</span>
               </div>
             ))
           )
@@ -162,10 +167,10 @@ export default function Dashboard() {
         {tab === 'saved' && (
           savedListings.length === 0 ? (
             <div className="dash-empty">
-              <div className="de-icon">⭐</div>
+              <div className="de-icon"><Icon name="bell" size={34} /></div>
               <h3>No saved listings.</h3>
-              <p>Tap the star on any listing card to save it here for comparison.</p>
-              <Link to="/listings" className="btn btn-gold">Browse Listings →</Link>
+              <p>Use the star on a listing card to save it here.{alerts.length > 0 ? ` You have ${alerts.length} buyer alert${alerts.length === 1 ? '' : 's'} registered.` : ''}</p>
+              <Link to="/listings" className="btn btn-gold">Browse listings</Link>
             </div>
           ) : (
             <div className="listings-grid">

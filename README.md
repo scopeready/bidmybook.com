@@ -1,66 +1,65 @@
-# BidMyBook.com
+# BidMyBook
 
-The marketplace for buying and selling Medicare & insurance books of business.
-React + Vite single-page app with a Supabase backend, deployed on Vercel.
+Marketplace site for buying and selling insurance books of business (www.bidmybook.com).
 
 ## Stack
 
-- **Frontend:** React 18, React Router 6, Vite 5. No CSS framework — a custom
-  design system in `src/styles.css` (ink `#0a0a0a` / gold `#c9962a`, Fraunces +
-  Bebas Neue + DM Sans).
-- **Backend:** Supabase (Postgres + RLS). Tables are prefixed `bmb_` and live in
-  the shared project `irhtqwzazidnbhkayihl`:
-  - `bmb_listings` — marketplace listings. Rows with status `active`,
-    `under_offer`, or `sold` are publicly readable; everything else is hidden.
-  - `bmb_submissions` — write-only inbox for everything the site collects:
-    listing submissions (`kind='listing'`), NDA requests (`kind='nda_request'`),
-    contact messages (`kind='contact'`), and valuation leads (`kind='valuation'`).
-    Anonymous visitors can insert but never read.
-- **Hosting:** Vercel. `vercel.json` 301-redirects the old SiteGround `.html`
-  URLs to the new clean routes and rewrites everything else to the SPA.
+- React 18 + Vite 5, react-router 6
+- Supabase (Postgres + auth) for listings and form submissions
+- Deployed on Vercel from `scopeready/bidmybook.com` (`main` auto-deploys)
 
-## Pages
+## How the build works
 
-| Route | What it is |
-|---|---|
-| `/` | Homepage — hero, live listings, sold comps, buyer mandates, testimonials |
-| `/listings` | Marketplace with working filters (type, state, commissions, retention), sort, and save-to-compare |
-| `/listings/:id` | Listing detail — metric grid, market-context pricing vs. the valuation model, NDA-gated data room, document checklist, similar listings |
-| `/sell` | 3-step listing wizard with listing-strength meter and live value estimate |
-| `/valuation` | Free valuation calculator (the seller lead magnet) with email-report capture |
-| `/pricing` | Seller Basic $99 / Seller Pro $299 / Buyer $79-mo, value stack, comparison table |
-| `/how-it-works` | 4-step process, seller & buyer journeys, FAQ (with FAQ schema on the legacy static page) |
-| `/resources` | Valuation guide, legal basics, HIPAA/CMS FAQ, templates, attorney directory, carrier transfer guide |
-| `/about` | Story, mission, contact form, Terms / Privacy / Affiliate program |
-| `/account`, `/dashboard` | Registration (seller/buyer roles) and a dashboard for listings, NDA requests, and saved books |
+`npm run build` does three things:
 
-## Data flow
+1. `vite build` produces the client bundle in `dist/`.
+2. `vite build --ssr src/entry-server.jsx` produces a Node bundle of the app.
+3. `scripts/prerender.mjs` renders every public route to static HTML, so search
+   engines and AI crawlers (which do not run JavaScript) receive full pages. It
+   also writes `sitemap.xml`, `llms.txt`, `llms-full.txt`, `404.html` and
+   `app-shell.html`.
 
-`src/lib/store.js` is the single data layer. With Supabase env vars present it
-reads listings from `bmb_listings` and writes all form submissions to
-`bmb_submissions`; without them (or if the fetch fails) it falls back to the
-seed listings in `src/lib/data.js` and localStorage, so the site is never
-broken. The valuation model lives in `src/lib/valuation.js` — multiples of
-annual renewal commissions adjusted for retention, client age, and carrier
-diversity.
+Listings are read from Supabase at build time and embedded in each page. The
+browser refreshes them after load. If the database is unreachable the build
+falls back to the example listings in `src/lib/data.js`.
 
-## Develop & deploy
+**Publishing a new listing:** set its row to `status = 'active'` and
+`sample = false` in `bmb_listings`, then redeploy (Vercel > Deployments >
+Redeploy) so the listing gets its own prerendered page and sitemap entry. Until
+then it still appears on the site, rendered in the browser.
 
-```bash
+## Where things live
+
+| Path | What |
+| --- | --- |
+| `src/pages/` | One file per route |
+| `src/content/guides.jsx` | The long-form guides, with sources and review dates |
+| `src/components/ui.jsx` | Shared pieces: `Seo`, `Faq`, `Icon`, `Modal`, toasts |
+| `src/lib/site.js` | Site name, contact email, prices |
+| `src/lib/head.js` | Per-page title, meta and JSON-LD helpers |
+| `src/lib/valuation.js` | Multiples used by the calculator |
+| `src/lib/store.js` | Data access (listings, form submissions, local dashboard state) |
+| `vercel.json` | Redirects from the old site, 404 handling, cache and security headers |
+
+## Database
+
+- `bmb_listings`: public can read rows with status `active`, `under_offer` or
+  `sold`, and only the non-contact columns. `sample = true` marks example
+  listings, which are labeled on the site and excluded from search indexing.
+- `bmb_submissions`: insert-only from the site. `kind` is one of `listing`,
+  `nda_request`, `contact`, `valuation`, `buyer_alert`. Read it in the Supabase
+  dashboard; set `handled = true` once dealt with.
+
+## Local development
+
+```
 npm install
-npm run dev        # local dev
-npm run build      # production build to dist/
+npm run dev      # client-rendered dev server
+npm run build    # full production build with prerendering
 ```
 
-Env vars (already in `.env.production`; both values are public by design):
+## Editing content
 
-```
-VITE_SUPABASE_URL=https://irhtqwzazidnbhkayihl.supabase.co
-VITE_SUPABASE_ANON_KEY=sb_publishable_...
-```
-
-To review inbound leads/listings/NDA requests, open the Supabase dashboard →
-Table Editor → `bmb_submissions`. To publish a submitted listing, insert a row
-into `bmb_listings` with `status='active'` (the site picks it up immediately).
-
-`legacy/` holds the original static SiteGround site for reference.
+- Prices and contact email: `src/lib/site.js`
+- Guides: `src/content/guides.jsx` (update the `updated` date when you revise one)
+- Valuation ranges: `src/lib/valuation.js` (keep them in line with the cited sources)

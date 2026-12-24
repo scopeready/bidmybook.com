@@ -1,46 +1,49 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
-import { Seo, Modal, useToast } from '../components/ui'
+import { Seo, Modal, Icon, InitialData, useToast } from '../components/ui'
 import ListingCard from '../components/ListingCard'
+import BuyerAlertForm from '../components/BuyerAlertForm'
 import { getListing, getListings, requestNda, getMyNdaRequests, getProfile } from '../lib/store'
 import { fmtMoney, fmtMult, estimateValue, BASE_MULTIPLES } from '../lib/valuation'
+import { breadcrumbLd } from '../lib/head'
+import { CONTACT_EMAIL, PRICES } from '../lib/site'
+import { NotFound } from './Legal'
+
+const AFTER_NDA = ['Carrier-issued commission statements (24 to 36 months)', 'Production or book-of-business reports by carrier', 'Retention by year', 'Client demographics in aggregate', 'Carrier names and plan mix in full']
+const listedOn = (iso) => iso ? new Date(iso).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : null
 
 export default function ListingDetail() {
   const { id } = useParams()
   const { hash } = useLocation()
   const toast = useToast()
-  const [listing, setListing] = useState(null)
-  const [similar, setSimilar] = useState([])
-  const [loaded, setLoaded] = useState(false)
-  const [ndaOpen, setNdaOpen] = useState(false)
+  const initial = useContext(InitialData).listings
+  const [listing, setListing] = useState(() => (initial ? initial.find((l) => l.id === id) || null : null))
+  const [similar, setSimilar] = useState(() => (initial ? pickSimilar(initial, id) : []))
+  const [loaded, setLoaded] = useState(Boolean(initial && initial.some((l) => l.id === id)))
+  const [open, setOpen] = useState(false)
   const [requested, setRequested] = useState(false)
-  const profile = getProfile()
-  const [form, setForm] = useState({
-    name: profile ? `${profile.firstName || ''} ${profile.lastName || ''}`.trim() : '',
-    email: profile?.email || '', license: profile?.license || '', state: profile?.licenseState || '', message: '',
-  })
+  const [busy, setBusy] = useState(false)
+  const [form, setForm] = useState({ name: '', email: '', license: '', state: '', message: '' })
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
 
   useEffect(() => {
+    let live = true
     getListing(id).then((l) => {
+      if (!live) return
       setListing(l); setLoaded(true)
-      if (l) getListings().then((all) => setSimilar(all.filter((x) => x.id !== l.id && x.status !== 'sold' && (x.type === l.type || x.state === l.state)).slice(0, 3)))
+      if (l) getListings().then((all) => live && setSimilar(pickSimilar(all, id)))
     })
     setRequested(getMyNdaRequests().some((r) => r.listingId === id))
+    const p = getProfile()
+    if (p) setForm((f) => ({ ...f, name: `${p.firstName || ''} ${p.lastName || ''}`.trim(), email: p.email || '', license: p.license || '', state: p.licenseState || '' }))
+    return () => { live = false }
   }, [id])
 
   useEffect(() => {
-    if (hash === '#nda' && listing && listing.status !== 'sold' && !requested) setNdaOpen(true)
+    if (hash === '#request' && listing && !listing.sample && listing.status !== 'sold' && !requested) setOpen(true)
   }, [hash, listing, requested])
 
-  if (loaded && !listing) {
-    return (
-      <div className="dash" style={{ textAlign: 'center' }}>
-        <h1 style={{ fontFamily: 'Fraunces, serif', marginBottom: 12 }}>Listing not found</h1>
-        <p style={{ color: 'var(--slate)', marginBottom: 24 }}>This listing may have been sold or removed.</p>
-        <Link to="/listings" className="btn btn-gold">Browse Active Listings →</Link>
-      </div>
-    )
-  }
+  if (loaded && !listing) return <NotFound />
   if (!listing) return <div style={{ minHeight: '60vh' }} />
 
   const l = listing
@@ -48,37 +51,53 @@ export default function ListingDetail() {
   const mult = fmtMult(isSold ? l.soldPrice : l.price, l.commissions)
   const est = estimateValue({ type: l.type, commissions: l.commissions, retention: l.retention, avgAge: l.avgAge, carriers: l.carriers })
   const base = BASE_MULTIPLES[l.type] || BASE_MULTIPLES.multi
+  const listed = listedOn(l.listedAt)
 
-  const submitNda = async () => {
-    if (!form.name || !form.email || !form.license) { toast('Please fill in your name, email, and license number.', 'error'); return }
-    await requestNda(l, form)
+  const submit = async (e) => {
+    e.preventDefault()
+    if (!form.name || !form.email || !form.license) { toast('Please add your name, email and license number.', 'error'); return }
+    setBusy(true)
+    const res = await requestNda(l, form)
+    setBusy(false)
+    if (!res.ok) { toast(`We couldn't send that. Please try again, or email ${CONTACT_EMAIL}.`, 'error'); return }
     setRequested(true)
-    setNdaOpen(false)
-    toast('✓ NDA request sent. The seller will review your profile — you\'ll be notified by email when they approve.')
+    setOpen(false)
   }
 
   return (
     <>
-      <Seo title={`${l.title} — #${l.code} | BidMyBook`} description={l.summary} />
+      <Seo
+        title={`${l.title}: ${l.typeLabel} Book of Business${l.sample ? ' (Example)' : ` for Sale in ${l.state}`} | BidMyBook`}
+        description={l.summary}
+        path={`/listings/${l.id}`}
+        noindex={l.sample}
+        jsonLd={l.sample ? undefined : [breadcrumbLd([['Home', '/'], ['Listings', '/listings'], [l.title, `/listings/${l.id}`]])]}
+      />
 
-      <div className="detail-hero">
+      {l.sample && (
+        <div className="sample-strip" role="note">
+          <strong>Example listing.</strong> This book is not for sale. It shows what a complete listing looks like. <Link to="/listings">See live listings</Link> or <a href="#alerts">get alerts for books like this</a>.
+        </div>
+      )}
+
+      <div className={`detail-hero ${l.sample ? 'with-strip' : ''}`}>
         <div className="detail-hero-inner">
-          <div className="detail-crumb"><Link to="/listings">← All Listings</Link> · {l.typeLabel} · Listing #{l.code}</div>
+          <nav className="detail-crumb" aria-label="Breadcrumb"><Link to="/listings">All listings</Link> · {l.typeLabel} · #{l.code}</nav>
           <div className="detail-top">
             <div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <div className="badge-row">
                 <span className="badge badge-new">{l.typeLabel}</span>
-                {l.status === 'under_offer' && <span className="badge badge-hot">Under Offer</span>}
+                {l.sample && <span className="badge badge-sample">Example</span>}
+                {l.status === 'under_offer' && <span className="badge badge-hot">Under offer</span>}
                 {isSold && <span className="badge badge-sold">Sold</span>}
-                {l.retention >= 90 && !isSold && <span className="badge badge-feat">✦ {l.retention}% Retention</span>}
-                {l.featured && <span className="badge badge-new">⭐ Featured</span>}
+                {l.featured && !l.sample && <span className="badge badge-feat">Featured</span>}
               </div>
               <h1 className="detail-title">{l.title}</h1>
-              <div className="detail-loc">📍 {l.region}, {l.state} · {l.clients} clients · Listed {l.listedDays} day{l.listedDays === 1 ? '' : 's'} ago</div>
+              <div className="detail-loc"><Icon name="pin" size={15} /> {l.region}, {l.state} · {l.clients} clients{listed && !l.sample ? ` · Listed ${listed}` : ''}</div>
             </div>
             <div className="detail-price-box">
-              <div className="dp-label">{isSold ? 'Sold For' : 'Asking Price'}</div>
-              <div className="dp-price">{isSold ? fmtMoney(l.soldPrice) : (l.price ? fmtMoney(l.price) : 'Offers Invited')}</div>
+              <div className="dp-label">{isSold ? 'Sold for' : 'Asking price'}</div>
+              <div className="dp-price">{isSold ? fmtMoney(l.soldPrice) : (l.price ? fmtMoney(l.price) : 'Offers invited')}</div>
               {mult && <div className="dp-mult">{mult} annual renewal commissions</div>}
             </div>
           </div>
@@ -87,196 +106,184 @@ export default function ListingDetail() {
 
       <div className="detail-body">
         <div>
-          {/* METRICS */}
           <div className="detail-section">
-            <h2>Book Metrics</h2>
+            <h2>Book metrics</h2>
             <div className="detail-metrics">
-              <div className="detail-metric"><div className="dm-l">Annual Renewal Comms</div><div className="dm-v green">{fmtMoney(l.commissions)}</div></div>
-              <div className="detail-metric"><div className="dm-l">Retention Rate</div><div className="dm-v">{l.retention}%</div></div>
-              <div className="detail-metric"><div className="dm-l">Active Clients</div><div className="dm-v">{l.clients}</div></div>
-              {l.avgAge && <div className="detail-metric"><div className="dm-l">Avg Client Age</div><div className="dm-v">{l.avgAge} yrs</div></div>}
-              {l.yearsInForce && <div className="detail-metric"><div className="dm-l">Avg Years In Force</div><div className="dm-v">{l.yearsInForce}</div></div>}
-              {l.carriers && <div className="detail-metric"><div className="dm-l">Carriers</div><div className="dm-v">{l.carriers}</div></div>}
+              <div className="detail-metric"><div className="dm-l">Annual renewal commissions</div><div className="dm-v green">{fmtMoney(l.commissions)}</div></div>
+              <div className="detail-metric"><div className="dm-l">Retention rate</div><div className="dm-v">{l.retention}%</div></div>
+              <div className="detail-metric"><div className="dm-l">Active clients</div><div className="dm-v">{l.clients}</div></div>
+              {l.avgAge ? <div className="detail-metric"><div className="dm-l">Average client age</div><div className="dm-v">{l.avgAge}</div></div> : null}
+              {l.yearsInForce ? <div className="detail-metric"><div className="dm-l">Average years in force</div><div className="dm-v">{l.yearsInForce}</div></div> : null}
+              {l.carriers ? <div className="detail-metric"><div className="dm-l">Carriers</div><div className="dm-v">{l.carriers}</div></div> : null}
             </div>
+            <p className="fine-print">Figures are supplied by the seller and are not audited by BidMyBook. Buyers verify them against carrier statements during due diligence.</p>
           </div>
 
-          {/* OVERVIEW */}
           <div className="detail-section detail-prose">
             <h2>Overview</h2>
             <p>{l.summary}</p>
             {!isSold && (
-              <>
-                {l.planMix && <p><strong>Product mix:</strong> {l.planMix}</p>}
-                {l.trend && <p><strong>3-year commission trend:</strong> {l.trend}. <strong>Geography:</strong> {l.geo}.</p>}
-                {l.transition && <p><strong>Transition support:</strong> {l.transition}. <strong>Partial sale:</strong> {l.partial}.</p>}
-                {l.crossSell && <p><strong>Upside:</strong> {l.crossSell}</p>}
-              </>
+              <dl className="fact-list">
+                {l.planMix && <><dt>Product mix</dt><dd>{l.planMix}</dd></>}
+                {l.carrierMix && <><dt>Carrier mix</dt><dd>{l.carrierMix}</dd></>}
+                {l.trend && <><dt>Three-year commission trend</dt><dd>{l.trend}</dd></>}
+                {l.geo && <><dt>Geography</dt><dd>{l.geo}</dd></>}
+                {l.transition && <><dt>Seller transition support</dt><dd>{l.transition}</dd></>}
+                {l.partial && <><dt>Partial sale</dt><dd>{l.partial}</dd></>}
+                {l.crossSell && <><dt>Seller's note</dt><dd>{l.crossSell}</dd></>}
+              </dl>
             )}
           </div>
 
-          {/* MARKET CONTEXT */}
           {!isSold && est && (
             <div className="detail-section">
-              <h2>Market Context</h2>
-              <p style={{ fontSize: 14.5, color: 'var(--slate)', lineHeight: 1.75, marginBottom: 18 }}>
-                {base.label} books typically trade at <strong style={{ color: 'var(--ink)' }}>{base.low}× – {base.high}×</strong> annual renewal commissions.
-                Adjusted for this book's retention{l.avgAge ? ', client age' : ''} and carrier mix, our model estimates a fair range of:
+              <h2>How the price compares</h2>
+              <p className="detail-lead">
+                For {base.label} books, published estimates run from <strong>{base.low.toFixed(1)}× to {base.high.toFixed(1)}×</strong> annual renewal commissions. Adjusting for this book's retention{l.avgAge ? ', client age' : ''} and carrier count, our calculator gives:
               </p>
-              <div style={{ background: 'var(--ink)', borderRadius: 6, padding: '22px 26px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
+              <div className="estimate-box">
                 <div>
-                  <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: 2, textTransform: 'uppercase', color: 'var(--gold)', marginBottom: 4 }}>Model Estimate</div>
-                  <div style={{ fontFamily: 'Fraunces, serif', fontSize: 28, fontWeight: 900, color: 'var(--white)' }}>{fmtMoney(est.low)} – {fmtMoney(est.high)}</div>
-                  <div style={{ fontSize: 12, color: 'rgba(255,255,255,.4)', marginTop: 2 }}>{est.multLow.toFixed(1)}× – {est.multHigh.toFixed(1)}× annual commissions</div>
+                  <div className="eb-label">Calculator range</div>
+                  <div className="eb-value">{fmtMoney(est.low)} to {fmtMoney(est.high)}</div>
+                  <div className="eb-sub">{est.multLow.toFixed(1)}× to {est.multHigh.toFixed(1)}× annual renewals</div>
                 </div>
                 {l.price && (
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: 2, textTransform: 'uppercase', color: 'rgba(255,255,255,.4)', marginBottom: 4 }}>Asking</div>
-                    <div style={{ fontFamily: 'Fraunces, serif', fontSize: 28, fontWeight: 900, color: l.price <= est.high ? 'var(--green2)' : 'var(--gold2)' }}>{fmtMoney(l.price)}</div>
-                    <div style={{ fontSize: 12, color: 'rgba(255,255,255,.4)', marginTop: 2 }}>{l.price <= est.high ? '✓ Within model range' : 'Above model range'}</div>
+                  <div className="eb-right">
+                    <div className="eb-label muted">Asking</div>
+                    <div className="eb-value" style={{ color: l.price <= est.high ? 'var(--green2)' : 'var(--gold2)' }}>{fmtMoney(l.price)}</div>
+                    <div className="eb-sub">{l.price < est.low ? 'Below the range' : l.price <= est.high ? 'Within the range' : 'Above the range'}</div>
                   </div>
                 )}
               </div>
+              <p className="fine-print">An estimate, not an appraisal. <Link to="/guides/medicare-book-of-business-valuation">How books are valued and where these ranges come from</Link>.</p>
             </div>
           )}
 
-          {/* NDA-GATED */}
           {!isSold && (
-            <div className="detail-section locked-section" id="nda">
-              <h2>Full Financials & Data Room</h2>
-              <div className="locked-blur">
-                <div className="detail-metrics" style={{ marginBottom: 18 }}>
-                  <div className="detail-metric"><div className="dm-l">Carrier Breakdown</div><div className="dm-v">████████</div></div>
-                  <div className="detail-metric"><div className="dm-l">Commission Statements</div><div className="dm-v">████████</div></div>
-                  <div className="detail-metric"><div className="dm-l">Seller Identity</div><div className="dm-v">████████</div></div>
-                </div>
-                <p style={{ color: 'var(--slate)', fontSize: 14 }}>Carrier names and writing numbers, 3-year commission statements, client demographics, renewal schedule, seller contact information…</p>
-              </div>
-              <div className="locked-overlay">
-                <div className="lo-icon">🔒</div>
-                <h4>{requested ? 'NDA Request Pending' : 'Unlocked After NDA'}</h4>
-                <p>
-                  {requested
-                    ? 'Your request has been sent to the seller. Once they approve, the full data room unlocks and you\'ll be notified by email.'
-                    : 'The seller reviews every request personally. Once your NDA is signed and approved, this entire section unlocks — including the documents below.'}
-                </p>
-                {!requested && <button className="btn btn-gold" onClick={() => setNdaOpen(true)}>Request NDA Access →</button>}
-                {requested && <span className="status-pill pending">Pending Seller Approval</span>}
-              </div>
-            </div>
-          )}
-
-          {/* DATA ROOM INDEX */}
-          {!isSold && l.docs && l.docs.length > 0 && (
-            <div className="detail-section">
-              <h2>What's in the Data Room</h2>
-              <p style={{ fontSize: 14, color: 'var(--slate)', marginBottom: 16, lineHeight: 1.7 }}>
-                This seller has prepared the following documents. Contents unlock after NDA approval — the checklist itself tells you this is a serious, organized seller.
-              </p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 10 }}>
-                {l.docs.map((d) => (
-                  <div key={d} style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'var(--cream)', border: '1px solid var(--border)', borderRadius: 4, padding: '12px 16px', fontSize: 13.5, color: 'var(--slate)' }}>
-                    <span style={{ color: 'var(--green)', fontWeight: 800 }}>✓</span> {d} <span style={{ marginLeft: 'auto', opacity: .45 }}>🔒</span>
-                  </div>
+            <div className="detail-section" id="after-nda">
+              <h2>What the seller shares after an NDA</h2>
+              <p className="detail-lead">The seller's identity and supporting documents stay private until the seller approves a buyer and both sign a mutual NDA. A prepared seller will then share:</p>
+              <ul className="doc-list">
+                {(l.docs && l.docs.length > 0 ? l.docs : AFTER_NDA).map((d) => (
+                  <li key={d}><Icon name="lock" size={15} /> {d}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
 
           {isSold && (
             <div className="detail-section detail-prose">
-              <h2>This Book Has Sold</h2>
-              <p>This listing closed at <strong>{fmtMoney(l.soldPrice)}</strong>{mult ? <> — <strong>{mult}</strong> annual renewal commissions</> : null}. We keep sold listings public so sellers can see real multiples paid on this marketplace.</p>
-              <p><Link to="/valuation" style={{ color: 'var(--gold)', fontWeight: 700 }}>Get a free estimate for your own book →</Link></p>
+              <h2>This book has sold</h2>
+              <p>This listing closed at <strong>{fmtMoney(l.soldPrice)}</strong>{mult ? <>, or <strong>{mult}</strong> annual renewal commissions</> : null}. Sold listings stay public, with the seller's permission, so other agents can see what books sell for.</p>
+              <p><Link to="/valuation">Get a free estimate for your own book</Link></p>
             </div>
           )}
         </div>
 
-        {/* SIDEBAR */}
-        <div className="detail-side">
-          {!isSold && (
-            <div className="side-card" style={{ borderTop: '4px solid var(--gold)' }}>
-              <h4>Interested in This Book?</h4>
-              <p style={{ fontSize: 13.5, color: 'var(--slate)', lineHeight: 1.65, marginBottom: 16 }}>
-                Request NDA access — it takes 2 minutes and the seller sees your verified profile before approving.
-              </p>
-              {requested
-                ? <div className="status-pill pending" style={{ display: 'inline-block' }}>NDA Pending Approval</div>
-                : <button className="btn btn-gold btn-block" onClick={() => setNdaOpen(true)}>Request NDA Access →</button>}
-              <div className="trust-strip">
-                <span className="trust-chip">🔒 HIPAA-Safe Workflow</span>
-                <span className="trust-chip">✓ License Verified</span>
-                <span className="trust-chip">📋 APA Included</span>
-              </div>
+        <aside className="detail-side">
+          {l.sample ? (
+            <div className="side-card accent" id="alerts">
+              <h3>Looking for a book like this?</h3>
+              <p className="sc-text">This one is an example, but real books in {l.state} and other states are listed as sellers come to market. Tell us what you want and we'll email you when one matches.</p>
+              <BuyerAlertForm compact source="example-listing" preset={{ states: l.stateCode, types: [l.type], listingCode: l.code }} />
             </div>
-          )}
+          ) : !isSold ? (
+            <div className="side-card accent">
+              <h3>Interested in this book?</h3>
+              {requested ? (
+                <>
+                  <p className="sc-text"><strong>Request received.</strong> We'll check your license and email you within one business day. If the seller approves, you'll both get an NDA to sign.</p>
+                  <span className="status-pill pending">Awaiting review</span>
+                </>
+              ) : (
+                <>
+                  <p className="sc-text">Ask for an introduction. We check your license, the seller decides, and you both sign an NDA before any documents are shared.</p>
+                  <button className="btn btn-gold btn-block" onClick={() => setOpen(true)}>Request an introduction</button>
+                </>
+              )}
+              <ul className="trust-list">
+                <li><Icon name="shield" size={15} /> Seller's license checked</li>
+                <li><Icon name="lock" size={15} /> Anonymous until NDA</li>
+                <li><Icon name="tag" size={15} /> No commission on the sale</li>
+              </ul>
+            </div>
+          ) : null}
+
           <div className="side-card">
-            <h4>Listing Facts</h4>
+            <h3>Listing facts</h3>
             <div className="sc-row"><span>Listing ID</span><strong>#{l.code}</strong></div>
             <div className="sc-row"><span>Product</span><strong>{l.typeLabel}</strong></div>
             <div className="sc-row"><span>State</span><strong>{l.state}</strong></div>
-            {mult && <div className="sc-row"><span>Multiple</span><strong>{mult} comms</strong></div>}
-            <div className="sc-row"><span>Status</span><strong style={{ textTransform: 'capitalize' }}>{l.status.replace('_', ' ')}</strong></div>
-            {!isSold && <div className="sc-row"><span>Partial Sale</span><strong>{l.partial?.startsWith('Yes') ? 'Considered' : 'Full book'}</strong></div>}
+            {mult && <div className="sc-row"><span>Multiple</span><strong>{mult} renewals</strong></div>}
+            <div className="sc-row"><span>Status</span><strong>{l.sample ? 'Example' : l.status === 'under_offer' ? 'Under offer' : isSold ? 'Sold' : 'Available'}</strong></div>
           </div>
+
           <div className="side-card">
-            <h4>How Buying Works</h4>
-            <ul className="side-steps">
-              <li><span className="ss-n">1</span> Verify your insurance license (24 hrs)</li>
-              <li><span className="ss-n">2</span> Request NDA — seller reviews your profile</li>
-              <li><span className="ss-n">3</span> Full financials + data room unlock</li>
-              <li><span className="ss-n">4</span> Make your offer & close with APA template</li>
-            </ul>
-            <Link to="/how-it-works" style={{ fontSize: 13, color: 'var(--gold)', fontWeight: 700, textDecoration: 'none' }}>Full process →</Link>
+            <h3>How buying works</h3>
+            <ol className="side-steps">
+              <li><span className="ss-n">1</span> Request an introduction with your license number</li>
+              <li><span className="ss-n">2</span> We check your license; the seller approves or declines</li>
+              <li><span className="ss-n">3</span> Both sign the NDA and the seller shares statements</li>
+              <li><span className="ss-n">4</span> You agree terms and sign a purchase agreement</li>
+            </ol>
+            <Link to="/how-it-works" className="text-link">The full process</Link>
           </div>
-        </div>
+        </aside>
       </div>
 
-      {/* SIMILAR */}
       {similar.length > 0 && (
         <section className="section-sm cream-section" style={{ paddingBottom: 90 }}>
           <div className="container">
-            <div className="section-tag">Similar Books</div>
-            <h2 className="section-h2" style={{ fontSize: 32 }}>You Might Also Like</h2>
-            <div className="listings-grid" style={{ marginTop: 30 }}>
+            <h2 className="section-h2" style={{ fontSize: 30 }}>{l.sample ? 'More examples' : 'Similar listings'}</h2>
+            <div className="listings-grid" style={{ marginTop: 26 }}>
               {similar.map((s) => <ListingCard key={s.id} listing={s} />)}
             </div>
           </div>
         </section>
       )}
 
-      {/* NDA MODAL */}
-      <Modal open={ndaOpen} onClose={() => setNdaOpen(false)}>
-        <h3>Request NDA Access</h3>
+      <Modal open={open} onClose={() => setOpen(false)} label="Request an introduction">
+        <h3>Request an introduction</h3>
         <p className="modal-sub">
-          Listing <strong>#{l.code}</strong> — {l.title}. The seller reviews every request personally. Your info is shared with the seller only, never publicly.
+          Listing <strong>#{l.code}</strong>, {l.title}. Your details go to BidMyBook and, once your license is checked, to this seller only.
         </p>
-        <div className="form-group">
-          <label>Full Name <span className="req-star">*</span></label>
-          <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="John Smith" />
-        </div>
-        <div className="form-group">
-          <label>Email <span className="req-star">*</span></label>
-          <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="john@youragency.com" />
-        </div>
-        <div className="form-row">
+        <form onSubmit={submit} noValidate>
           <div className="form-group">
-            <label>Insurance License # <span className="req-star">*</span></label>
-            <input value={form.license} onChange={(e) => setForm({ ...form, license: e.target.value })} placeholder="A-1234567" />
+            <label htmlFor="n-name">Full name <span className="req-star">*</span></label>
+            <input id="n-name" value={form.name} onChange={set('name')} autoComplete="name" />
           </div>
           <div className="form-group">
-            <label>License State</label>
-            <input value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} placeholder="FL" />
+            <label htmlFor="n-email">Email <span className="req-star">*</span></label>
+            <input id="n-email" type="email" value={form.email} onChange={set('email')} autoComplete="email" />
           </div>
-        </div>
-        <div className="form-group">
-          <label>Message to Seller (Optional)</label>
-          <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell the seller why you're a serious buyer — acquisition history, funding, timeline…" />
-        </div>
-        <button className="btn btn-gold btn-block" onClick={submitNda}>Send NDA Request →</button>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 14, lineHeight: 1.6 }}>
-          By requesting access you agree to keep all listing information confidential. We verify your license before your request reaches the seller.
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="n-lic">NPN or license number <span className="req-star">*</span></label>
+              <input id="n-lic" value={form.license} onChange={set('license')} />
+            </div>
+            <div className="form-group">
+              <label htmlFor="n-state">Resident license state</label>
+              <input id="n-state" value={form.state} onChange={set('state')} placeholder="e.g. TX" />
+            </div>
+          </div>
+          <div className="form-group">
+            <label htmlFor="n-msg">Note to the seller (optional)</label>
+            <textarea id="n-msg" value={form.message} onChange={set('message')} placeholder="Your experience, carriers you're appointed with, funding and timeline" />
+          </div>
+          <button className="btn btn-gold btn-block" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send request'}</button>
+        </form>
+        <p className="form-fine">
+          Requesting is free. Buyer Access (${PRICES.buyer} a month, cancel any time) is required before a request is released to a seller; we email the link after your license check. By sending this you agree to our <Link to="/terms">terms</Link>.
         </p>
       </Modal>
     </>
   )
+}
+
+function pickSimilar(all, id) {
+  const l = all.find((x) => x.id === id)
+  if (!l) return []
+  return all
+    .filter((x) => x.id !== id && x.status !== 'sold' && Boolean(x.sample) === Boolean(l.sample) && (x.type === l.type || x.state === l.state))
+    .slice(0, 3)
 }

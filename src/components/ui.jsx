@@ -1,5 +1,30 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { canonicalFor, normalizeHead, pageGraph } from '../lib/head'
+import { getListings, getInitialListings } from '../lib/store'
+
+// ── Server-render plumbing ──
+// HeadContext collects per-page head tags while prerendering.
+// InitialData carries the build-time listings snapshot so the first render
+// (server and browser) shows the same content.
+export const HeadContext = createContext(null)
+export const InitialData = createContext({ listings: null })
+
+export function useListings() {
+  const initial = useContext(InitialData).listings
+  const [listings, setListings] = useState(initial || [])
+  const [loaded, setLoaded] = useState(Boolean(initial))
+  useEffect(() => {
+    let live = true
+    getListings().then((l) => { if (live) { setListings(l); setLoaded(true) } })
+    return () => { live = false }
+  }, [])
+  return { listings, loaded }
+}
+
+export function initialDataFromWindow() {
+  return { listings: getInitialListings() }
+}
 
 // ── Toasts ──
 const ToastCtx = createContext(() => {})
@@ -8,12 +33,12 @@ export function ToastProvider({ children }) {
   const push = useCallback((msg, kind = 'success') => {
     const id = Math.random().toString(36).slice(2)
     setToasts((t) => [...t, { id, msg, kind }])
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4200)
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 5200)
   }, [])
   return (
     <ToastCtx.Provider value={push}>
       {children}
-      <div className="toast-wrap">
+      <div className="toast-wrap" role="status" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`toast ${t.kind}`}>{t.msg}</div>
         ))}
@@ -29,6 +54,7 @@ export function Reveal({ children, delay = 0, className = '' }) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    if (typeof IntersectionObserver === 'undefined') { el.classList.add('visible'); return }
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) } }),
       { threshold: 0.08 }
@@ -43,34 +69,56 @@ export function Reveal({ children, delay = 0, className = '' }) {
   )
 }
 
-// ── Scroll to top on route change (respect hash anchors) ──
+// ── Scroll to top on route change (respects hash anchors, leaves first load alone) ──
 export function ScrollManager() {
   const { pathname, hash } = useLocation()
+  const first = useRef(true)
   useEffect(() => {
     if (hash) {
       const el = document.querySelector(hash)
-      if (el) { el.scrollIntoView({ behavior: 'smooth' }); return }
+      if (el) { el.scrollIntoView({ behavior: first.current ? 'auto' : 'smooth' }); first.current = false; return }
     }
+    if (first.current) { first.current = false; return }
     window.scrollTo(0, 0)
   }, [pathname, hash])
   return null
 }
 
 // ── Per-page SEO ──
-export function Seo({ title, description }) {
+// Prerender: writes into HeadContext. Browser: keeps <head> in sync on navigation.
+function setMeta(selector, attr, value) {
+  const el = document.head.querySelector(selector)
+  if (el) el.setAttribute(attr, value)
+}
+
+export function Seo({ title, description, path, noindex = false, type, jsonLd }) {
+  const collector = useContext(HeadContext)
+  const { pathname } = useLocation()
+  const head = normalizeHead({ title, description, canonical: canonicalFor(path || pathname), noindex, type, jsonLd })
+  if (collector) Object.assign(collector, head)
+  const ld = head.jsonLd.length ? pageGraph(head.jsonLd) : ''
+
   useEffect(() => {
-    if (title) document.title = title
-    if (description) {
-      let m = document.querySelector('meta[name="description"]')
-      if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m) }
-      m.content = description
-    }
-  }, [title, description])
+    document.title = head.title
+    setMeta('meta[name="description"]', 'content', head.description)
+    setMeta('link[rel="canonical"]', 'href', head.canonical)
+    setMeta('meta[name="robots"]', 'content', head.noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large')
+    setMeta('meta[property="og:title"]', 'content', head.title)
+    setMeta('meta[property="og:description"]', 'content', head.description)
+    setMeta('meta[property="og:url"]', 'content', head.canonical)
+    setMeta('meta[name="twitter:title"]', 'content', head.title)
+    setMeta('meta[name="twitter:description"]', 'content', head.description)
+    let s = document.getElementById('page-ld')
+    if (ld) {
+      if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'page-ld'; document.head.appendChild(s) }
+      s.textContent = ld
+    } else if (s) s.remove()
+  }, [head.title, head.description, head.canonical, head.noindex, ld])
   return null
 }
 
 // ── Modal ──
-export function Modal({ open, onClose, children }) {
+export function Modal({ open, onClose, children, label }) {
   useEffect(() => {
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && onClose()
@@ -81,7 +129,7 @@ export function Modal({ open, onClose, children }) {
   if (!open) return null
   return (
     <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal">
+      <div className="modal" role="dialog" aria-modal="true" aria-label={label}>
         <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         {children}
       </div>
@@ -90,16 +138,50 @@ export function Modal({ open, onClose, children }) {
 }
 
 // ── FAQ ──
+// Answers are always visible text: readable without a click, by people and by crawlers.
 export function Faq({ items }) {
-  const [open, setOpen] = useState(0)
   return (
-    <div className="faq-grid">
-      {items.map((f, i) => (
-        <div key={i} className={`faq-item ${open === i ? 'open' : ''}`} onClick={() => setOpen(open === i ? -1 : i)}>
-          <div className="faq-q"><div className="faq-q-text">{f.q}</div><span className="faq-toggle">+</span></div>
-          <div className="faq-a">{f.a}</div>
+    <div className="qa-grid">
+      {items.map((f) => (
+        <div key={f.q} className="qa-item">
+          <h3 className="qa-q">{f.q}</h3>
+          <p className="qa-a">{f.a}</p>
         </div>
       ))}
+    </div>
+  )
+}
+
+// ── Icons (inline SVG, no emoji) ──
+const PATHS = {
+  lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  shield: <><path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9.5-4.1-1.6-7-5.3-7-9.5V6l7-3z" /><path d="M9 12l2.2 2.2L15 10.5" /></>,
+  doc: <><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" /></>,
+  scale: <><path d="M12 4v16M6 20h12M5 8h14" /><path d="M5 8l-2.5 6a2.8 2.8 0 0 0 5 0L5 8zM19 8l-2.5 6a2.8 2.8 0 0 0 5 0L19 8z" /></>,
+  users: <><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" /><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.8c2.2.6 3.5 2.4 3.5 5.2" /></>,
+  chart: <><path d="M4 20V4M4 20h16" /><path d="M8 16v-5M12 16V8M16 16v-7" /></>,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></>,
+  tag: <><path d="M3 12V4h8l10 10-8 8L3 12z" /><circle cx="7.5" cy="8.5" r="1.4" /></>,
+  swap: <path d="M4 8h14l-3-3M20 16H6l3 3" />,
+  bell: <><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z" /><path d="M10 20a2 2 0 0 0 4 0" /></>,
+  pin: <><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></>,
+}
+export function Icon({ name, size = 20, className = '' }) {
+  return (
+    <svg className={`icon ${className}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {PATHS[name] || null}
+    </svg>
+  )
+}
+
+// ── Small shared pieces ──
+export function PageHero({ tag, title, children }) {
+  return (
+    <div className="page-hero">
+      {tag && <div className="hero-tag">{tag}</div>}
+      <h1>{title}</h1>
+      {children && <p>{children}</p>}
     </div>
   )
 }

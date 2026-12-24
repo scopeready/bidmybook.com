@@ -1,14 +1,15 @@
-// Marketplace seed data. When Supabase is connected and has rows,
-// live data replaces this; otherwise these listings power the site.
+// Example listings. These are illustrative, not real books for sale. They show
+// buyers and sellers what a complete listing looks like and are always labeled
+// "Example" in the UI. Real listings come from the database (sample = false).
 
 export const LISTINGS = [
   {
     id: 'tx-multiline-541', code: 'BMB-2601', type: 'multi', typeLabel: 'Life + Medicare',
     title: 'Texas Multi-Line Agency', state: 'Texas', stateCode: 'TX', region: 'DFW Metro',
     clients: 541, commissions: 312000, retention: 88, avgAge: 68, yearsInForce: 7.2, carriers: 5,
-    carrierMix: 'Diversified across 5 carriers — largest under 40%', planMix: '62% Medicare · 38% Life',
-    trend: 'Growing', geo: 'Multiple metros, one state', transition: 'Yes — 90+ days', partial: 'Yes — by product line',
-    price: 680000, status: 'active', featured: true, badge: 'hot', badgeLabel: '🔥 Hot', listedDays: 6,
+    carrierMix: 'Diversified across 5 carriers, largest under 40%', planMix: '62% Medicare · 38% Life',
+    trend: 'Growing', geo: 'Multiple metros, one state', transition: 'Yes, 90+ days', partial: 'Yes, by product line',
+    price: 680000, status: 'active', featured: false, sample: true,
     crossSell: 'Most Medicare clients have no annuity or final-expense coverage.',
     summary: 'Established DFW-area multi-line book blending recurring Medicare renewals with a seasoned life portfolio. Producer-independent servicing model with a CRM included in the sale.',
     docs: ['3-year commission statements', 'Carrier production reports', 'Retention by cohort', 'Client demographics summary', 'CRM export overview'],
@@ -18,10 +19,10 @@ export const LISTINGS = [
     title: 'FL Gulf Coast MA Book', state: 'Florida', stateCode: 'FL', region: 'Southwest Florida',
     clients: 312, commissions: 128400, retention: 94, avgAge: 71, yearsInForce: 5.8, carriers: 3,
     carrierMix: '55% UnitedHealthcare · 30% Humana · 15% Aetna', planMix: 'MA-PD heavy',
-    trend: 'Growing', geo: 'Single metro area', transition: 'Yes — 60 days', partial: 'No — full book only',
-    price: 289000, status: 'active', featured: false, badge: 'new', badgeLabel: 'New', listedDays: 3,
-    crossSell: 'High-retention senior base with hospital-system relationships.',
-    summary: 'High-retention Gulf Coast Medicare Advantage book concentrated in one of the fastest-growing senior markets in the country. 94% retention across three carriers.',
+    trend: 'Growing', geo: 'Single metro area', transition: 'Yes, 60 days', partial: 'No, full book only',
+    price: 289000, status: 'active', featured: false, sample: true,
+    crossSell: 'Most clients came through referrals from local providers.',
+    summary: 'Gulf Coast Medicare Advantage book with 94% retention across three carriers and clients concentrated in one metro area.',
     docs: ['3-year commission statements', 'Carrier production reports', 'AEP performance history', 'Retention by cohort'],
   },
   {
@@ -29,10 +30,10 @@ export const LISTINGS = [
     title: 'Ohio Med Supp + PDP', state: 'Ohio', stateCode: 'OH', region: 'Central Ohio',
     clients: 198, commissions: 74200, retention: 91, avgAge: 72, yearsInForce: 8.4, carriers: 4,
     carrierMix: 'Mutual of Omaha, Aetna, Cigna, Medico', planMix: '70% Plan G · 30% Plan N',
-    trend: 'Flat / Stable', geo: 'Single metro area', transition: 'Yes — 60 days', partial: 'No — full book only',
-    price: 148000, status: 'active', featured: false, badge: 'ms', badgeLabel: 'Med Supp', listedDays: 9,
+    trend: 'Flat / Stable', geo: 'Single metro area', transition: 'Yes, 60 days', partial: 'No, full book only',
+    price: 148000, status: 'active', featured: false, sample: true,
     crossSell: 'PDP block renews annually alongside supplements.',
-    summary: 'Sticky Central Ohio Medicare Supplement book with 8.4 years average time in force and a clean Plan G / Plan N mix across four carriers.',
+    summary: 'Central Ohio Medicare Supplement book with 8.4 years average time in force and a Plan G / Plan N mix across four carriers.',
     docs: ['3-year commission statements', 'Carrier production reports', 'Plan mix breakdown', 'Retention by cohort'],
   },
   {
@@ -40,10 +41,10 @@ export const LISTINGS = [
     title: 'Arizona MA Book', state: 'Arizona', stateCode: 'AZ', region: 'Phoenix Metro',
     clients: 440, commissions: 196800, retention: 90, avgAge: 69, yearsInForce: 6.1, carriers: 3,
     carrierMix: '48% UnitedHealthcare · 32% Devoted · 20% Humana', planMix: 'MA-PD heavy',
-    trend: 'Growing', geo: 'Single metro area', transition: 'Yes — 90+ days', partial: 'Yes — by product line',
-    price: 420000, status: 'under_offer', featured: false, badge: 'feat', badgeLabel: '3 Bids', listedDays: 18,
-    crossSell: 'Younger-than-average client base in a high-growth market.',
-    summary: 'Phoenix-metro MA book with a young average client age of 69 and strong AEP growth for three consecutive years. Currently fielding multiple offers.',
+    trend: 'Growing', geo: 'Single metro area', transition: 'Yes, 90+ days', partial: 'Yes, by product line',
+    price: 420000, status: 'active', featured: false, sample: true,
+    crossSell: 'Average client age of 69, below the typical Medicare book.',
+    summary: 'Phoenix-metro MA book with an average client age of 69 and three consecutive years of AEP growth.',
     docs: ['3-year commission statements', 'Carrier production reports', 'AEP performance history', 'Client demographics summary'],
   },
   {
@@ -51,10 +52,10 @@ export const LISTINGS = [
     title: 'NC Med Supp Book', state: 'North Carolina', stateCode: 'NC', region: 'Charlotte Region',
     clients: 92, commissions: 38400, retention: 96, avgAge: 73, yearsInForce: 11, carriers: 2,
     carrierMix: 'Blue Cross NC, Mutual of Omaha', planMix: '100% Plan G',
-    trend: 'Flat / Stable', geo: 'Single metro area', transition: 'Yes — 30 days', partial: 'No — full book only',
-    price: 84000, status: 'active', featured: false, badge: 'new', badgeLabel: 'New', listedDays: 2,
-    crossSell: 'Perfect starter acquisition — clean, small, exceptional retention.',
-    summary: 'Small but exceptionally clean Charlotte-area Plan G book with 96% retention and 11 years average time in force. An ideal first acquisition.',
+    trend: 'Flat / Stable', geo: 'Single metro area', transition: 'Yes, 30 days', partial: 'No, full book only',
+    price: 84000, status: 'active', featured: false, sample: true,
+    crossSell: 'Small, clean book suited to a first acquisition.',
+    summary: 'Small Charlotte-area Plan G book with 96% retention and 11 years average time in force. Suited to a first acquisition.',
     docs: ['3-year commission statements', 'Carrier production reports', 'Retention by cohort'],
   },
   {
@@ -62,9 +63,9 @@ export const LISTINGS = [
     title: 'Georgia Multi-Line Book', state: 'Georgia', stateCode: 'GA', region: 'Atlanta Metro',
     clients: 280, commissions: 142000, retention: 87, avgAge: 66, yearsInForce: 6.8, carriers: 4,
     carrierMix: '55% Medicare carriers · 45% life carriers', planMix: '55% Medicare · 45% Life',
-    trend: 'Growing', geo: 'Multiple metros, one state', transition: 'Yes — 60 days', partial: 'Yes — by product line',
-    price: 298000, status: 'active', featured: false, badge: 'hot', badgeLabel: 'Bidding', listedDays: 12,
-    crossSell: 'Younger client base with strong life cross-sell already proven.',
+    trend: 'Growing', geo: 'Multiple metros, one state', transition: 'Yes, 60 days', partial: 'Yes, by product line',
+    price: 298000, status: 'active', featured: false, sample: true,
+    crossSell: 'Many Medicare clients also hold a life policy written by the seller.',
     summary: 'Atlanta-metro book pairing recurring Medicare renewals with an active life practice. Average client age of 66 leaves a long renewal runway.',
     docs: ['3-year commission statements', 'Carrier production reports', 'Lines-of-business split', 'Client demographics summary'],
   },
@@ -73,10 +74,10 @@ export const LISTINGS = [
     title: 'PA Med Supp Portfolio', state: 'Pennsylvania', stateCode: 'PA', region: 'Pittsburgh + Erie',
     clients: 265, commissions: 96500, retention: 93, avgAge: 70, yearsInForce: 7.5, carriers: 5,
     carrierMix: 'Highmark, Aetna, Cigna, UPMC, Mutual of Omaha', planMix: '65% Plan G · 25% Plan N · 10% other',
-    trend: 'Flat / Stable', geo: 'Multiple metros, one state', transition: 'Yes — 90+ days', partial: 'Yes — by state',
-    price: 217000, status: 'active', featured: false, badge: 'ms', badgeLabel: 'Med Supp', listedDays: 15,
-    crossSell: 'Five-carrier diversity — no carrier over 30% of the book.',
-    summary: 'Western Pennsylvania supplement portfolio with rare five-carrier diversification and 93% retention. Seller offering an extended 90-day transition.',
+    trend: 'Flat / Stable', geo: 'Multiple metros, one state', transition: 'Yes, 90+ days', partial: 'Yes, by state',
+    price: 217000, status: 'active', featured: false, sample: true,
+    crossSell: 'Five carriers, none over 30% of the book.',
+    summary: 'Western Pennsylvania supplement portfolio spread across five carriers, with 93% retention. Seller offers a 90-day transition.',
     docs: ['3-year commission statements', 'Carrier production reports', 'Carrier concentration analysis', 'Retention by cohort'],
   },
   {
@@ -84,10 +85,10 @@ export const LISTINGS = [
     title: 'Tennessee MA Book', state: 'Tennessee', stateCode: 'TN', region: 'Nashville Metro',
     clients: 355, commissions: 152600, retention: 89, avgAge: 70, yearsInForce: 5.2, carriers: 2,
     carrierMix: '60% Humana · 40% UnitedHealthcare', planMix: 'MA-PD heavy',
-    trend: 'Growing', geo: 'Single metro area', transition: 'Yes — 60 days', partial: 'No — full book only',
-    price: 244000, status: 'active', featured: false, badge: null, badgeLabel: null, listedDays: 21,
-    crossSell: 'Nashville is one of the fastest-growing senior metros in the Southeast.',
-    summary: 'Growing Nashville MA book built over the last six AEPs. Priced at 1.6× for a faster sale — seller is relocating out of state.',
+    trend: 'Growing', geo: 'Single metro area', transition: 'Yes, 60 days', partial: 'No, full book only',
+    price: 244000, status: 'active', featured: false, sample: true,
+    crossSell: 'Most clients enrolled through local referral partners.',
+    summary: 'Growing Nashville MA book built over the last six AEPs. Priced for a faster sale because the seller is relocating out of state.',
     docs: ['3-year commission statements', 'Carrier production reports', 'AEP performance history'],
   },
   {
@@ -95,10 +96,10 @@ export const LISTINGS = [
     title: 'Illinois Life Portfolio', state: 'Illinois', stateCode: 'IL', region: 'Chicago Suburbs',
     clients: 620, commissions: 118000, retention: 92, avgAge: 58, yearsInForce: 9.6, carriers: 6,
     carrierMix: 'Six A-rated life carriers', planMix: '70% whole life & final expense · 30% term',
-    trend: 'Flat / Stable', geo: 'Multiple metros, one state', transition: 'Yes — 90+ days', partial: 'No — full book only',
-    price: 165000, status: 'active', featured: false, badge: 'life', badgeLabel: 'Life', listedDays: 27,
-    crossSell: 'Large policy count with a Medicare-age wave arriving — 40% of clients are 60+.',
-    summary: 'Mature Chicago-area life portfolio with strong persistency and a client base aging directly into Medicare eligibility — a built-in cross-sell runway.',
+    trend: 'Flat / Stable', geo: 'Multiple metros, one state', transition: 'Yes, 90+ days', partial: 'No, full book only',
+    price: 165000, status: 'active', featured: false, sample: true,
+    crossSell: 'Large policy count with a Medicare-age wave arriving: 40% of clients are 60+.',
+    summary: 'Chicago-area life portfolio with a client base aging into Medicare eligibility, which gives a buyer a clear cross-sell path.',
     docs: ['3-year commission statements', 'Persistency reports', 'Policy type breakdown', 'Client demographics summary'],
   },
   {
@@ -106,76 +107,13 @@ export const LISTINGS = [
     title: 'Michigan Med Supp Book', state: 'Michigan', stateCode: 'MI', region: 'Grand Rapids',
     clients: 149, commissions: 54800, retention: 94, avgAge: 71, yearsInForce: 6.9, carriers: 3,
     carrierMix: 'Priority Health, BCBS Michigan, Mutual of Omaha', planMix: '80% Plan G · 20% Plan N',
-    trend: 'Growing', geo: 'Mostly rural', transition: 'Yes — 60 days', partial: 'No — full book only',
-    price: 118000, status: 'active', featured: false, badge: 'new', badgeLabel: 'New', listedDays: 4,
-    crossSell: 'Low-competition rural service area with loyal client relationships.',
-    summary: 'West Michigan supplement book with 94% retention in a loyal, low-churn rural service area. Seller retiring after 22 years.',
+    trend: 'Growing', geo: 'Mostly rural', transition: 'Yes, 60 days', partial: 'No, full book only',
+    price: 118000, status: 'active', featured: false, sample: true,
+    crossSell: 'Rural service area with few competing agents.',
+    summary: 'West Michigan supplement book with 94% retention in a rural service area. Seller retiring after 22 years.',
     docs: ['3-year commission statements', 'Carrier production reports', 'Retention by cohort'],
   },
-  // ── Sold comps (public social proof) ──
-  {
-    id: 'fl-ma-sold-289', code: 'BMB-2597', type: 'ma', typeLabel: 'Medicare Advantage',
-    title: 'FL Gulf Coast MA Book', state: 'Florida', stateCode: 'FL', region: 'Gulf Coast',
-    clients: 312, commissions: 131000, retention: 93, avgAge: 70, yearsInForce: 6.0, carriers: 3,
-    price: null, soldPrice: 289000, status: 'sold', featured: false, badge: 'sold', badgeLabel: 'Sold', listedDays: 41,
-    summary: 'Sold at 2.2× annual renewal commissions after a three-buyer bidding round. Closed in 41 days from listing to signed APA.',
-    docs: [],
-  },
-  {
-    id: 'sw-fl-medicare-sold', code: 'BMB-2588', type: 'multi', typeLabel: 'Medicare + Life',
-    title: 'Southwest FL Medicare Practice', state: 'Florida', stateCode: 'FL', region: 'Southwest Florida',
-    clients: 505, commissions: 139000, retention: 91, avgAge: 71, yearsInForce: 8.9, carriers: 4,
-    price: null, soldPrice: 310000, status: 'sold', featured: false, badge: 'sold', badgeLabel: 'Sold', listedDays: 33,
-    summary: 'An 18-year practice sold at 2.2× — the seller\'s FMO had offered $140K. Three NDA-qualified offers arrived within 11 days.',
-    docs: [],
-  },
-  {
-    id: 'tx-ms-sold-201', code: 'BMB-2592', type: 'ms', typeLabel: 'Medicare Supplement',
-    title: 'Texas Hill Country Med Supp', state: 'Texas', stateCode: 'TX', region: 'Hill Country',
-    clients: 234, commissions: 89000, retention: 95, avgAge: 69, yearsInForce: 9.3, carriers: 3,
-    price: null, soldPrice: 201000, status: 'sold', featured: false, badge: 'sold', badgeLabel: 'Sold', listedDays: 29,
-    summary: 'Premium 95%-retention Plan G book sold at 2.3× annual commissions — near the top of the Med Supp multiple range.',
-    docs: [],
-  },
 ]
-
-export const BUYER_MANDATES = [
-  { id: 'bm1', title: 'Agency group acquiring MA books', criteria: 'Medicare Advantage · FL, GA, TX · $75K–$400K annual commissions', budget: 'Up to $900K', verified: true },
-  { id: 'bm2', title: 'Independent agent expanding in Midwest', criteria: 'Med Supp preferred · OH, MI, IN · 90%+ retention', budget: 'Up to $250K', verified: true },
-  { id: 'bm3', title: 'Multi-state FMO-backed buyer', criteria: 'Any Medicare product · Southeast · full or partial books', budget: 'Up to $1.5M', verified: true },
-  { id: 'bm4', title: 'Life-focused agency diversifying into Medicare', criteria: 'MA or Med Supp · TN, NC, SC · first acquisition', budget: 'Up to $150K', verified: true },
-  { id: 'bm5', title: 'Retiring-agent partnership buyer', criteria: 'Med Supp + PDP · PA, NY, NJ · seller transition preferred', budget: 'Up to $350K', verified: true },
-  { id: 'bm6', title: 'Private buyer, cash close', criteria: 'Any product · AZ, NV, CO · fast close, no financing contingency', budget: 'Up to $500K', verified: true },
-]
-
-export const TESTIMONIALS = [
-  {
-    hero: true, name: 'Robert M.', role: '18-Year Medicare Agent · Retired, Southwest Florida', avatar: 'R',
-    text: 'I\'d been an independent Medicare agent for 18 years. My FMO offered me $140K for my book. I listed on BidMyBook and got three offers in 11 days. Closed at $310,000. I genuinely did not know my book was worth that. This platform changed my retirement.',
-    soldFor: '$310K', soldSub: 'vs. $140K first offer',
-  },
-  {
-    name: 'Dana K.', role: 'Medicare Agency Owner · Ohio', avatar: 'D',
-    text: 'As a buyer I\'d spent months on AgencyEquity — stale listings, no data, no structure. BidMyBook had real metrics, a real NDA workflow, and a seller who was ready to move. Closed in 6 weeks.',
-  },
-  {
-    name: 'Patricia L.', role: 'Independent Agent · Texas', avatar: 'P',
-    text: 'I only wanted to sell my MA block, not my life book. BidMyBook was the only platform that handled partial sales cleanly. Got 2.1× my MA renewal commissions.',
-  },
-  {
-    name: 'Marcus T.', role: '10-Year Medicare Agent · Georgia', avatar: 'M',
-    text: 'The NDA workflow alone is worth the listing fee. My client list was never exposed until I said yes to a specific buyer. My clients trusted me — they still do.',
-  },
-]
-
-export const STATS = [
-  { value: '47', label: 'Active Listings' },
-  { value: '2.5×', label: 'Top Sale Multiple' },
-  { value: '$48M+', label: 'Commissions Listed' },
-  { value: '11 Days', label: 'Avg. First Offer' },
-]
-
-export const STATES = ['Florida', 'Texas', 'Ohio', 'Arizona', 'North Carolina', 'Georgia', 'Pennsylvania', 'Illinois', 'Michigan', 'Tennessee']
 
 export const PRODUCT_TYPES = [
   { key: 'ma', label: 'Medicare Advantage' },
@@ -184,3 +122,5 @@ export const PRODUCT_TYPES = [
   { key: 'multi', label: 'Multi-Line' },
   { key: 'pnc', label: 'P&C / Other' },
 ]
+
+export const US_STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming']

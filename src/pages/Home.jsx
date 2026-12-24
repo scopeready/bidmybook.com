@@ -1,329 +1,229 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Seo, Reveal } from '../components/ui'
+import { Seo, Reveal, Faq, Icon, useListings } from '../components/ui'
 import ListingCard from '../components/ListingCard'
-import { getListings } from '../lib/store'
-import { TESTIMONIALS, STATS, BUYER_MANDATES } from '../lib/data'
+import BuyerAlertForm from '../components/BuyerAlertForm'
 import { getSaved, toggleSaved } from '../lib/store'
+import { isReal, isOpen } from '../lib/listings'
+import { faqLd } from '../lib/head'
+import { PRICES } from '../lib/site'
 
-const TICKER = [
-  'FL Gulf Coast MA Book · 312 Clients · SOLD $289K',
-  'Ohio Med Supp · 198 Clients · ACTIVE',
-  'TX Multi-Line · $312K Annual Comms · 3 BIDS',
-  'AZ Medicare Advantage · 440 Clients · UNDER OFFER',
-  'NC Med Supp · 96% Retention · NEW LISTING',
-  'GA Life + Medicare · 280 Clients · BIDDING NOW',
+export const HOME_FAQS = [
+  { q: 'What is BidMyBook?', a: 'BidMyBook is an online marketplace where licensed insurance agents sell their books of business to other licensed agents and agencies. It focuses on Medicare Advantage, Medicare Supplement, life, annuity and P&C books. Sellers post an anonymous listing for a flat fee, buyers request an introduction, and both sides sign an NDA before any confidential information is shared.' },
+  { q: 'How much is a Medicare book of business worth?', a: 'Published estimates from FMOs and industry advisors generally put Medicare books between 1.5 and 2.5 times annual renewal commissions. A book producing $100,000 a year in renewals would typically be priced between $150,000 and $250,000. Retention, client age, carrier mix and deal structure move the number within that range.' },
+  { q: 'How much does it cost to list a book?', a: `A listing costs $${PRICES.basic} (Basic) or $${PRICES.pro} (Pro), paid once. BidMyBook does not take a commission or success fee, so the seller keeps the full sale price. Payment is collected only after we have reviewed and approved the listing.` },
+  { q: 'Will my clients or my carrier find out I am selling?', a: 'Not from the listing. A listing shows the state, product mix, client count, renewal income and retention, and nothing that identifies you or your clients. You decide which buyers learn who you are, and only after they have signed an NDA.' },
+  { q: 'Who can buy a book on BidMyBook?', a: 'Licensed insurance agents and agencies. We check each buyer\'s license before passing a request to a seller, and the seller approves or declines every introduction.' },
+  { q: 'Can I sell only part of my book?', a: 'Yes. Sellers can list one product line, one state or one carrier block and keep the rest. Whether a partial transfer is possible depends on each carrier\'s agent-of-record rules, so confirm with your carriers before you set a price.' },
 ]
 
 export default function Home() {
-  const [listings, setListings] = useState([])
-  const [saved, setSaved] = useState(getSaved())
-  useEffect(() => { getListings().then(setListings) }, [])
+  const { listings } = useListings()
+  const [saved, setSaved] = useState([])
+  useEffect(() => { setSaved(getSaved()) }, [])
 
-  const featured = listings.filter((l) => l.status !== 'sold').slice(0, 3)
-  const sold = listings.filter((l) => l.status === 'sold').slice(0, 3)
-  const hero = TESTIMONIALS.find((t) => t.hero)
-  const rest = TESTIMONIALS.filter((t) => !t.hero)
+  const real = listings.filter((l) => isReal(l) && isOpen(l)).slice(0, 3)
+  const examples = listings.filter((l) => l.sample).slice(0, 3)
+  const showing = real.length > 0 ? real : examples
 
   return (
     <>
-      <Seo
-        title="BidMyBook — Buy & Sell Medicare & Insurance Books of Business"
-        description="The #1 marketplace to buy and sell Medicare and insurance books of business. Verified buyers. NDA-protected listings. Flat fees, no commission."
-      />
+      <Seo path="/" jsonLd={[faqLd(HOME_FAQS)]} />
 
       {/* HERO */}
       <section className="hero">
         <div className="hero-grid-bg" />
         <div className="hero-glow" />
         <div className="hero-accent" />
-        <div className="hero-eyebrow">The Medicare & Insurance Marketplace — BidMyBook.com</div>
+        <div className="hero-eyebrow">The marketplace for Medicare &amp; insurance books of business</div>
         <h1>Your Book.<br />Their <span className="gold">Bids.</span><br />Your <span className="gold">Payday.</span></h1>
-        <p className="hero-sub">"The money you leave on the table at retirement<br />is the money you earned and forgot to collect."</p>
         <p className="hero-body">
-          BidMyBook is the only marketplace built <strong>exclusively for Medicare and insurance agents</strong> who are ready to monetize their book of business. Verified buyers compete for your clients. You choose the winner.
+          BidMyBook is where licensed agents sell their Medicare, life and P&amp;C books of business to other licensed agents. You list anonymously for a flat fee, choose which buyers see your numbers, and keep <strong>100% of the sale price</strong>.
         </p>
         <div className="hero-actions">
-          <Link to="/listings" className="btn btn-gold">Browse Books for Sale →</Link>
-          <Link to="/valuation" className="hero-ghost">→ What's My Book Worth? Free Valuation</Link>
+          <Link to="/sell" className="btn btn-gold">List your book</Link>
+          <Link to="/valuation" className="hero-ghost">See what your book is worth</Link>
         </div>
         <div className="hero-stats">
-          <div className="hero-stat"><div className="stat-num">2.5×</div><div className="stat-lbl">Top Multiple Paid</div></div>
-          <div className="hero-stat"><div className="stat-num">$48M+</div><div className="stat-lbl">In Commissions Listed</div></div>
+          <div className="hero-stat"><div className="stat-num">${PRICES.basic}</div><div className="stat-lbl">Flat listing fee</div></div>
+          <div className="hero-stat"><div className="stat-num">0%</div><div className="stat-lbl">Commission on your sale</div></div>
+          <div className="hero-stat"><div className="stat-num">NDA</div><div className="stat-lbl">Before documents are shared</div></div>
         </div>
       </section>
-
-      {/* TICKER */}
-      <div className="ticker-wrap" aria-hidden="true">
-        <div className="ticker">
-          {[...TICKER, ...TICKER].map((t, i) => (
-            <span className="ticker-item" key={i}><span className="ticker-dot" />{t}</span>
-          ))}
-        </div>
-      </div>
 
       {/* PROOF BAR */}
       <div className="proof-bar">
-        <div className="proof-item"><span className="proof-icon">🔒</span><span className="proof-text">NDA-Protected Listings</span></div>
+        <div className="proof-item"><Icon name="lock" size={17} /><span className="proof-text">Anonymous listings</span></div>
         <div className="proof-divider" />
-        <div className="proof-item"><span className="proof-icon">✓</span><span className="proof-text">License-Verified Buyers</span></div>
+        <div className="proof-item"><Icon name="shield" size={17} /><span className="proof-text">Buyer licenses checked</span></div>
         <div className="proof-divider" />
-        <div className="proof-item"><span className="proof-icon">⚡</span><span className="proof-text">Medicare · Med Supp · Life · P&C</span></div>
+        <div className="proof-item"><Icon name="doc" size={17} /><span className="proof-text">NDA before disclosure</span></div>
         <div className="proof-divider" />
-        <div className="proof-item"><span className="proof-icon">🤝</span><span className="proof-text">Attorney Network by State</span></div>
-        <div className="proof-divider" />
-        <div className="proof-item"><span className="proof-icon">📋</span><span className="proof-text">APA Templates Included</span></div>
+        <div className="proof-item"><Icon name="tag" size={17} /><span className="proof-text">Flat fee, no commission</span></div>
       </div>
 
-      {/* FEATURED LISTINGS */}
+      {/* LISTINGS */}
       <section className="section cream-section">
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 40 }}>
+          <div className="split-head">
             <div>
-              <div className="section-tag">Live on the Marketplace</div>
-              <h2 className="section-h2">Books for Sale <em>Right Now.</em></h2>
+              <div className="section-tag">{real.length > 0 ? 'On the market' : 'What a listing looks like'}</div>
+              <h2 className="section-h2">{real.length > 0 ? <>Books for sale <em>now.</em></> : <>The numbers buyers see. <em>Nothing else.</em></>}</h2>
+              {real.length === 0 && (
+                <p className="section-sub">These are example listings. They show the detail every listing carries: renewal income, retention, client count, carrier mix and asking multiple, with nothing that identifies the seller.</p>
+              )}
             </div>
-            <Link to="/listings" className="btn btn-outline-dark btn-sm">View All Listings →</Link>
+            <Link to="/listings" className="btn btn-outline-dark btn-sm">Browse listings</Link>
           </div>
-          <Reveal>
-            <div className="listings-grid">
-              {featured.map((l) => (
-                <ListingCard key={l.id} listing={l} saved={saved.includes(l.id)} onToggleSave={(id) => setSaved(toggleSaved(id))} />
-              ))}
-            </div>
-          </Reveal>
+          <div className="listings-grid">
+            {showing.map((l) => (
+              <ListingCard key={l.id} listing={l} saved={saved.includes(l.id)} onToggleSave={(id) => setSaved(toggleSaved(id))} />
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* TWO SIDED VALUE PROP */}
+      {/* TWO SIDED */}
       <section className="two-sided">
         <div className="side side-sell">
           <div className="side-rule" />
-          <div className="section-tag" style={{ color: 'rgba(255,255,255,.3)' }}>For Sellers</div>
-          <h2>Turn Your Renewals<br />Into a <em>Lump Sum.</em></h2>
-          <p>You built recurring revenue. BidMyBook puts it in front of licensed, serious buyers who understand what it's worth — without exposing your clients prematurely.</p>
+          <div className="section-tag" style={{ color: 'rgba(255,255,255,.45)' }}>For sellers</div>
+          <h2>Turn your renewals<br />into a <em>sale price.</em></h2>
+          <p>You spent years building recurring income. Put it in front of licensed buyers who already understand Medicare renewals, without telling the whole industry you're leaving.</p>
           <ul className="side-features">
-            <li><span className="feat-check">✦</span> Fully anonymous until you approve NDA</li>
-            <li><span className="feat-check">✦</span> Multiple buyers means competitive bids</li>
-            <li><span className="feat-check">✦</span> Medicare, Med Supp, Life, Annuity & P&C</li>
-            <li><span className="feat-check">✦</span> Partial book sales fully supported</li>
-            <li><span className="feat-check">✦</span> Valuation tool built in — know your number</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> Your name and agency stay hidden until you approve a buyer</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> More than one buyer can make an offer</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> Sell the whole book, or one product line or state</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> Free valuation estimate before you list</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> No payment until your listing is approved</li>
           </ul>
-          <Link to="/sell" className="btn btn-gold">List My Book →</Link>
+          <Link to="/sell" className="btn btn-gold">List my book</Link>
         </div>
         <div className="side side-buy">
-          <div className="section-tag" style={{ color: 'var(--slate)' }}>For Buyers</div>
-          <h2>Acquire Revenue<br />With <em>Confidence.</em></h2>
-          <p>Skip years of cold calls. Search verified books by state, product type, client count, and commission size. Connect with motivated, retiring sellers.</p>
+          <div className="section-tag" style={{ color: 'var(--slate)' }}>For buyers</div>
+          <h2>Buy renewals instead of<br />building them <em>one client at a time.</em></h2>
+          <p>Every listing leads with the figures that drive value, so you can rule a book in or out in a minute. Tell us what you're looking for and we'll email you when it's listed.</p>
           <ul className="side-features">
-            <li><span className="feat-check">✦</span> Filter by state, type, size & multiple range</li>
-            <li><span className="feat-check">✦</span> Retention rates and carrier mix disclosed upfront</li>
-            <li><span className="feat-check">✦</span> One-click NDA to unlock full financials</li>
-            <li><span className="feat-check">✦</span> Due diligence checklist included</li>
-            <li><span className="feat-check">✦</span> Attorney referrals by state available</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> Renewal income, retention and carrier mix on every listing</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> Asking price shown as a multiple of renewals</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> Sellers' licenses are checked before a listing goes live</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> Free alerts by state and product line</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> A due diligence checklist to work from</li>
           </ul>
-          <Link to="/listings" className="btn btn-dark">Browse Listings →</Link>
+          <Link to="/buyers" className="btn btn-dark">Register as a buyer</Link>
         </div>
       </section>
 
-      {/* STATS */}
-      <div className="stats-section">
-        <div className="stats-grid">
-          {STATS.map((s) => (
-            <div className="stat-block" key={s.label}>
-              <div className="stat-big">{s.value}</div>
-              <div className="stat-desc">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* RECENTLY SOLD — social proof + comps */}
-      {sold.length > 0 && (
-        <section className="section white-section">
-          <div className="container">
-            <div className="text-center">
-              <div className="section-tag">Recently Sold</div>
-              <h2 className="section-h2">Real Deals. <em>Real Closings.</em></h2>
-              <p className="section-sub center-sub" style={{ margin: '0 auto' }}>Sold listings stay public so you can see actual multiples paid — the market data nobody else in this industry will show you.</p>
-            </div>
-            <Reveal>
-              <div className="listings-grid" style={{ marginTop: 50 }}>
-                {sold.map((l) => <ListingCard key={l.id} listing={l} />)}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* WHY BIDMYBOOK */}
-      <section className="section cream-section">
-        <div className="container">
-          <div className="section-tag">Why BidMyBook Wins</div>
-          <h2 className="section-h2">The Competition Is a<br />Bulletin Board. <em>We're a Marketplace.</em></h2>
-          <p className="section-sub">Generic business-for-sale sites treat Medicare agents like a footnote. Neither the tools nor the buyers are built for you.</p>
-          <Reveal>
-            <div className="compare-wrap">
-              <div className="compare-col compare-bad">
-                <div className="compare-head">❌ The Old Way</div>
-                <ul className="compare-list">
-                  <li><span className="ci-bad">✗</span> Generic broker sites — not insurance specific</li>
-                  <li><span className="ci-bad">✗</span> No NDA — your client list goes to tire-kickers</li>
-                  <li><span className="ci-bad">✗</span> Zero buyer vetting — anyone can contact you</li>
-                  <li><span className="ci-bad">✗</span> Listings mixed with restaurants and laundromats</li>
-                  <li><span className="ci-bad">✗</span> No Medicare valuation tools or guidance</li>
-                  <li><span className="ci-bad">✗</span> No APA templates, no due diligence support</li>
-                  <li><span className="ci-bad">✗</span> No attorney network — you're on your own</li>
-                  <li><span className="ci-bad">✗</span> Facebook groups with zero legal protection</li>
-                </ul>
-              </div>
-              <div className="compare-col compare-good">
-                <div className="compare-head">✦ BidMyBook</div>
-                <ul className="compare-list">
-                  <li><span className="ci-good">✦</span> Built exclusively for Medicare & insurance agents</li>
-                  <li><span className="ci-good">✦</span> NDA required before any client data is shared</li>
-                  <li><span className="ci-good">✦</span> Buyers verify active license before searching</li>
-                  <li><span className="ci-good">✦</span> Medicare, Med Supp, Life, Annuity & P&C only</li>
-                  <li><span className="ci-good">✦</span> MA vs. Med Supp valuation tool built in</li>
-                  <li><span className="ci-good">✦</span> APA templates + due diligence kits included</li>
-                  <li><span className="ci-good">✦</span> Vetted M&A attorney directory by state</li>
-                  <li><span className="ci-good">✦</span> HIPAA-compliant workflow from day one</li>
-                </ul>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* BUYERS SEEKING */}
-      <section className="section dark-section">
+      {/* COST COMPARISON */}
+      <section className="section white-section">
         <div className="container">
           <div className="text-center">
-            <div className="section-tag">Demand Side</div>
-            <h2 className="section-h2 light">Buyers Are Already <em>Searching.</em></h2>
-            <p className="section-sub center-sub" style={{ color: 'rgba(255,255,255,.45)', margin: '0 auto' }}>
-              Active buyer mandates on the platform right now. If your book matches one of these, your listing gets pushed to that buyer on day one.
-            </p>
+            <div className="section-tag">What selling costs</div>
+            <h2 className="section-h2">A flat fee instead of <em>a cut of your sale.</em></h2>
+            <p className="section-sub center-sub">Business brokers usually charge a success fee of around 10% of the sale price. BidMyBook charges a listing fee once, and nothing when you close.</p>
           </div>
           <Reveal>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 18, marginTop: 56, maxWidth: 1100, marginLeft: 'auto', marginRight: 'auto' }}>
-              {BUYER_MANDATES.map((m) => (
-                <div key={m.id} style={{ background: 'rgba(255,255,255,.03)', border: '1px solid rgba(255,255,255,.1)', borderRadius: 6, padding: '24px 26px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, marginBottom: 10 }}>
-                    <div style={{ fontWeight: 700, fontSize: 15, color: 'rgba(255,255,255,.85)' }}>{m.title}</div>
-                    {m.verified && <span className="badge badge-verified">✓ Verified</span>}
-                  </div>
-                  <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,.45)', lineHeight: 1.6, marginBottom: 12 }}>{m.criteria}</div>
-                  <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1, textTransform: 'uppercase', color: 'var(--gold)' }}>{m.budget}</div>
-                </div>
-              ))}
+            <div className="table-scroll" style={{ maxWidth: 860, margin: '44px auto 0' }}>
+              <table className="val-table">
+                <thead>
+                  <tr><th>Sale price</th><th>10% broker success fee</th><th>BidMyBook Pro listing</th><th>You keep the difference</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>$100,000</td><td>$10,000</td><td className="highlight">${PRICES.pro}</td><td>$9,701</td></tr>
+                  <tr><td>$250,000</td><td>$25,000</td><td className="highlight">${PRICES.pro}</td><td>$24,701</td></tr>
+                  <tr><td>$500,000</td><td>$50,000</td><td className="highlight">${PRICES.pro}</td><td>$49,701</td></tr>
+                </tbody>
+              </table>
             </div>
           </Reveal>
-          <div className="text-center" style={{ marginTop: 48 }}>
-            <Link to="/sell" className="btn btn-gold">Match My Book to Buyers →</Link>
-          </div>
+          <p className="table-note">A broker does more hands-on work than a marketplace: packaging, negotiating and managing the closing. If you want that service, a broker may be worth the fee. If you can run your own sale with an attorney, a flat listing keeps the money in your pocket. <Link to="/guides/ways-to-sell-your-book">Compare your options</Link>.</p>
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="section cream-section">
-        <div className="container">
-          <div className="section-tag">Real Deals. Real People.</div>
-          <h2 className="section-h2">Agents Who Got<br />What They <em>Deserved.</em></h2>
-          <Reveal>
-            <div className="testi-grid">
-              {hero && (
-                <div className="testi testi-hero">
-                  <div>
-                    <div className="testi-stars">★★★★★</div>
-                    <p className="testi-text">"{hero.text}"</p>
-                    <div className="testi-author">
-                      <div className="testi-avatar">{hero.avatar}</div>
-                      <div><div className="testi-name">{hero.name}</div><div className="testi-role">{hero.role}</div></div>
-                    </div>
-                  </div>
-                  <div className="sale-badge">
-                    <div className="sb-label">✦ Sold For</div>
-                    <div className="sb-amount">{hero.soldFor}</div>
-                    <div className="sb-sub">{hero.soldSub}</div>
-                  </div>
-                </div>
-              )}
-              {rest.map((t) => (
-                <div className="testi" key={t.name}>
-                  <div className="testi-stars">★★★★★</div>
-                  <p className="testi-text">"{t.text}"</p>
-                  <div className="testi-author">
-                    <div className="testi-avatar">{t.avatar}</div>
-                    <div><div className="testi-name">{t.name}</div><div className="testi-role">{t.role}</div></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS PREVIEW */}
+      {/* HOW IT WORKS */}
       <section className="section dark-section">
         <div className="container">
-          <div className="section-tag">The Process</div>
-          <h2 className="section-h2 light">Four Steps.<br />Zero Guesswork.</h2>
+          <div className="section-tag">The process</div>
+          <h2 className="section-h2 light">How a sale works.</h2>
           <Reveal>
             <div className="steps">
               <div className="step">
                 <div className="step-num">01</div>
-                <h3>Create Your Profile</h3>
-                <p>Sellers list anonymously. Buyers verify their active license. Both sides are real before anyone sees anything sensitive.</p>
+                <h3>List anonymously</h3>
+                <p>Enter your book's numbers in about ten minutes. No client names, no agency name. We review the listing and check your license before it goes live.</p>
               </div>
               <div className="step">
                 <div className="step-num">02</div>
-                <h3>List or Search</h3>
-                <p>Sellers enter structured metrics. Buyers filter by state, type, size, and multiple. High-level data only — no client names.</p>
+                <h3>Buyers ask for an introduction</h3>
+                <p>A buyer who wants more submits a license number and a note. We check the license and pass the request to you.</p>
               </div>
               <div className="step">
                 <div className="step-num">03</div>
-                <h3>NDA & Due Diligence</h3>
-                <p>Buyer requests NDA with one click. Once signed, full financials unlock. Our templates guide you both to a clean offer.</p>
+                <h3>NDA, then the details</h3>
+                <p>You approve or decline each buyer. Once you both sign the NDA, you share commission statements and carrier detail directly.</p>
               </div>
               <div className="step">
                 <div className="step-num">04</div>
-                <h3>Close & Transfer</h3>
-                <p>Finalize your Asset Purchase Agreement. Coordinate carrier transfers. Our attorney network is available by state.</p>
+                <h3>Agree terms and transfer</h3>
+                <p>You negotiate price and structure, sign an asset purchase agreement with your attorneys, and file agent-of-record changes with each carrier.</p>
               </div>
             </div>
           </Reveal>
           <div className="text-center" style={{ marginTop: 52 }}>
-            <Link to="/how-it-works" className="btn btn-outline">See Full Process →</Link>
+            <Link to="/how-it-works" className="btn btn-outline">See the full process</Link>
           </div>
+        </div>
+      </section>
+
+      {/* BUYERS */}
+      <section className="section cream-section" id="buyers">
+        <div className="container">
+          <div className="buyer-split">
+            <div>
+              <div className="section-tag">For buyers</div>
+              <h2 className="section-h2">Tell us what you want to <em>acquire.</em></h2>
+              <p className="section-sub">We're a new marketplace and listings arrive one at a time. Register your criteria and we'll email you when a matching book is listed, before it's promoted anywhere else.</p>
+              <ul className="plain-list">
+                <li>Free to register. You pay nothing until you want an introduction.</li>
+                <li>Sellers see that real buyers are waiting, which brings more books to market.</li>
+                <li>Licensed agents in six states have already asked us for books to buy.</li>
+              </ul>
+            </div>
+            <BuyerAlertForm source="home" compact />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section white-section">
+        <div className="container">
+          <div className="text-center">
+            <div className="section-tag">Common questions</div>
+            <h2 className="section-h2">Selling a book of business, <em>answered.</em></h2>
+          </div>
+          <Faq items={HOME_FAQS} />
+          <p className="text-center" style={{ marginTop: 34 }}><Link to="/guides" className="text-link">Read the guides: valuation, deal structures, carrier transfers and compliance</Link></p>
         </div>
       </section>
 
       {/* GUARANTEE */}
       <div className="guarantee">
         <Reveal className="g-inner">
-          <div className="g-badge"><div className="g-num">60</div><div className="g-lbl">Day Promise</div></div>
+          <div className="g-badge"><div className="g-num">60</div><div className="g-lbl">Day promise</div></div>
           <div className="g-text">
-            <h3>We Stand Behind<br />Every Listing.</h3>
-            <p>List with Seller Pro and receive zero qualified buyer inquiries in 60 days? We'll extend your listing, conduct a personal valuation review, and relaunch your campaign at no charge. We only win when you close.</p>
+            <h3>The 60-day Pro promise.</h3>
+            <p>If a Seller Pro listing gets no qualified buyer inquiry in its first 60 days, we extend it at no charge, review the pricing with you, and send it again to every registered buyer whose criteria match.</p>
           </div>
         </Reveal>
       </div>
 
       {/* FINAL CTA */}
       <section className="final-cta">
-        <h2>Your Book Is Worth<br />More Than You <em>Think.</em></h2>
-        <p>Stop waiting for the "right time." The right time was last year. The second best time is right now.</p>
+        <h2>Find out what your book<br />is <em>worth.</em></h2>
+        <p>The estimate is free and takes a minute. Listing takes about ten.</p>
         <div className="cta-group">
-          <Link to="/sell" className="btn btn-dark">List My Book — From $99</Link>
-          <Link to="/listings" className="cta-secondary">I want to buy a book first →</Link>
-        </div>
-        <div className="final-reassure">
-          <div className="r-item">🔒 NDA-Protected</div>
-          <div className="r-item">✓ Verified Buyers</div>
-          <div className="r-item">⚡ List in 10 Min</div>
-          <div className="r-item">🤝 60-Day Guarantee</div>
-          <div className="r-item">⚖️ HIPAA Compliant</div>
+          <Link to="/valuation" className="btn btn-dark">Get a free estimate</Link>
+          <Link to="/sell" className="cta-secondary">List my book, from ${PRICES.basic}</Link>
         </div>
       </section>
     </>
