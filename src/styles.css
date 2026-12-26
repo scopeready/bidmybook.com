@@ -937,3 +937,23 @@ a.dl-card { text-decoration: none; display: block; }
   .stat-num { font-size: 21px; }
   .stat-lbl { font-size: 9.5px; letter-spacing: .4px; line-height: 1.35; }
 }
+
+/* ── PHOTO SLOTS (src/photos) ── */
+.photo { display: block; width: 100%; object-fit: cover; }
+.hero.has-photo { isolation: isolate; }
+.hero-photo { position: absolute; inset: 0; height: 100%; z-index: -2; }
+.hero.has-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0a0a0a 0%, rgba(10,10,10,.95) 42%, rgba(10,10,10,.66) 100%); }
+.hero.has-photo .hero-glow { display: none; }
+.side-photo { aspect-ratio: 16 / 9; max-width: 520px; border-radius: 6px; margin-bottom: 34px; }
+.side-sell .side-photo { border: 1px solid rgba(201,150,42,.35); }
+.side-buy .side-photo { box-shadow: var(--shadow); }
+.page-photo { position: absolute; right: 5%; top: 50%; width: min(33vw, 440px); aspect-ratio: 3 / 2; transform: translateY(-42%); border-radius: 8px; border: 1px solid rgba(201,150,42,.35); }
+.photo-band { background: var(--ink); padding: 0 5% 70px; }
+.photo-band .photo { max-width: 1100px; margin: 0 auto; aspect-ratio: 21 / 9; border-radius: 8px; border: 1px solid rgba(201,150,42,.3); }
+@media (max-width: 1100px) { .page-photo { display: none; } }
+@media (max-width: 960px) { .hero.has-photo::before { background: rgba(10,10,10,.88); } }
+@media (max-width: 640px) {
+  .photo-band { padding: 0 24px 50px; }
+  .photo-band .photo { aspect-ratio: 16 / 9; }
+  .side-photo { margin-bottom: 26px; }
+}

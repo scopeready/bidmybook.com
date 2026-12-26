@@ -356,3 +356,22 @@ export function PageArt({ name }) {
     </svg>
   )
 }
+
+// ── PHOTO SLOTS ──
+// Any image placed in src/photos with a slot name (see src/photos/README.md)
+// is picked up at build time. A slot with no file renders nothing.
+const FILES = import.meta.glob('../photos/*.{webp,avif,jpg,jpeg,png}', { eager: true, query: '?url', import: 'default' })
+const PHOTOS = {}
+for (const [file, url] of Object.entries(FILES)) PHOTOS[file.split('/').pop().replace(/\.\w+$/, '')] = url
+
+export function hasPhoto(name) { return Boolean(PHOTOS[name]) }
+
+export function Photo({ name, className = '', eager = false }) {
+  if (!PHOTOS[name]) return null
+  return (
+    <img
+      className={`photo ${className}`} src={PHOTOS[name]} alt=""
+      loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}
+    />
+  )
+}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Seo, Reveal, Icon, PageHero, useToast } from '../components/ui'
+import { Photo, hasPhoto } from '../components/art'
 import { submitContact } from '../lib/store'
 import { breadcrumbLd, ORG_ID } from '../lib/head'
 import { CONTACT_EMAIL, PRICES, SITE_URL } from '../lib/site'
@@ -36,6 +37,10 @@ export default function About() {
       <PageHero art="about" tag="About" title={<>A marketplace for <em>one kind of sale.</em></>}>
         BidMyBook lists books of business for sale: Medicare Advantage, Medicare Supplement, life, annuity and P&amp;C. Nothing else.
       </PageHero>
+
+      {hasPhoto('about') && (
+        <div className="photo-band"><Photo name="about" eager /></div>
+      )}
 
       <section className="section white-section">
         <div className="story-grid">

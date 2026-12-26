@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Seo, Reveal, Faq, Icon, useListings } from '../components/ui'
 import ListingCard from '../components/ListingCard'
-import { HeroScene } from '../components/art'
+import { HeroScene, Photo, hasPhoto } from '../components/art'
 import { getSaved, toggleSaved } from '../lib/store'
 import { isReal, isOpen } from '../lib/listings'
 import { faqLd } from '../lib/head'
@@ -31,7 +31,8 @@ export default function Home() {
       <Seo path="/" jsonLd={[faqLd(HOME_FAQS)]} />
 
       {/* HERO */}
-      <section className="hero">
+      <section className={`hero${hasPhoto('hero') ? ' has-photo' : ''}`}>
+        <Photo name="hero" className="hero-photo" eager />
         <div className="hero-grid-bg" />
         <div className="hero-glow" />
         <div className="hero-accent" />
@@ -81,6 +82,7 @@ export default function Home() {
       <section className="two-sided">
         <div className="side side-sell">
           <div className="side-rule" />
+          <Photo name="seller" className="side-photo" />
           <div className="section-tag" style={{ color: 'rgba(255,255,255,.45)' }}>For sellers</div>
           <h2>Turn your renewals<br />into a <em>sale price.</em></h2>
           <p>Put your renewals in front of licensed buyers who already understand Medicare, without telling the whole industry you're leaving.</p>
@@ -94,6 +96,7 @@ export default function Home() {
           <Link to="/sell" className="btn btn-gold">List my book</Link>
         </div>
         <div className="side side-buy">
+          <Photo name="buyer" className="side-photo" />
           <div className="section-tag" style={{ color: 'var(--slate)' }}>For buyers</div>
           <h2>Buy renewals instead of<br />building them <em>one client at a time.</em></h2>
           <p>Every listing leads with the figures that drive value, so you can rule a book in or out in a minute. Tell us what you're looking for and we'll email you when it's listed.</p>
