@@ -93,11 +93,12 @@ export default function Resources() {
                 <div className="dl-desc">A letter introducing the new agent that you can adapt. Free.</div>
                 <span className="dl-btn">Open</span>
               </Link>
-              <div className="dl-card static">
+              <Link className="dl-card" to="/mutual-nda">
                 <div className="dl-icon"><Icon name="lock" size={24} /></div>
-                <div className="dl-name">Mutual NDA</div>
-                <div className="dl-desc">Sent to both parties for e-signature when a seller approves an introduction on BidMyBook.</div>
-              </div>
+                <div className="dl-name">Mutual NDA form</div>
+                <div className="dl-desc">Our standard form for a seller and buyer to sign with each other. Have your attorney review it first. Free.</div>
+                <span className="dl-btn">Open</span>
+              </Link>
               <div className="dl-card static">
                 <div className="dl-icon"><Icon name="doc" size={24} /></div>
                 <div className="dl-name">Asset purchase agreement</div>

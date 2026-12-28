@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { Seo, PageHero } from '../components/ui'
 import { breadcrumbLd } from '../lib/head'
 import { CONTACT_EMAIL, PRICES } from '../lib/site'
+import { NDA_VERSION, NDA_DATE, NDA_NOTICE, NDA_INTRO, NDA_SECTIONS, NDA_SIGNATURE_FIELDS } from '../content/nda'
 
-const UPDATED = 'December 24, 2026'
+const UPDATED = 'December 28, 2026'
 
 function LegalPage({ title, tag, intro, children }) {
   return (
@@ -39,21 +40,34 @@ export function Terms() {
         <p>We review listings before publishing them and may decline, edit for anonymity or remove any listing. Figures in a listing are supplied by the seller and are not audited or guaranteed by BidMyBook. Listings marked "Example" are illustrations of the listing format and are not books for sale.</p>
 
         <h2>4. Confidentiality and client data</h2>
-        <p>Do not submit client names or protected health information to BidMyBook. Users agree not to share protected health information or personally identifiable client information with another user until a signed non-disclosure agreement is in place and the disclosure is permitted by law and by the relevant carrier contracts. The NDA we circulate is a convenience; legal compliance remains the responsibility of the parties.</p>
+        <p>Do not submit client names or protected health information to BidMyBook. A signed non-disclosure agreement does not make it lawful to share client information. Users agree not to share protected health information or client-identifying information with another user unless the disclosure is permitted by law and by the relevant carrier contracts. For Medicare and other health-plan business, that normally means waiting for a carrier-approved transfer or the client's written consent. Until then, share totals and reports with client names and identifiers removed.</p>
 
-        <h2>5. Fees</h2>
+        <h2>5. The mutual NDA form</h2>
+        <p>We publish a <Link to="/mutual-nda">standard mutual NDA form</Link> that a seller and a buyer may choose to sign with each other. It is one fixed form, offered as a convenience. BidMyBook is not a law firm, the form is not legal advice, and it is not a substitute for the advice of an attorney. We do not tailor it, explain how it applies to your sale, or advise you whether to sign it. Have your own attorney review it before you sign.</p>
+        <p>BidMyBook is not a party to any NDA between users. We make no representation that the form is enforceable, sufficient or suitable for you, your state or your transaction. We do not enforce it, monitor compliance with it or resolve disputes under it, and we are not responsible if another user breaks it. If you sign it, your agreement is with the other party and you look only to them.</p>
+
+        <h2>6. Fees</h2>
         <p>Sellers pay a one-time listing fee (currently ${PRICES.basic} for Basic and ${PRICES.pro} for Pro). Buyers pay a monthly subscription (currently ${PRICES.buyer}) when they request introductions. BidMyBook does not charge, receive or negotiate any commission, referral fee or transaction fee on the sale or purchase of a book of business.</p>
 
-        <h2>6. Refunds and the 60-day promise</h2>
+        <h2>7. Refunds and the 60-day promise</h2>
         <p>Listing fees are collected after a listing is approved and are non-refundable once the listing is published. If a Seller Pro listing receives no introduction request from a license-checked buyer within 60 days of publication, we will review its pricing with the seller, send it again to matching registered buyers and add 60 days to its term at no charge. This is a relaunch, not a cash refund. Buyer subscriptions can be cancelled at any time and are not refunded for the current month.</p>
 
-        <h2>7. Acceptable use</h2>
+        <h2>8. Acceptable use</h2>
         <p>You may not submit false information, misrepresent your license status, use information from a listing to identify or solicit a seller's clients, scrape the site, or use BidMyBook for any unlawful purpose. We may suspend any account or listing that breaks these terms.</p>
 
-        <h2>8. Limitation of liability</h2>
-        <p>BidMyBook is not a party to any transaction between users and makes no representation about the accuracy of any listing or the qualifications of any buyer or seller. To the maximum extent permitted by law, our liability for any claim arising from your use of the site is limited to the fees you paid to BidMyBook in the twelve months before the claim.</p>
+        <h2>9. What we check and what we do not</h2>
+        <p>BidMyBook brings sellers and buyers together. It is not a party to any discussion, NDA or transaction between users. We do not verify, audit or guarantee what users tell us or tell each other, including listing figures, a user's identity, authority to sell, ownership of a book, carrier appointments, financial ability, or whether a user will do what they say.</p>
+        <p>When we say a license was checked, we mean only that we looked up the license number a user gave us in a state or national licensing database on the day of the check. It does not confirm who the user is, that the license is still active later, or anything else about them. Do your own due diligence on the other party.</p>
 
-        <h2>9. Changes and contact</h2>
+        <h2>10. Disputes between users</h2>
+        <p>If you have a dispute with another user, including over a listing, information that was shared, an NDA or a sale, it is between you and that user. To the fullest extent the law permits, you release BidMyBook and its owners, affiliates and personnel from all claims, demands and damages, known and unknown, arising out of that dispute. If you are a California resident, you waive California Civil Code section 1542, which says: "A general release does not extend to claims that the creditor or releasing party does not know or suspect to exist in his or her favor at the time of executing the release and that, if known by him or her, would have materially affected his or her settlement with the debtor or released party."</p>
+        <p>You agree to indemnify BidMyBook against claims brought by another user or a third party that arise from information you submitted or shared, your breach of these terms or of an agreement with another user, or your violation of law.</p>
+
+        <h2>11. Limitation of liability</h2>
+        <p>The site, the listings and the forms we publish are provided as is, without warranties of any kind. To the fullest extent the law permits, BidMyBook is not liable for indirect, incidental or consequential losses, lost profits, or losses caused by another user, and our total liability for any claim arising from your use of the site is limited to the fees you paid to BidMyBook in the twelve months before the claim.</p>
+        <p>Nothing in these terms excludes or limits liability for our own fraud, willful misconduct or gross negligence, or any liability that cannot lawfully be excluded or limited.</p>
+
+        <h2>12. Changes and contact</h2>
         <p>We may update these terms and will change the date above when we do. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <Link to="/about#contact">contact form</Link>.</p>
       </LegalPage>
     </>
@@ -89,6 +103,70 @@ export function Privacy() {
         <h2>Changes</h2>
         <p>We will update the date above when this policy changes.</p>
       </LegalPage>
+    </>
+  )
+}
+
+export function MutualNda() {
+  return (
+    <>
+      <Seo
+        title="Mutual NDA Form for Selling an Insurance Book | BidMyBook"
+        description="The standard mutual non-disclosure agreement BidMyBook offers sellers and buyers of insurance books of business. Read it, have your attorney review it, then sign with the other party."
+        jsonLd={[breadcrumbLd([['Home', '/'], ['Mutual NDA', '/mutual-nda']])]}
+      />
+      <PageHero tag="Standard form" title="Mutual non-disclosure agreement">
+        The form a seller and a buyer can sign with each other before sharing confidential figures. Read it, have your own attorney review it, then sign it together.
+      </PageHero>
+      <section className="section white-section" style={{ paddingTop: 60 }}>
+        <article className="prose nda-doc">
+          <p className="prose-meta">Version {NDA_VERSION}, {NDA_DATE}</p>
+
+          <aside className="nda-notice" aria-label="Read this before you sign">
+            <h2>Read this before you sign</h2>
+            {NDA_NOTICE.map((p) => <p key={p}>{p}</p>)}
+          </aside>
+
+          <div className="nda-actions">
+            <button type="button" className="btn btn-dark" onClick={() => window.print()}>Print or save as PDF</button>
+            <a className="btn btn-ghost-dark" href="/bidmybook-mutual-nda.docx" download>Download Word copy</a>
+          </div>
+
+          <h2 className="nda-how">How to use it</h2>
+          <ol>
+            <li>Each party reads the whole form and has their own attorney review it.</li>
+            <li>Fill in the signature block only. If you change the wording, that is between the two of you and your attorneys.</li>
+            <li>Both parties sign and each keeps a copy. BidMyBook does not need one and does not keep one.</li>
+            <li>After signing, share totals and reports with client names and identifiers removed. Section 5 says what must wait.</li>
+          </ol>
+
+          <hr className="nda-rule" />
+
+          <h2 className="nda-title">Mutual Non-Disclosure Agreement</h2>
+          <p>{NDA_INTRO}</p>
+          {NDA_SECTIONS.map((s, i) => (
+            <React.Fragment key={s.title}>
+              <h3>{i + 1}. {s.title}</h3>
+              {s.paras.map((p) => <p key={p.slice(0, 48)}>{p}</p>)}
+            </React.Fragment>
+          ))}
+
+          <h3>Signatures</h3>
+          <p>BidMyBook listing reference: <span className="nda-line" /></p>
+          <div className="nda-sign">
+            {['Owner', 'Interested Party'].map((who) => (
+              <div className="nda-sign-col" key={who}>
+                <strong>{who}</strong>
+                {NDA_SIGNATURE_FIELDS.map((f) => (
+                  <div className="nda-field" key={f}><span className="nda-line" /><small>{f}</small></div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <p className="nda-foot">Questions about using the site: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We cannot tell you what this form means for your sale or whether you should sign it. That is a question for your attorney. See also our <Link to="/terms">terms of use</Link>.</p>
+        </article>
+      </section>
     </>
   )
 }

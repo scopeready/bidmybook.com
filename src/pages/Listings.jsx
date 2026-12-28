@@ -74,7 +74,7 @@ export default function Listings() {
     <>
       <Seo
         title="Insurance Books of Business for Sale | BidMyBook"
-        description="Browse Medicare Advantage, Medicare Supplement, life and P&C books of business for sale. Every listing shows renewal income, retention, client count and asking multiple. Sellers stay anonymous until NDA."
+        description="Browse Medicare Advantage, Medicare Supplement, life and P&C books of business for sale. Every listing shows renewal income, retention, client count and asking multiple. Sellers stay anonymous until they approve a buyer."
         jsonLd={[
           breadcrumbLd([['Home', '/'], ['Listings', '/listings']]),
           ...(itemList.length ? [{ '@type': 'ItemList', name: 'Books of business for sale', itemListElement: itemList }] : []),
@@ -85,8 +85,8 @@ export default function Listings() {
           <h1>Books of business <em>for sale</em></h1>
           <p>
             {liveCount > 0
-              ? `${liveCount} live listing${liveCount === 1 ? '' : 's'}. Each one shows renewal income, retention, client count and the asking multiple. Sellers stay anonymous until they approve a buyer and both sign an NDA.`
-              : 'Every listing shows renewal income, retention, client count and the asking multiple. Sellers stay anonymous until they approve a buyer and both sign an NDA.'}
+              ? `${liveCount} live listing${liveCount === 1 ? '' : 's'}. Each one shows renewal income, retention, client count and the asking multiple. A seller's identity is shared only with a buyer that seller approves.`
+              : "Every listing shows renewal income, retention, client count and the asking multiple. A seller's identity is shared only with a buyer that seller approves."}
           </p>
         </div>
       </div>

@@ -12,7 +12,7 @@ export const LISTINGS = [
     price: 680000, status: 'active', featured: false, sample: true,
     crossSell: 'Most Medicare clients have no annuity or final-expense coverage.',
     summary: 'Established DFW-area multi-line book blending recurring Medicare renewals with a seasoned life portfolio. Producer-independent servicing model with a CRM included in the sale.',
-    docs: ['3-year commission statements', 'Carrier production reports', 'Retention by cohort', 'Client demographics summary', 'CRM export overview'],
+    docs: ['3-year commission statements (client identifiers removed)', 'Carrier production reports (identifiers removed)', 'Retention by cohort', 'Client demographics summary', 'CRM summary with no client names'],
   },
   {
     id: 'fl-gulf-ma-312', code: 'BMB-2602', type: 'ma', typeLabel: 'Medicare Advantage',

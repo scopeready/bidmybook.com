@@ -17,7 +17,7 @@ import About from './pages/About'
 import Auth from './pages/Auth'
 import Dashboard from './pages/Dashboard'
 import { GuidesIndex, GuidePage } from './pages/Guides'
-import { Terms, Privacy, Affiliates, NotFound } from './pages/Legal'
+import { Terms, Privacy, Affiliates, MutualNda, NotFound } from './pages/Legal'
 
 const NAV = [
   ['/listings', 'Listings'],
@@ -99,6 +99,7 @@ function Footer() {
           <Link to="/about#contact">Contact</Link>
           <Link to="/resources">Resources</Link>
           <Link to="/affiliates">Affiliate program</Link>
+          <Link to="/mutual-nda">Mutual NDA form</Link>
           <Link to="/terms">Terms of use</Link>
           <Link to="/privacy">Privacy policy</Link>
         </nav>
@@ -133,6 +134,7 @@ export default function App() {
           <Route path="/guides" element={<GuidesIndex />} />
           <Route path="/guides/:slug" element={<GuidePage />} />
           <Route path="/about" element={<About />} />
+          <Route path="/mutual-nda" element={<MutualNda />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/affiliates" element={<Affiliates />} />

@@ -5,7 +5,7 @@ import { faqLd, breadcrumbLd } from '../lib/head'
 import { PRICES } from '../lib/site'
 
 const FAQS = [
-  { q: 'Can a buyer contact my clients after seeing my listing?', a: 'No. A listing carries no name, agency, phone number, website or client detail. Client-level information is shared only by you, with a buyer you have approved, after both of you have signed an NDA. Most sellers keep client names back until the purchase agreement is signed.' },
+  { q: 'Can a buyer contact my clients after seeing my listing?', a: 'No. A listing carries no name, agency, phone number, website or client detail. What you share after an introduction is up to you: totals and reports with client names and identifiers removed. An NDA does not make it lawful to hand over client details, so client names stay back until the purchase agreement is signed and the carrier approves the transfer.' },
   { q: 'How do I know a buyer is serious?', a: 'Every buyer gives us a license number, and we check it against state records before the request reaches you. You see who the buyer is, where they are licensed and what they wrote about their plans, and you approve or decline each one. Asking a buyer for proof of funds or a lender pre-approval before sharing statements is normal.' },
   { q: 'Can I sell part of my book?', a: 'Yes. You can list a single product line, state or carrier block. Whether a partial transfer is possible depends on each carrier, because some only move an agent\'s whole block. Confirm with your carriers before you set a price.' },
   { q: 'What happens to my clients during the transition?', a: 'The buyer becomes the agent of record through each carrier\'s transfer process. Most sellers stay involved for 60 to 90 days: they introduce the buyer by letter and phone, and stay available for questions. Retention after the sale is usually tied to the price through an earn-out or holdback, so a careful handoff is in both sides\' interest.' },
@@ -33,7 +33,7 @@ const STEPS = [
   {
     n: '03', title: 'Approve the buyer, sign the NDA',
     body: [
-      ['Sellers', 'see each request and decide. If you approve, we send both parties a mutual NDA to sign electronically. If you decline, the buyer is told the book is not available to them and learns nothing about you.'],
+      ['Sellers', 'see each request and decide. If you approve, we introduce you and point you both to our standard mutual NDA form to sign with each other. If you decline, the buyer is told the book is not available to them and learns nothing about you.'],
       ['After the NDA,', 'you share commission statements, carrier production reports and retention history directly with the buyer. Keep client-level data out of early diligence; aggregate reports are enough to price a book.'],
     ],
   },

@@ -957,3 +957,32 @@ a.dl-card { text-decoration: none; display: block; }
   .photo-band .photo { aspect-ratio: 16 / 9; }
   .side-photo { margin-bottom: 26px; }
 }
+
+/* ---------- MUTUAL NDA FORM ---------- */
+.nda-notice { border: 1px solid #e3d5b0; border-left: 4px solid var(--gold); background: #fbf7ec; padding: 22px 26px 8px; border-radius: 4px; margin: 8px 0 26px; }
+.prose .nda-notice h2 { font-size: 21px; margin: 0 0 10px; }
+.prose .nda-notice p { font-size: 15.5px; color: #2c3440; }
+.nda-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; }
+.nda-actions .btn { padding: 13px 24px; font-size: 13px; letter-spacing: 1.4px; }
+.btn-ghost-dark { border: 1.5px solid var(--ink); color: var(--ink); font-weight: 800; text-transform: uppercase; border-radius: 2px; text-decoration: none !important; }
+.btn-ghost-dark:hover { background: var(--ink); color: var(--white) !important; }
+.prose h2.nda-how { font-size: 22px; margin-top: 34px; }
+.nda-rule { border: 0; border-top: 1px solid #d9dde3; margin: 40px 0 6px; }
+.prose h2.nda-title { text-align: center; font-size: 30px; }
+.nda-doc h3 { margin-top: 30px; }
+.nda-line { display: inline-block; min-width: 220px; border-bottom: 1px solid #5b6472; height: 22px; vertical-align: bottom; }
+.nda-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 18px 0 30px; }
+.nda-field { margin-top: 20px; }
+.nda-field .nda-line { display: block; min-width: 0; }
+.nda-field small { display: block; font-size: 12px; color: #5b6472; margin-top: 5px; }
+.nda-foot { font-size: 14.5px !important; color: #5b6472 !important; border-top: 1px solid #e4e7ec; padding-top: 18px; }
+@media (max-width: 640px) { .nda-sign { grid-template-columns: 1fr; } }
+@media print {
+  header, footer, nav, .page-hero, .nda-actions, .nda-how, .nda-how + ol, .nda-foot, .skip-link { display: none !important; }
+  .section { padding: 0 !important; }
+  .prose { max-width: none; }
+  .prose p, .prose li { font-size: 11pt; line-height: 1.45; color: #000; margin-bottom: 7pt; }
+  .prose h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  .nda-notice { background: none; break-inside: avoid; }
+  .nda-sign { break-inside: avoid; }
+}

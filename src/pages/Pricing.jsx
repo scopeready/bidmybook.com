@@ -9,7 +9,7 @@ const ROWS = [
   ['Listing duration', '6 months', '12 months', 'n/a'],
   ['Anonymous until you approve a buyer', 'yes', 'yes', 'n/a'],
   ['Listing review and license check', 'yes', 'yes', 'yes'],
-  ['Mutual NDA sent for e-signature', 'yes', 'yes', 'yes'],
+  ['Standard mutual NDA form for both parties', 'yes', 'yes', 'yes'],
   ['Shown first on the home and listings pages', 'no', 'yes', 'n/a'],
   ['Emailed to matching registered buyers', 'no', 'yes', 'n/a'],
   ['Pricing review call', 'no', 'yes', 'n/a'],
@@ -68,7 +68,7 @@ export default function Pricing() {
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> 1 listing, live for 6 months</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Anonymous until you approve a buyer</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Buyer licenses checked before you see a request</li>
-                <li><span className="pf-check"><Icon name="check" size={15} /></span> Mutual NDA sent for e-signature</li>
+                <li><span className="pf-check"><Icon name="check" size={15} /></span> Standard mutual NDA form for both parties</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Email notice of each buyer request</li>
               </ul>
               <Link to="/sell?plan=basic" className="p-btn p-btn-outline">List with Basic</Link>
@@ -103,7 +103,7 @@ export default function Pricing() {
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Browsing and listing alerts are free</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Subscribe when you want an introduction</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Unlimited introduction requests</li>
-                <li><span className="pf-check"><Icon name="check" size={15} /></span> Mutual NDA sent for e-signature</li>
+                <li><span className="pf-check"><Icon name="check" size={15} /></span> Standard mutual NDA form for both parties</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> No charge until your license is checked</li>
               </ul>
               <Link to="/buyers" className="p-btn p-btn-outline">Register as a buyer</Link>
@@ -156,7 +156,7 @@ export default function Pricing() {
               </tbody>
             </table>
           </div>
-          <p className="table-note">Brokers earn their fee by packaging the book, finding buyers and negotiating for you. BidMyBook publishes your listing, screens buyers and handles the NDA. You run the negotiation and closing with your own attorney. <Link to="/guides/ways-to-sell-your-book">See how the options compare</Link>.</p>
+          <p className="table-note">Brokers earn their fee by packaging the book, finding buyers and negotiating for you. BidMyBook publishes your listing, checks each buyer's license number against state records and provides a standard mutual NDA form for you and the buyer to sign. You run the negotiation and closing with your own attorney. <Link to="/guides/ways-to-sell-your-book">See how the options compare</Link>.</p>
         </div>
       </section>
 

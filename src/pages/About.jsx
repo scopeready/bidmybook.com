@@ -64,7 +64,7 @@ export default function About() {
             <div className="sv-rule" />
             <div className="sv-stat">
               <div className="sv-num">NDA</div>
-              <div className="sv-label">Signed by both sides before a seller shares anything confidential.</div>
+              <div className="sv-label">A standard mutual form for both sides to sign before confidential figures are shared.</div>
             </div>
           </Reveal>
         </div>
@@ -80,7 +80,7 @@ export default function About() {
             <div className="pillar">
               <div className="pillar-icon"><Icon name="lock" size={26} /></div>
               <h3>Sellers stay anonymous</h3>
-              <p>Listings carry no names. We don't collect client lists and we don't want them. Confidential documents pass directly from seller to buyer after an NDA.</p>
+              <p>Listings carry no names. We don't collect client lists and we don't want them. Confidential documents pass directly from seller to buyer, with client names removed, once the two have signed an NDA with each other.</p>
             </div>
             <div className="pillar">
               <div className="pillar-icon"><Icon name="tag" size={26} /></div>

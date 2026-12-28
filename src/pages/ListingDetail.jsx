@@ -162,7 +162,7 @@ export default function ListingDetail() {
           {!isSold && (
             <div className="detail-section" id="after-nda">
               <h2>What the seller shares after an NDA</h2>
-              <p className="detail-lead">The seller's identity and supporting documents stay private until the seller approves a buyer and both sign a mutual NDA. A prepared seller will then share:</p>
+              <p className="detail-lead">The seller's identity stays private until the seller approves a buyer. Once the two have signed a mutual NDA with each other, a prepared seller shares these, with client names and identifiers removed:</p>
               <ul className="doc-list">
                 {(l.docs && l.docs.length > 0 ? l.docs : AFTER_NDA).map((d) => (
                   <li key={d}><Icon name="lock" size={15} /> {d}</li>
@@ -192,7 +192,7 @@ export default function ListingDetail() {
               <h3>Interested in this book?</h3>
               {requested ? (
                 <>
-                  <p className="sc-text"><strong>Request received.</strong> We'll check your license and email you within one business day. If the seller approves, you'll both get an NDA to sign.</p>
+                  <p className="sc-text"><strong>Request received.</strong> We'll check your license and email you within one business day. If the seller approves, we'll introduce you and point you both to our standard mutual NDA form.</p>
                   <span className="status-pill pending">Awaiting review</span>
                 </>
               ) : (
@@ -203,7 +203,7 @@ export default function ListingDetail() {
               )}
               <ul className="trust-list">
                 <li><Icon name="shield" size={15} /> Seller's license checked</li>
-                <li><Icon name="lock" size={15} /> Anonymous until NDA</li>
+                <li><Icon name="lock" size={15} /> Anonymous until the seller approves</li>
                 <li><Icon name="tag" size={15} /> No commission on the sale</li>
               </ul>
             </div>

@@ -11,7 +11,7 @@ const FAQS = [
   { q: 'Who can buy a book of business?', a: 'A licensed insurance agent or agency. To take over Medicare renewals you also need to be appointed with the carriers in the book and to hold the current year\'s certifications, because carriers pay renewals only to agents who are ready to sell.' },
   { q: 'What will I see before signing an NDA?', a: 'The state and region, product mix, number of clients, annual renewal commissions, retention rate, average client age, carrier count and asking price. Carrier statements, production reports and the seller\'s identity come after the NDA.' },
   { q: 'How is a book of business usually paid for?', a: 'Three structures are common: a lump sum at closing, installments over two to five years, and an earn-out where part of the price depends on how many clients stay. Lump sums are usually priced lower because the buyer carries all the retention risk. Some buyers finance with an SBA or specialty lender loan.' },
-  { q: 'How do I know the numbers are real?', a: 'You verify them in diligence. Ask for carrier-issued commission statements for the last 24 to 36 months, production or book-of-business reports from each carrier portal, and retention by year. Then make the price depend on what actually transfers. Our due diligence guide lists what to request.' },
+  { q: 'How do I know the numbers are real?', a: 'You verify them in diligence. Ask for carrier-issued commission statements for the last 24 to 36 months and production or book-of-business reports from each carrier portal, with client names and identifiers removed, and retention by year. Then make the price depend on what actually transfers. Our due diligence guide lists what to request.' },
 ]
 
 export default function Buyers() {
