@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Seo, Reveal, Faq, PageHero } from '../components/ui'
 import { faqLd, breadcrumbLd } from '../lib/head'
-import { PRICES } from '../lib/site'
+import { PRICES, NOW, FOUNDING } from '../lib/site'
 
 const FAQS = [
   { q: 'Can a buyer contact my clients after seeing my listing?', a: 'No. A listing carries no name, agency, phone number, website or client detail. What you share after an introduction is up to you: totals and reports with client names and identifiers removed. An NDA does not make it lawful to hand over client details, so client names stay back until the purchase agreement is signed and the carrier approves the transfer.' },
@@ -27,7 +27,7 @@ const STEPS = [
     n: '02', title: 'Buyers browse and ask for an introduction',
     body: [
       ['Buyers', 'browse listings for free and filter by state, product line, book size and retention. Each listing shows enough to judge fit and nothing that identifies the seller.'],
-      ['To go further,', `a buyer submits a request with a license number and a short note about their plans. Buyer Access ($${PRICES.buyer} a month) is required before a request is released to a seller. We send the subscription link after the license check.`],
+      ['To go further,', `a buyer submits a request with a license number and a short note about their plans. ${FOUNDING.active ? `During the founding offer there is no charge: requests are free until ${FOUNDING.listings} books are listed.` : `Buyer Access ($${PRICES.buyer} a month) is required before a request is released to a seller. We send the subscription link after the license check.`}`],
     ],
   },
   {
@@ -94,7 +94,7 @@ export default function HowItWorks() {
                 <li>Sign the purchase agreement with your attorney</li>
                 <li>Support the handoff for the agreed transition period</li>
               </ol>
-              <Link to="/sell" className="btn btn-gold">List my book, from ${PRICES.basic}</Link>
+              <Link to="/sell" className="btn btn-gold">{NOW.basic === 0 ? 'List my book free' : `List my book, from $${NOW.basic}`}</Link>
             </div>
             <div className="path-card path-buyer">
               <div className="path-label">For buyers</div>

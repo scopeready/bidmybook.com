@@ -2,10 +2,10 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Seo, PageHero } from '../components/ui'
 import { breadcrumbLd } from '../lib/head'
-import { CONTACT_EMAIL, PRICES } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, FOUNDING } from '../lib/site'
 import { NDA_VERSION, NDA_DATE, NDA_NOTICE, NDA_INTRO, NDA_SECTIONS, NDA_SIGNATURE_FIELDS } from '../content/nda'
 
-const UPDATED = 'December 28, 2026'
+const UPDATED = 'December 29, 2026'
 
 function LegalPage({ title, tag, intro, children }) {
   return (
@@ -48,6 +48,9 @@ export function Terms() {
 
         <h2>6. Fees</h2>
         <p>Sellers pay a one-time listing fee (currently ${PRICES.basic} for Basic and ${PRICES.pro} for Pro). Buyers pay a monthly subscription (currently ${PRICES.buyer}) when they request introductions. BidMyBook does not charge, receive or negotiate any commission, referral fee or transaction fee on the sale or purchase of a book of business.</p>
+        {FOUNDING.active && (
+          <p><strong>Founding offer.</strong> The first {FOUNDING.sellers} sellers whose listings we approve and publish pay no listing fee for Seller Basic, or ${FOUNDING.pro} instead of ${PRICES.pro} for Seller Pro, limited to one listing plan per seller. Buyers pay no subscription for introduction requests until {FOUNDING.listings} seller listings have been published. Buyers who requested an introduction before {FOUNDING.buyerCutoff} keep Buyer Access free for {FOUNDING.buyerMonths} months from that date. We may close the offer to new users at any time and will update this page when we do. Anyone who qualified before then keeps what they were given. All other terms apply unchanged.</p>
+        )}
 
         <h2>7. Refunds and the 60-day promise</h2>
         <p>Listing fees are collected after a listing is approved and are non-refundable once the listing is published. If a Seller Pro listing receives no introduction request from a license-checked buyer within 60 days of publication, we will review its pricing with the seller, send it again to matching registered buyers and add 60 days to its term at no charge. This is a relaunch, not a cash refund. Buyer subscriptions can be cancelled at any time and are not refunded for the current month.</p>

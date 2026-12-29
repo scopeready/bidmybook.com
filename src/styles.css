@@ -986,3 +986,19 @@ a.dl-card { text-decoration: none; display: block; }
   .nda-notice { background: none; break-inside: avoid; }
   .nda-sign { break-inside: avoid; }
 }
+
+/* ---------- FOUNDING OFFER ---------- */
+.was-price { opacity: .55; font-size: .58em; font-weight: 600; text-decoration-thickness: 2px; margin-right: .15em; }
+.founding-note { font-size: 14.5px; line-height: 1.6; border-left: 3px solid var(--gold); background: rgba(201,150,42,.1); padding: 11px 16px; border-radius: 2px; margin: 0 0 22px; color: inherit; }
+.founding-note.center { max-width: 640px; margin: 0 auto 28px; text-align: center; border-left: 0; border-top: 3px solid var(--gold); }
+.founding-note a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+.founding-box { max-width: 860px; margin: 0 auto 64px; border: 1px solid rgba(201,150,42,.45); background: rgba(201,150,42,.07); border-radius: 4px; padding: 34px 38px 26px; color: rgba(255,255,255,.86); scroll-margin-top: 100px; }
+.founding-box h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 3.4vw, 40px); font-weight: 900; letter-spacing: -.8px; color: var(--white); margin: 0 0 14px; line-height: 1.15; }
+.founding-box p { font-size: 16px; line-height: 1.7; margin-bottom: 14px; }
+.founding-box ul { margin: 0 0 16px 20px; }
+.founding-box li { font-size: 16px; line-height: 1.65; margin-bottom: 8px; }
+.founding-box li::marker { color: var(--gold); }
+.founding-box strong { color: var(--white); }
+.founding-fine { font-size: 13.5px !important; color: rgba(255,255,255,.6); margin-bottom: 0 !important; }
+.founding-fine a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .founding-box { padding: 26px 22px 20px; } }

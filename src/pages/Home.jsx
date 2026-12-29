@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Seo, Reveal, Faq, Icon, useListings } from '../components/ui'
+import { Seo, Reveal, Faq, Icon, useListings, Price, FoundingNote } from '../components/ui'
 import ListingCard from '../components/ListingCard'
 import { HeroScene, Photo, hasPhoto } from '../components/art'
 import { getSaved, toggleSaved } from '../lib/store'
 import { isReal, isOpen } from '../lib/listings'
 import { faqLd } from '../lib/head'
-import { PRICES } from '../lib/site'
+import { PRICES, NOW, FOUNDING, money } from '../lib/site'
 
 export const HOME_FAQS = [
   { q: 'What is BidMyBook?', a: 'BidMyBook is an online marketplace where licensed insurance agents sell their books of business to other licensed agents and agencies. It focuses on Medicare Advantage, Medicare Supplement, life, annuity and P&C books. Sellers post an anonymous listing for a flat fee, buyers request an introduction, and both sides sign an NDA before any confidential information is shared.' },
   { q: 'How much is a Medicare book of business worth?', a: 'Published estimates from FMOs and industry advisors generally put Medicare books between 1.5 and 2.5 times annual renewal commissions. A book producing $100,000 a year in renewals would typically be priced between $150,000 and $250,000. Retention, client age, carrier mix and deal structure move the number within that range.' },
-  { q: 'How much does it cost to list a book?', a: `A listing costs $${PRICES.basic} (Basic) or $${PRICES.pro} (Pro), paid once. BidMyBook does not take a commission or success fee, so the seller keeps the full sale price. Payment is collected only after we have reviewed and approved the listing.` },
+  { q: 'How much does it cost to list a book?', a: `${FOUNDING.active ? `During the founding offer, the first ${FOUNDING.sellers} sellers list free on Basic or pay $${FOUNDING.pro} for Pro. After that, a` : 'A'} listing costs $${PRICES.basic} (Basic) or $${PRICES.pro} (Pro), paid once. BidMyBook does not take a commission or success fee, so the seller keeps the full sale price. Payment is collected only after we have reviewed and approved the listing.` },
   { q: 'Will my clients or my carrier find out I am selling?', a: 'Not from the listing. A listing shows the state, product mix, client count, renewal income and retention, and nothing that identifies you or your clients. You decide which buyers learn who you are, and only after they have signed an NDA.' },
   { q: 'Who can buy a book on BidMyBook?', a: 'Licensed insurance agents and agencies. We check each buyer\'s license before passing a request to a seller, and the seller approves or declines every introduction.' },
   { q: 'Can I sell only part of my book?', a: 'Yes. Sellers can list one product line, one state or one carrier block and keep the rest. Whether a partial transfer is possible depends on each carrier\'s agent-of-record rules, so confirm with your carriers before you set a price.' },
@@ -48,7 +48,7 @@ export default function Home() {
           <Link to="/valuation" className="hero-ghost">See what your book is worth</Link>
         </div>
         <div className="hero-stats">
-          <div className="hero-stat"><div className="stat-num">${PRICES.basic}</div><div className="stat-lbl">Flat listing fee</div></div>
+          <div className="hero-stat"><div className="stat-num">{NOW.basic === 0 ? '$0' : `$${NOW.basic}`}</div><div className="stat-lbl">{FOUNDING.active ? `Listing fee, first ${FOUNDING.sellers} sellers` : 'Flat listing fee'}</div></div>
           <div className="hero-stat"><div className="stat-num">0%</div><div className="stat-lbl">Commission on your sale</div></div>
           <div className="hero-stat"><div className="stat-num">NDA</div><div className="stat-lbl">Before documents are shared</div></div>
         </div>
@@ -145,22 +145,23 @@ export default function Home() {
             <h2 className="section-h2">What it costs.</h2>
             <p className="section-sub center-sub">Sellers pay once, after the listing is approved. Buyers browse free. Nobody pays a percentage of a sale.</p>
           </div>
+          <FoundingNote who="seller" className="center" />
           <div className="plan-strip">
             <div className="plan-tile">
               <div className="pt-name">Seller Basic</div>
-              <div className="pt-price">${PRICES.basic} <small>once</small></div>
+              <div className="pt-price"><Price plan="basic" /> <small>{NOW.basic === 0 ? 'founding offer' : 'once'}</small></div>
               <p>One anonymous listing for six months. Every buyer's license is checked before a request reaches you.</p>
               <Link to="/sell?plan=basic" className="btn btn-outline-dark btn-sm">List with Basic</Link>
             </div>
             <div className="plan-tile featured">
               <div className="pt-name">Seller Pro</div>
-              <div className="pt-price">${PRICES.pro} <small>once</small></div>
+              <div className="pt-price"><Price plan="pro" /> <small>once</small></div>
               <p>Up to three listings for twelve months, shown first and emailed to every matching buyer. Includes a pricing review call and the <Link to="/statement-reader">commission statement reader</Link>.</p>
               <Link to="/sell?plan=pro" className="btn btn-gold btn-sm">List with Pro</Link>
             </div>
             <div className="plan-tile">
               <div className="pt-name">Buyer Access</div>
-              <div className="pt-price">${PRICES.buyer} <small>a month</small></div>
+              <div className="pt-price"><Price plan="buyer" /> <small>{NOW.buyer === 0 ? 'founding offer' : 'a month'}</small></div>
               <p>Browsing and listing alerts are free. Subscribe when you want introductions to sellers, and cancel any time.</p>
               <Link to="/buyers" className="btn btn-outline-dark btn-sm">Register as a buyer</Link>
             </div>
@@ -233,7 +234,7 @@ export default function Home() {
         <p>The estimate is free and takes a minute. Listing takes about ten.</p>
         <div className="cta-group">
           <Link to="/valuation" className="btn btn-dark">Get a free estimate</Link>
-          <Link to="/sell" className="cta-secondary">List my book, from ${PRICES.basic}</Link>
+          <Link to="/sell" className="cta-secondary">{NOW.basic === 0 ? 'List my book free' : `List my book, from $${NOW.basic}`}</Link>
         </div>
       </section>
     </>

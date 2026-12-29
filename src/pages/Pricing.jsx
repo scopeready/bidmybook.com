@@ -1,8 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Seo, Reveal, Faq, Icon, PageHero } from '../components/ui'
+import { Seo, Reveal, Faq, Icon, PageHero, Price } from '../components/ui'
 import { faqLd, breadcrumbLd } from '../lib/head'
-import { PRICES } from '../lib/site'
+import { PRICES, NOW, FOUNDING } from '../lib/site'
 
 const ROWS = [
   ['Listings included', '1', 'Up to 3', 'n/a'],
@@ -21,6 +21,7 @@ const ROWS = [
 ]
 
 const FAQS = [
+  ...(FOUNDING.active ? [{ q: 'What is the founding offer?', a: `While BidMyBook is new, the first ${FOUNDING.sellers} sellers whose listings are approved pay no listing fee on Basic, or $${FOUNDING.pro} instead of $${PRICES.pro} on Pro. Buyers pay nothing for introductions until ${FOUNDING.listings} books have been listed. The prices shown crossed out are what new users pay after the offer ends. Anyone who qualifies before then keeps what they were given.` }] : []),
   { q: 'Does BidMyBook take a commission on the sale?', a: `No. Sellers pay a one-time listing fee of $${PRICES.basic} or $${PRICES.pro} and buyers pay $${PRICES.buyer} a month while they are requesting introductions. There is no success fee, percentage or closing charge, so the seller keeps the full sale price.` },
   { q: 'When do I pay?', a: 'After your listing has been reviewed and approved. Submitting a listing costs nothing. We email a secure payment link once we have checked your license and confirmed the listing is ready to publish.' },
   { q: 'Can I upgrade from Basic to Pro later?', a: `Yes. Pay the $${PRICES.pro - PRICES.basic} difference at any time and the listing moves to the top of the listings page and is emailed to matching buyers.` },
@@ -43,9 +44,9 @@ export default function Pricing() {
           {
             '@type': 'OfferCatalog', name: 'BidMyBook plans',
             itemListElement: [
-              { '@type': 'Offer', name: 'Seller Basic listing', price: String(PRICES.basic), priceCurrency: 'USD', description: 'One anonymous listing for six months.' },
-              { '@type': 'Offer', name: 'Seller Pro listing', price: String(PRICES.pro), priceCurrency: 'USD', description: 'Up to three listings for twelve months, shown first and emailed to matching buyers.' },
-              { '@type': 'Offer', name: 'Buyer Access', price: String(PRICES.buyer), priceCurrency: 'USD', description: 'Monthly subscription for introductions to sellers.' },
+              { '@type': 'Offer', name: 'Seller Basic listing', price: String(NOW.basic), priceCurrency: 'USD', description: 'One anonymous listing for six months.' },
+              { '@type': 'Offer', name: 'Seller Pro listing', price: String(NOW.pro), priceCurrency: 'USD', description: 'Up to three listings for twelve months, shown first and emailed to matching buyers.' },
+              { '@type': 'Offer', name: 'Buyer Access', price: String(NOW.buyer), priceCurrency: 'USD', description: 'Monthly subscription for introductions to sellers.' },
             ],
           },
         ]}
@@ -56,13 +57,26 @@ export default function Pricing() {
       </PageHero>
 
       <section className="section dark-section" style={{ paddingTop: 80 }}>
+        {FOUNDING.active && (
+          <div className="founding-box" id="founding">
+            <div className="section-tag">Founding offer</div>
+            <h2>The first {FOUNDING.sellers} sellers list free.</h2>
+            <p>BidMyBook is new, and a marketplace is only worth paying for once there are books on it. So until {FOUNDING.listings} books are listed:</p>
+            <ul>
+              <li><strong>Sellers:</strong> Basic is free. Pro is ${FOUNDING.pro} instead of ${PRICES.pro}, with everything Pro includes.</li>
+              <li><strong>Buyers:</strong> introductions are free. No subscription and no card.</li>
+              <li><strong>Still true:</strong> no commission, no success fee, and you stay anonymous until you approve a buyer.</li>
+            </ul>
+            <p className="founding-fine">One founding listing plan per seller. The offer closes to new sellers once {FOUNDING.sellers} listings are approved, and we will say so here. See the <Link to="/terms">terms</Link>.</p>
+          </div>
+        )}
         <Reveal>
           <div className="p-cards-grid">
             <div className="p-card">
               <div className="p-name">Seller Basic</div>
               <div className="p-for">One book, standard placement</div>
-              <div className="p-price"><sup>$</sup>{PRICES.basic}</div>
-              <div className="p-period">one-time listing fee</div>
+              <div className="p-price"><Price plan="basic" sup /></div>
+              <div className="p-period">{NOW.basic === 0 ? `for the first ${FOUNDING.sellers} sellers` : 'one-time listing fee'}</div>
               <div className="p-rule" />
               <ul className="p-features">
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> 1 listing, live for 6 months</li>
@@ -78,7 +92,7 @@ export default function Pricing() {
               <div className="p-badge">Recommended</div>
               <div className="p-name">Seller Pro</div>
               <div className="p-for">More exposure and a pricing review</div>
-              <div className="p-price"><sup>$</sup>{PRICES.pro}</div>
+              <div className="p-price"><Price plan="pro" sup /></div>
               <div className="p-period">one-time listing fee</div>
               <div className="p-rule" />
               <ul className="p-features">
@@ -96,12 +110,12 @@ export default function Pricing() {
             <div className="p-card">
               <div className="p-name">Buyer Access</div>
               <div className="p-for">For agents and agencies acquiring books</div>
-              <div className="p-price"><sup>$</sup>{PRICES.buyer}</div>
-              <div className="p-period">per month, cancel any time</div>
+              <div className="p-price"><Price plan="buyer" sup /></div>
+              <div className="p-period">{NOW.buyer === 0 ? `until ${FOUNDING.listings} books are listed` : 'per month, cancel any time'}</div>
               <div className="p-rule" />
               <ul className="p-features">
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Browsing and listing alerts are free</li>
-                <li><span className="pf-check"><Icon name="check" size={15} /></span> Subscribe when you want an introduction</li>
+                <li><span className="pf-check"><Icon name="check" size={15} /></span> {NOW.buyer === 0 ? 'Introductions free during the founding offer' : 'Subscribe when you want an introduction'}</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Unlimited introduction requests</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> Standard mutual NDA form for both parties</li>
                 <li><span className="pf-check"><Icon name="check" size={15} /></span> No charge until your license is checked</li>
@@ -122,7 +136,7 @@ export default function Pricing() {
           <div className="table-scroll">
             <div className="ctable" role="table">
               <div className="ctable-head" role="row">
-                <div role="columnheader">Feature</div><div role="columnheader">Basic · ${PRICES.basic}</div><div className="featured-col" role="columnheader">Pro · ${PRICES.pro}</div><div role="columnheader">Buyer · ${PRICES.buyer}/mo</div>
+                <div role="columnheader">Feature</div><div role="columnheader">Basic · {NOW.basic === 0 ? 'Free' : `$${NOW.basic}`}</div><div className="featured-col" role="columnheader">Pro · ${NOW.pro}</div><div role="columnheader">Buyer · {NOW.buyer === 0 ? 'Free' : `$${NOW.buyer}/mo`}</div>
               </div>
               {ROWS.map(([f, b, p, buy]) => (
                 <div className="ctable-row" key={f} role="row">

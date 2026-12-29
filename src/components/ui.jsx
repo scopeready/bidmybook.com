@@ -1,6 +1,7 @@
+import { PRICES, NOW, FOUNDING } from '../lib/site'
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { PageArt, Photo, hasPhoto } from './art'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { canonicalFor, normalizeHead, pageGraph } from '../lib/head'
 import { getListings, getInitialListings } from '../lib/store'
 
@@ -186,5 +187,27 @@ export function PageHero({ tag, title, art, photo, children }) {
       {children && <p>{children}</p>}
       {usePhoto ? <Photo name={photo} className="page-photo" eager /> : art && <PageArt name={art} />}
     </div>
+  )
+}
+
+
+// Founding-member offer helpers. They render nothing once FOUNDING.active is false.
+export function Price({ plan, sup = false }) {
+  const was = PRICES[plan], now = NOW[plan]
+  const fmt = (n) => (n === 0 ? 'Free' : sup ? <><sup>$</sup>{n}</> : `$${n}`)
+  if (was === now) return fmt(was)
+  return <><s className="was-price">${was}</s> {fmt(now)}</>
+}
+
+export function FoundingNote({ who, className = '' }) {
+  if (!FOUNDING.active) return null
+  return (
+    <p className={`founding-note ${className}`}>
+      <strong>Founding offer.</strong>{' '}
+      {who === 'buyer'
+        ? `Introductions are free for buyers until ${FOUNDING.listings} books are listed. No subscription and no card.`
+        : `The first ${FOUNDING.sellers} sellers list free on Basic, or $${FOUNDING.pro} instead of $${PRICES.pro} on Pro.`}{' '}
+      <Link to="/pricing#founding">How it works</Link>
+    </p>
   )
 }

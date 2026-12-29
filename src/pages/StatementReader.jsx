@@ -4,14 +4,14 @@ import { Seo, Faq, PageHero } from '../components/ui'
 import { openStatementReader, savedCode, forgetCode } from '../lib/paidTool'
 import { estimateValue, fmtMoney } from '../lib/valuation'
 import { faqLd, breadcrumbLd } from '../lib/head'
-import { CONTACT_EMAIL, PRICES } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, NOW } from '../lib/site'
 
 // Filled in once a valid access code unlocks the engine.
 let LINES, FIELDS, BOOK_HEAD, readFile, rowsOf, analyze, summarize, bookRow, month, ymd
 const setEngine = (e) => { ({ LINES, FIELDS, BOOK_HEAD, readFile, rowsOf, analyze, summarize, bookRow, month, ymd } = e) }
 
 const FAQS = [
-  { q: 'How do I get access?', a: `It comes with Seller Pro ($${PRICES.pro}, one time). After you pay, we email you an access code that works for a year.` },
+  { q: 'How do I get access?', a: `It comes with Seller Pro ($${NOW.pro}, one time). After you pay, we email you an access code that works for a year.` },
   { q: 'Are my commission statements uploaded?', a: 'No. Your browser opens the files on your own computer. The site does not receive or store the files, client names, Medicare numbers or policy numbers.' },
   { q: 'Which files can it read?', a: 'Excel (.xlsx and .xls) and CSV files downloaded from a carrier site. It cannot read PDFs. Most carrier sites offer an Excel or CSV download next to the PDF.' },
   { q: 'How many months of statements do I need?', a: 'At least 13, so the tool can see how many clients stayed for a full year. 24 is better. Include January, because some carriers pay the whole year for new clients in that month.' },
@@ -152,7 +152,7 @@ export default function StatementReader() {
                 <li><b>Your listing, filled in</b>The totals go straight into the listing form.</li>
               </ul>
               <div className="sr-actions" style={{ marginTop: 24 }}>
-                <Link to="/sell?plan=pro" className="btn btn-gold">Get Seller Pro, ${PRICES.pro}</Link>
+                <Link to="/sell?plan=pro" className="btn btn-gold">Get Seller Pro, ${NOW.pro}</Link>
                 <Link to="/valuation" className="btn btn-outline-dark">Use the free calculator</Link>
               </div>
               <p className="form-fine">You pay after we approve your listing. Then we email your access code, and you can correct the listing with the reader's figures before it goes live. Questions? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>

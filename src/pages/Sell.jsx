@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { Seo, Icon, PageHero, useToast } from '../components/ui'
+import { Seo, Icon, PageHero, useToast, Price, FoundingNote } from '../components/ui'
 import { submitListing } from '../lib/store'
 import { estimateValue, fmtMoney } from '../lib/valuation'
 import { breadcrumbLd } from '../lib/head'
-import { CONTACT_EMAIL, PRICES } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, NOW, FOUNDING } from '../lib/site'
 
 const REQUIRED = ['productType', 'states', 'clients', 'commissions', 'retention', 'yearsInForce', 'carriers']
 const OPTIONAL = ['reason', 'carrierMix', 'avgAge', 'planMix', 'trend', 'geo', 'transition', 'partial', 'crossSell', 'notes']
@@ -63,7 +63,7 @@ export default function Sell() {
         <div className="done-mark"><Icon name="check" size={34} /></div>
         <h1 className="done-title">Your listing is in review.</h1>
         <p className="done-text">
-          We review every listing by hand and check your license before it goes live. We'll email <strong>{f.email}</strong> within one business day with any questions and a secure payment link ({plan === 'pro' ? `Seller Pro, $${PRICES.pro}` : `Seller Basic, $${PRICES.basic}`}). Nothing is published or charged until then.
+          We review every listing by hand and check your license before it goes live. We'll email <strong>{f.email}</strong> within one business day with any questions{NOW[plan] === 0 ? '. As a founding seller you pay no listing fee.' : <> and a secure payment link ({plan === 'pro' ? `Seller Pro, $${NOW.pro}` : `Seller Basic, $${NOW.basic}`}).</>} Nothing is published or charged until then.
         </p>
         <p className="done-sub">While you wait: ask each carrier how it handles agent-of-record transfers, and pull your last 24 months of commission statements. Buyers will ask for both.{plan === 'pro' ? ' Your access code for the statement reader arrives with your payment receipt, so you can check your figures against those statements before the listing goes live.' : ''}</p>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -76,7 +76,7 @@ export default function Sell() {
   return (
     <>
       <Seo
-        title={`Sell Your Book of Business: List From $${PRICES.basic}, No Commission | BidMyBook`}
+        title={FOUNDING.active ? `Sell Your Book of Business: First ${FOUNDING.sellers} List Free, No Commission | BidMyBook` : `Sell Your Book of Business: List From $${PRICES.basic}, No Commission | BidMyBook`}
         description="List your Medicare, life or P&C book of business in about ten minutes. Your listing is anonymous, you approve every buyer, and you pay a flat fee only after the listing is approved."
         jsonLd={[breadcrumbLd([['Home', '/'], ['List your book', '/sell']])]}
       />
@@ -102,16 +102,17 @@ export default function Sell() {
             <span className="step-label">Step 3 of 3</span>
             <h2>Choose your listing plan</h2>
             <p className="fc-sub">A flat fee, paid once. On a $300,000 sale a 10% broker fee would be $30,000. BidMyBook takes nothing from the sale.</p>
+            <FoundingNote who="seller" />
             <div className="plan-selector">
               <div className={`plan-option ${plan === 'basic' ? 'selected' : ''}`} onClick={() => setPlan('basic')}>
                 <div className="po-name">Basic</div>
-                <div className="po-price">${PRICES.basic}</div>
+                <div className="po-price"><Price plan="basic" /></div>
                 <div className="po-desc">1 listing · 6 months · Standard placement · Email notice of buyer requests</div>
               </div>
               <div className={`plan-option ${plan === 'pro' ? 'selected' : ''}`} onClick={() => setPlan('pro')}>
                 <div className="po-badge">Recommended</div>
                 <div className="po-name">Pro</div>
-                <div className="po-price">${PRICES.pro}</div>
+                <div className="po-price"><Price plan="pro" /></div>
                 <div className="po-desc">Up to 3 listings · 12 months · Shown first · Emailed to matching buyers · Pricing review call · Statement reader · 60-day promise</div>
               </div>
             </div>

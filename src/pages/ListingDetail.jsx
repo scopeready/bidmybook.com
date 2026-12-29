@@ -6,7 +6,7 @@ import BuyerAlertForm from '../components/BuyerAlertForm'
 import { getListing, getListings, requestNda, getMyNdaRequests, getProfile } from '../lib/store'
 import { fmtMoney, fmtMult, estimateValue, BASE_MULTIPLES } from '../lib/valuation'
 import { breadcrumbLd } from '../lib/head'
-import { CONTACT_EMAIL, PRICES } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, FOUNDING } from '../lib/site'
 import { NotFound } from './Legal'
 
 const AFTER_NDA = ['Carrier-issued commission statements (24 to 36 months)', 'Production or book-of-business reports by carrier', 'Retention by year', 'Client demographics in aggregate', 'Carrier names and plan mix in full']
@@ -273,7 +273,7 @@ export default function ListingDetail() {
           <button className="btn btn-gold btn-block" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send request'}</button>
         </form>
         <p className="form-fine">
-          Requesting is free. Buyer Access (${PRICES.buyer} a month, cancel any time) is required before a request is released to a seller; we email the link after your license check. By sending this you agree to our <Link to="/terms">terms</Link>.
+          {FOUNDING.active ? `Requesting is free, and during the founding offer so is the introduction: no subscription until ${FOUNDING.listings} books are listed.` : `Requesting is free. Buyer Access ($${PRICES.buyer} a month, cancel any time) is required before a request is released to a seller; we email the link after your license check.`} By sending this you agree to our <Link to="/terms">terms</Link>.
         </p>
       </Modal>
     </>
