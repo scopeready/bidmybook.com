@@ -4,6 +4,7 @@ import { Seo, Icon, useToast } from '../components/ui'
 import { getSupabase, hasBackend } from '../lib/supabase'
 import { saveProfile, getProfile } from '../lib/store'
 import { CONTACT_EMAIL } from '../lib/site'
+import { licenseProblem } from '../lib/validate'
 
 export default function Auth() {
   const toast = useToast()
@@ -19,6 +20,7 @@ export default function Auth() {
     if (!f.firstName || !f.email || !f.license || (hasBackend && f.password.length < 8)) {
       toast('Please complete the required fields. Passwords need at least 8 characters.', 'error'); return
     }
+    if (licenseProblem(f.license)) { toast(licenseProblem(f.license), 'error'); return }
     if (hasBackend && f.password) {
       const supabase = await getSupabase()
       const { error } = await supabase.auth.signUp({
@@ -109,7 +111,8 @@ export default function Auth() {
               <div className="form-row">
                 <div className="form-group">
                   <label>NPN or license number <span className="req-star">*</span></label>
-                  <input value={f.license} onChange={set('license')}  />
+                  <input value={f.license} onChange={set('license')} placeholder="e.g. 12345678" aria-invalid={!!licenseProblem(f.license)} />
+                  {licenseProblem(f.license) && <span className="field-error" role="alert">{licenseProblem(f.license)}</span>}
                 </div>
                 <div className="form-group">
                   <label>License state</label>

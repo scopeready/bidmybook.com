@@ -7,6 +7,7 @@ import { getListing, getListings, requestNda, getMyNdaRequests, getProfile } fro
 import { fmtMoney, fmtMult, estimateValue, BASE_MULTIPLES } from '../lib/valuation'
 import { breadcrumbLd } from '../lib/head'
 import { CONTACT_EMAIL, PRICES, FOUNDING } from '../lib/site'
+import { licenseProblem } from '../lib/validate'
 import { NotFound } from './Legal'
 
 const AFTER_NDA = ['Carrier-issued commission statements (24 to 36 months)', 'Production or book-of-business reports by carrier', 'Retention by year', 'Client demographics in aggregate', 'Carrier names and plan mix in full']
@@ -56,6 +57,7 @@ export default function ListingDetail() {
   const submit = async (e) => {
     e.preventDefault()
     if (!form.name || !form.email || !form.license) { toast('Please add your name, email and license number.', 'error'); return }
+    if (licenseProblem(form.license)) { toast(licenseProblem(form.license), 'error'); return }
     setBusy(true)
     const res = await requestNda(l, form)
     setBusy(false)
@@ -259,7 +261,8 @@ export default function ListingDetail() {
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="n-lic">NPN or license number <span className="req-star">*</span></label>
-              <input id="n-lic" value={form.license} onChange={set('license')} />
+              <input id="n-lic" value={form.license} onChange={set('license')} placeholder="e.g. 12345678" aria-invalid={!!licenseProblem(form.license)} />
+              {licenseProblem(form.license) && <span className="field-error" role="alert">{licenseProblem(form.license)}</span>}
             </div>
             <div className="form-group">
               <label htmlFor="n-state">Resident license state</label>

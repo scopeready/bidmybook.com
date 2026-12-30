@@ -4,6 +4,7 @@ import { useToast } from './ui'
 import { submitBuyerAlert } from '../lib/store'
 import { PRODUCT_TYPES } from '../lib/data'
 import { CONTACT_EMAIL, PRICES, FOUNDING } from '../lib/site'
+import { licenseProblem } from '../lib/validate'
 
 const SIZES = ['Any size', 'Under $50K in annual commissions', '$50K to $150K', '$150K to $500K', '$500K+']
 
@@ -23,6 +24,7 @@ export default function BuyerAlertForm({ preset = {}, compact = false, source = 
   const send = async (e) => {
     e.preventDefault()
     if (!f.name || !f.email || !f.npn || !f.states) { toast('Please add your name, email, license number and target states.', 'error'); return }
+    if (licenseProblem(f.npn)) { toast(licenseProblem(f.npn), 'error'); return }
     setBusy(true)
     const res = await submitBuyerAlert({ ...f, source, listingCode: preset.listingCode || null })
     setBusy(false)
@@ -55,8 +57,9 @@ export default function BuyerAlertForm({ preset = {}, compact = false, source = 
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="ba-npn">NPN or state license number <span className="req-star">*</span></label>
-          <input id="ba-npn" value={f.npn} onChange={set('npn')} />
-          <span className="field-hint">We check every buyer's license before making an introduction.</span>
+          <input id="ba-npn" value={f.npn} onChange={set('npn')} placeholder="e.g. 12345678" aria-invalid={!!licenseProblem(f.npn)} />
+          <span className="field-hint">The number, not the state. We check every buyer's license before making an introduction.</span>
+          {licenseProblem(f.npn) && <span className="field-error" role="alert">{licenseProblem(f.npn)}</span>}
         </div>
         <div className="form-group">
           <label htmlFor="ba-states">States you want to buy in <span className="req-star">*</span></label>

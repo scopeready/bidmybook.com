@@ -11,6 +11,11 @@ const LS = {
   set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)) } catch { /* private mode */ } },
 }
 
+// The calculator remembers the renewal figure on this device, so the listing
+// form can point out when the two don't agree.
+export const rememberCalc = (v) => LS.set('bmb_calc', v)
+export const recallCalc = () => LS.get('bmb_calc', null)
+
 // ── Listings ──
 // Snapshot embedded in prerendered pages, so first paint has data without a round trip.
 export function getInitialListings() {

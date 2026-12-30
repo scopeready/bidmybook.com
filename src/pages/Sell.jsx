@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Seo, Icon, PageHero, useToast, Price, FoundingNote } from '../components/ui'
-import { submitListing } from '../lib/store'
+import { submitListing, recallCalc } from '../lib/store'
+import { licenseProblem, phoneProblem, mixProblem, percentProblem } from '../lib/validate'
 import { estimateValue, fmtMoney } from '../lib/valuation'
 import { breadcrumbLd } from '../lib/head'
 import { CONTACT_EMAIL, PRICES, NOW, FOUNDING } from '../lib/site'
@@ -43,11 +44,25 @@ export default function Sell() {
     carriers: parseInt(f.carriers) || 0,
   }), [f.productType, f.commissions, f.retention, f.avgAge, f.carriers])
 
-  const step1Valid = REQUIRED.every((k) => String(f[k]).trim() !== '') && (f.openOffers || String(f.price).trim() !== '')
-  const step2Valid = f.firstName && f.lastName && f.email && f.license
+  // Problems are shown under the field as soon as there is something to check.
+  const err = {
+    retention: percentProblem(f.retention),
+    carrierMix: mixProblem(f.carrierMix),
+    planMix: mixProblem(f.planMix),
+    license: licenseProblem(f.license),
+    phone: phoneProblem(f.phone),
+  }
+  // The calculator figure saved on this device, when it differs by more than 10%.
+  const [calc, setCalc] = useState(null)
+  useEffect(() => { setCalc(recallCalc()) }, [])
+  const listed = parseFloat(f.commissions) || 0
+  const calcGap = calc && calc.comms > 0 && listed > 0 && Math.abs(listed - calc.comms) / calc.comms > 0.1 ? calc.comms : 0
+
+  const step1Valid = REQUIRED.every((k) => String(f[k]).trim() !== '') && (f.openOffers || String(f.price).trim() !== '') && !err.retention && !err.carrierMix && !err.planMix
+  const step2Valid = f.firstName && f.lastName && f.email && f.phone && f.license && !err.license && !err.phone
 
   const submit = async () => {
-    if (!step2Valid) { toast('Please complete your contact information.', 'error'); return }
+    if (!step1Valid || !step2Valid) { toast('Please complete your contact information.', 'error'); return }
     setBusy(true)
     const res = await submitListing({ plan, ...f, strength })
     setBusy(false)
@@ -181,10 +196,14 @@ export default function Sell() {
               <div className="form-group">
                 <label>Annual renewal commissions ($) <span className="req-star">*</span></label>
                 <input type="number" value={f.commissions} onChange={set('commissions')} placeholder="e.g. 128000" />
+                <span className="field-hint">Renewals only, all carriers added together, for the last 12 months. Leave out first-year commissions and bonuses.</span>
+                {calcGap > 0 && <span className="field-warn">You entered {fmtMoney(calcGap)} in the calculator. Check which figure is right; buyers compare it with your statements.</span>}
               </div>
               <div className="form-group">
                 <label>Client retention rate (%) <span className="req-star">*</span></label>
-                <input type="number" value={f.retention} onChange={set('retention')} placeholder="e.g. 92" />
+                <input type="number" min="1" max="100" value={f.retention} onChange={set('retention')} placeholder="e.g. 92" aria-invalid={!!err.retention} />
+                <span className="field-hint">Of every 100 clients a year ago, how many are still with you.</span>
+                {err.retention && <span className="field-error" role="alert">{err.retention}</span>}
               </div>
             </div>
             <div className="form-row">
@@ -223,7 +242,8 @@ export default function Sell() {
             <div className="field-group-head"><span className="fgh-dot opt" /> Optional, and worth filling in</div>
             <div className="form-group">
               <label>Carrier mix (by %)</label>
-              <input value={f.carrierMix} onChange={set('carrierMix')} placeholder="e.g. 60% UnitedHealthcare, 30% Humana, 10% Aetna" />
+              <input value={f.carrierMix} onChange={set('carrierMix')} placeholder="e.g. 60% UnitedHealthcare, 30% Humana, 10% Aetna" aria-invalid={!!err.carrierMix} />
+              {err.carrierMix && <span className="field-error" role="alert">{err.carrierMix}</span>}
               <span className="field-hint">Carrier names are fine here; they aren't client data. Buyers pay more for books that don't depend on one carrier.</span>
             </div>
             <div className="form-row">
@@ -233,7 +253,9 @@ export default function Sell() {
               </div>
               <div className="form-group">
                 <label>Plan mix</label>
-                <input value={f.planMix} onChange={set('planMix')} placeholder="e.g. 80% Plan G, 20% Plan N" />
+                <input value={f.planMix} onChange={set('planMix')} placeholder="e.g. 80% MAPD, 15% Med Supp, 5% PDP" aria-invalid={!!err.planMix} />
+                <span className="field-hint">By share of clients. The parts should add up to 100%.</span>
+                {err.planMix && <span className="field-error" role="alert">{err.planMix}</span>}
               </div>
             </div>
             <div className="form-row">
@@ -289,7 +311,7 @@ export default function Sell() {
             <div className="wizard-nav" style={{ marginTop: 26 }}>
               <span />
               <button className="btn btn-gold" disabled={!step1Valid} onClick={() => { setStep(1); window.scrollTo(0, 0) }}>
-                {step1Valid ? 'Continue' : 'Complete the required fields'}
+                {step1Valid ? 'Continue' : (err.retention || err.carrierMix || err.planMix) ? 'Fix the fields marked above' : 'Complete the required fields'}
               </button>
             </div>
           </div>
@@ -317,19 +339,22 @@ export default function Sell() {
                 <input type="email" value={f.email} onChange={set('email')} autoComplete="email" />
               </div>
               <div className="form-group">
-                <label>Phone number</label>
-                <input type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" />
+                <label>Phone number <span className="req-star">*</span></label>
+                <input type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" placeholder="e.g. 555 123 4567" aria-invalid={!!err.phone} />
+                <span className="field-hint">Used only if we have a question about your listing.</span>
+                {err.phone && <span className="field-error" role="alert">{err.phone}</span>}
               </div>
             </div>
             <div className="form-group">
               <label>NPN or state license number <span className="req-star">*</span></label>
-              <input value={f.license} onChange={set('license')} placeholder="e.g. 12345678" />
-              <span className="field-hint">We check every seller's license against state records before a listing goes live. Your number is never shown.</span>
+              <input value={f.license} onChange={set('license')} placeholder="e.g. 12345678" inputMode="numeric" aria-invalid={!!err.license} />
+              <span className="field-hint">The number, not the state. We check every seller's license against state records before a listing goes live. Your number is never shown.</span>
+              {err.license && <span className="field-error" role="alert">{err.license}</span>}
             </div>
             <div className="wizard-nav" style={{ marginTop: 26 }}>
               <button className="btn btn-outline-dark" onClick={() => { setStep(0); window.scrollTo(0, 0) }}>Back</button>
               <button className="btn btn-gold" disabled={!step2Valid} onClick={() => { setStep(2); window.scrollTo(0, 0) }}>
-                {step2Valid ? 'Continue' : 'Complete the required fields'}
+                {step2Valid ? 'Continue' : (err.license || err.phone) ? 'Fix the fields marked above' : 'Complete the required fields'}
               </button>
             </div>
           </div>

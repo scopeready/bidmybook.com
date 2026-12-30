@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Seo, Reveal, Faq, PageHero, useToast } from '../components/ui'
 import { estimateValue, fmtMoney, BASE_MULTIPLES } from '../lib/valuation'
-import { submitValuationLead } from '../lib/store'
+import { submitValuationLead, rememberCalc } from '../lib/store'
 import { faqLd, breadcrumbLd } from '../lib/head'
 import { CONTACT_EMAIL, SITE_URL } from '../lib/site'
 
@@ -29,6 +29,8 @@ export default function Valuation() {
     type, commissions: parseFloat(comms) || 0, retention: parseFloat(ret) || 0,
     avgAge: parseFloat(age) || 0, carriers: parseInt(carriers) || 0,
   }), [type, comms, ret, age, carriers])
+
+  useEffect(() => { if (est && parseFloat(comms) > 0) rememberCalc({ comms: parseFloat(comms) }) }, [est, comms])
 
   const TYPE_LABEL = { ma: 'Medicare Advantage', ms: 'Medicare Supplement', life: 'Life Insurance Only', multi: 'Life + Medicare', pnc: 'P&C / Multi-Line' }
   const prefill = { productType: TYPE_LABEL[type] || '', commissions: comms, retention: ret, avgAge: age, carriers }
