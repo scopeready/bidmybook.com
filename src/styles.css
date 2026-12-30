@@ -1002,3 +1002,23 @@ a.dl-card { text-decoration: none; display: block; }
 .founding-fine { font-size: 13.5px !important; color: rgba(255,255,255,.6); margin-bottom: 0 !important; }
 .founding-fine a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .founding-box { padding: 26px 22px 20px; } }
+
+/* ============================================================
+   FOUNDER (About page)
+   ============================================================ */
+.founder-grid { grid-template-columns: 380px 1fr; gap: 70px; }
+.founder-photo { background: var(--ink); border: 1px solid rgba(201,150,42,.3); border-radius: 8px; overflow: hidden; }
+.founder-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
+.founder-caption { padding: 18px 22px 20px; border-top: 1px solid rgba(201,150,42,.25); }
+.founder-caption strong { display: block; font-family: 'Fraunces', serif; font-size: 22px; color: #fff; letter-spacing: -.4px; }
+.founder-caption span { display: block; font-size: 13px; color: rgba(255,255,255,.65); margin-top: 4px; line-height: 1.5; }
+.founder-section { background: var(--ink); }
+.founder-section .story-text h2 { color: #fff; }
+.founder-section .story-text h2 em { color: var(--gold); }
+.founder-section .story-text p { color: rgba(255,255,255,.78); }
+.founder-section .story-text p em { color: #fff; }
+.founder-section .story-text a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+@media (max-width: 960px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 36px; }
+  .founder-photo { max-width: 380px; }
+}

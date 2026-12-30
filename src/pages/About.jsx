@@ -4,7 +4,9 @@ import { Seo, Reveal, Icon, PageHero, useToast } from '../components/ui'
 import { Photo, hasPhoto } from '../components/art'
 import { submitContact } from '../lib/store'
 import { breadcrumbLd, ORG_ID } from '../lib/head'
-import { CONTACT_EMAIL, PRICES, SITE_URL } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, NOW, FOUNDING, SITE_URL } from '../lib/site'
+
+const FOUNDER_ID = SITE_URL + '/about#darin-weidauer'
 
 export default function About() {
   const toast = useToast()
@@ -31,6 +33,13 @@ export default function About() {
         jsonLd={[
           breadcrumbLd([['Home', '/'], ['About', '/about']]),
           { '@type': 'AboutPage', url: SITE_URL + '/about', about: { '@id': ORG_ID } },
+          {
+            '@type': 'Person', '@id': FOUNDER_ID, name: 'Darin Weidauer', jobTitle: 'Founder',
+            worksFor: { '@id': ORG_ID }, image: SITE_URL + '/darin-weidauer.webp',
+            description: 'Founder of BidMyBook and of ECOS Insurance Solutions. Licensed insurance agent, gerontologist and U.S. Air Force veteran.',
+            alumniOf: ['University of Southern California', 'Pepperdine University'],
+            sameAs: ['https://www.myecos360.com/about/darin-weidauer/', 'https://www.ecosinsurancesolutions.com/'],
+          },
         ]}
       />
 
@@ -53,8 +62,10 @@ export default function About() {
           </Reveal>
           <Reveal className="story-visual">
             <div className="sv-stat">
-              <div className="sv-num">${PRICES.basic}</div>
-              <div className="sv-label">Flat fee to publish a listing. ${PRICES.pro} for Pro.</div>
+              <div className="sv-num">${NOW.basic}</div>
+              <div className="sv-label">{FOUNDING.active
+                ? `Listing fee for the first ${FOUNDING.sellers} sellers. $${NOW.pro} for Pro.`
+                : `Flat fee to publish a listing. $${PRICES.pro} for Pro.`}</div>
             </div>
             <div className="sv-rule" />
             <div className="sv-stat">
@@ -66,6 +77,26 @@ export default function About() {
               <div className="sv-num">NDA</div>
               <div className="sv-label">A standard mutual form for both sides to sign before confidential figures are shared.</div>
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section founder-section" id="founder">
+        <div className="story-grid founder-grid">
+          <Reveal className="founder-photo">
+            <img src="/darin-weidauer.webp" alt="Darin Weidauer, founder of BidMyBook" width="640" height="960" loading="lazy" decoding="async" />
+            <div className="founder-caption">
+              <strong>Darin Weidauer</strong>
+              <span>Founder · Licensed insurance agent, NPN 18580338</span>
+            </div>
+          </Reveal>
+          <Reveal className="story-text">
+            <div className="section-tag">Who runs it</div>
+            <h2>Run by a working <em>agency owner.</em></h2>
+            <p>BidMyBook is owned and run by Darin Weidauer. He is the founder of <a href="https://www.ecosinsurancesolutions.com/" target="_blank" rel="noopener">ECOS Insurance Solutions</a>, an independent agency that serves Medicare, life and annuity clients in 17 states.</p>
+            <p>Darin is a gerontologist with a master's in long-term care from the USC Leonard Davis School of Gerontology, an MBA from Pepperdine University, and a master's in dispute resolution from the Straus Institute at Pepperdine's law school. He served 22 years in the U.S. Air Force, taught at Loyola Marymount University, and is a Registered Social Security Analyst.</p>
+            <p>He also built <a href="https://www.myecos360.com/about/darin-weidauer/" target="_blank" rel="noopener">MyECOS360</a>, the operating framework his agency runs on, and wrote <em>Retire With Confidence: The Medicare Guide</em>.</p>
+            <p>He holds the same kind of license as the agents who use this site. When a seller describes a book by carrier mix, retention and commissions, the person reading it knows what those numbers mean.</p>
           </Reveal>
         </div>
       </section>
