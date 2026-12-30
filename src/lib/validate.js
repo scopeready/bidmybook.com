@@ -36,3 +36,42 @@ export function percentProblem(v) {
   const n = parseFloat(s)
   return n > 0 && n <= 100 ? '' : 'Enter a percentage between 1 and 100.'
 }
+
+// Whole-number fields (clients, carriers, years).
+export function rangeProblem(v, min, max, what) {
+  const s = String(v || '').trim()
+  if (!s) return ''
+  const n = parseFloat(s)
+  if (!Number.isFinite(n) || n < min || n > max) return `Enter ${what} between ${min.toLocaleString('en-US')} and ${max.toLocaleString('en-US')}.`
+  return ''
+}
+
+// Yearly renewals in dollars. A three-digit figure is a typo or "120" meant as thousands.
+export function commissionsProblem(v) {
+  const s = String(v || '').trim()
+  if (!s) return ''
+  const n = parseFloat(s)
+  if (!Number.isFinite(n) || n < 1000) return 'Enter the yearly total in dollars, for example 128000.'
+  return ''
+}
+
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-US')
+
+// Soft checks: these don't block the form, they ask the seller to look again.
+export function perClientNote(commissions, clients) {
+  const c = parseFloat(commissions), n = parseFloat(clients)
+  if (!(c >= 1000) || !(n >= 1)) return ''
+  const each = c / n
+  if (each < 40) return `That works out to ${usd(each)} per client a year, which is low. If the renewal figure is monthly, enter the yearly total.`
+  if (each > 3000) return `That works out to ${usd(each)} per client a year, which is high. Check the renewal figure and the client count.`
+  return ''
+}
+
+export function priceNote(price, commissions) {
+  const p = parseFloat(price), c = parseFloat(commissions)
+  if (!(p > 0) || !(c >= 1000)) return ''
+  const m = p / c
+  if (m > 4) return `That is ${m.toFixed(1)} times your annual renewals. Most books sell for 1 to 3 times, so buyers may pass. Check the figure.`
+  if (m < 0.5) return `That is ${m.toFixed(1)} times your annual renewals, well under the usual 1 to 3 times. Check the figure.`
+  return ''
+}

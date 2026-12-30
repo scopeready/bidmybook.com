@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { Seo, Icon, PageHero, useToast, Price, FoundingNote } from '../components/ui'
+import { Seo, Icon, PageHero, useToast, Price, FoundingNote, NpnLookup } from '../components/ui'
 import { submitListing, recallCalc } from '../lib/store'
-import { licenseProblem, phoneProblem, mixProblem, percentProblem } from '../lib/validate'
+import { licenseProblem, phoneProblem, mixProblem, percentProblem, rangeProblem, commissionsProblem, perClientNote, priceNote } from '../lib/validate'
 import { estimateValue, fmtMoney } from '../lib/valuation'
 import { breadcrumbLd } from '../lib/head'
 import { CONTACT_EMAIL, PRICES, NOW, FOUNDING } from '../lib/site'
@@ -46,7 +46,12 @@ export default function Sell() {
 
   // Problems are shown under the field as soon as there is something to check.
   const err = {
+    clients: rangeProblem(f.clients, 1, 100000, 'a number of clients'),
+    commissions: commissionsProblem(f.commissions),
     retention: percentProblem(f.retention),
+    yearsInForce: rangeProblem(f.yearsInForce, 0.5, 60, 'a number of years'),
+    carriers: rangeProblem(f.carriers, 1, 100, 'a number of carriers'),
+    avgAge: rangeProblem(f.avgAge, 18, 110, 'an age'),
     carrierMix: mixProblem(f.carrierMix),
     planMix: mixProblem(f.planMix),
     license: licenseProblem(f.license),
@@ -58,7 +63,9 @@ export default function Sell() {
   const listed = parseFloat(f.commissions) || 0
   const calcGap = calc && calc.comms > 0 && listed > 0 && Math.abs(listed - calc.comms) / calc.comms > 0.1 ? calc.comms : 0
 
-  const step1Valid = REQUIRED.every((k) => String(f[k]).trim() !== '') && (f.openOffers || String(f.price).trim() !== '') && !err.retention && !err.carrierMix && !err.planMix
+  const step1Errors = ['clients', 'commissions', 'retention', 'yearsInForce', 'carriers', 'avgAge', 'carrierMix', 'planMix'].some((k) => err[k])
+  const note = { perClient: perClientNote(f.commissions, f.clients), price: f.openOffers ? '' : priceNote(f.price, f.commissions) }
+  const step1Valid = REQUIRED.every((k) => String(f[k]).trim() !== '') && (f.openOffers || String(f.price).trim() !== '') && !step1Errors
   const step2Valid = f.firstName && f.lastName && f.email && f.phone && f.license && !err.license && !err.phone
 
   const submit = async () => {
@@ -189,14 +196,17 @@ export default function Sell() {
               </div>
               <div className="form-group">
                 <label>Active clients or policies <span className="req-star">*</span></label>
-                <input type="number" value={f.clients} onChange={set('clients')} placeholder="e.g. 250" />
+                <input type="number" min="1" value={f.clients} onChange={set('clients')} placeholder="e.g. 250" aria-invalid={!!err.clients} />
+                {err.clients && <span className="field-error" role="alert">{err.clients}</span>}
               </div>
             </div>
             <div className="form-row">
               <div className="form-group">
                 <label>Annual renewal commissions ($) <span className="req-star">*</span></label>
-                <input type="number" value={f.commissions} onChange={set('commissions')} placeholder="e.g. 128000" />
+                <input type="number" min="1000" value={f.commissions} onChange={set('commissions')} placeholder="e.g. 128000" aria-invalid={!!err.commissions} />
                 <span className="field-hint">Renewals only, all carriers added together, for the last 12 months. Leave out first-year commissions and bonuses.</span>
+                {err.commissions && <span className="field-error" role="alert">{err.commissions}</span>}
+                {note.perClient && <span className="field-warn">{note.perClient}</span>}
                 {calcGap > 0 && <span className="field-warn">You entered {fmtMoney(calcGap)} in the calculator. Check which figure is right; buyers compare it with your statements.</span>}
               </div>
               <div className="form-group">
@@ -209,11 +219,13 @@ export default function Sell() {
             <div className="form-row">
               <div className="form-group">
                 <label>Average years in force <span className="req-star">*</span></label>
-                <input type="number" value={f.yearsInForce} onChange={set('yearsInForce')} placeholder="e.g. 6" />
+                <input type="number" min="0" value={f.yearsInForce} onChange={set('yearsInForce')} placeholder="e.g. 6" aria-invalid={!!err.yearsInForce} />
+                {err.yearsInForce && <span className="field-error" role="alert">{err.yearsInForce}</span>}
               </div>
               <div className="form-group">
                 <label>Number of carriers <span className="req-star">*</span></label>
-                <input type="number" value={f.carriers} onChange={set('carriers')} placeholder="e.g. 3" />
+                <input type="number" min="1" value={f.carriers} onChange={set('carriers')} placeholder="e.g. 3" aria-invalid={!!err.carriers} />
+                {err.carriers && <span className="field-error" role="alert">{err.carriers}</span>}
               </div>
             </div>
             <div className="form-group">
@@ -231,6 +243,7 @@ export default function Sell() {
             <div className="form-group">
               <label>Asking price ($) {!f.openOffers && <span className="req-star">*</span>}</label>
               <input type="number" value={f.price} onChange={set('price')} disabled={f.openOffers} placeholder="Enter amount, or check 'open to offers' below" />
+              {note.price && <span className="field-warn">{note.price}</span>}
               <label className="checkbox-inline"><input type="checkbox" checked={f.openOffers} onChange={set('openOffers')} /> I'm open to offers (no fixed asking price)</label>
               {est && (
                 <div style={{ marginTop: 12, background: 'var(--gold3)', border: '1px solid rgba(201,150,42,.3)', borderRadius: 4, padding: '12px 16px', fontSize: 13.5, color: 'var(--slate)', lineHeight: 1.6 }}>
@@ -249,7 +262,8 @@ export default function Sell() {
             <div className="form-row">
               <div className="form-group">
                 <label>Average client age</label>
-                <input type="number" value={f.avgAge} onChange={set('avgAge')} placeholder="e.g. 71" />
+                <input type="number" value={f.avgAge} onChange={set('avgAge')} placeholder="e.g. 71" aria-invalid={!!err.avgAge} />
+                {err.avgAge && <span className="field-error" role="alert">{err.avgAge}</span>}
               </div>
               <div className="form-group">
                 <label>Plan mix</label>
@@ -311,7 +325,7 @@ export default function Sell() {
             <div className="wizard-nav" style={{ marginTop: 26 }}>
               <span />
               <button className="btn btn-gold" disabled={!step1Valid} onClick={() => { setStep(1); window.scrollTo(0, 0) }}>
-                {step1Valid ? 'Continue' : (err.retention || err.carrierMix || err.planMix) ? 'Fix the fields marked above' : 'Complete the required fields'}
+                {step1Valid ? 'Continue' : step1Errors ? 'Fix the fields marked above' : 'Complete the required fields'}
               </button>
             </div>
           </div>
@@ -346,7 +360,7 @@ export default function Sell() {
               </div>
             </div>
             <div className="form-group">
-              <label>NPN or state license number <span className="req-star">*</span></label>
+              <label>NPN or state license number <span className="req-star">*</span> <NpnLookup /></label>
               <input value={f.license} onChange={set('license')} placeholder="e.g. 12345678" inputMode="numeric" aria-invalid={!!err.license} />
               <span className="field-hint">The number, not the state. We check every seller's license against state records before a listing goes live. Your number is never shown.</span>
               {err.license && <span className="field-error" role="alert">{err.license}</span>}

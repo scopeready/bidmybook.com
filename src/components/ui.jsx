@@ -1,4 +1,4 @@
-import { PRICES, NOW, FOUNDING } from '../lib/site'
+import { PRICES, NOW, FOUNDING, NPN_LOOKUP_URL } from '../lib/site'
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { PageArt, Photo, hasPhoto } from './art'
 import { Link, useLocation } from 'react-router-dom'
@@ -210,4 +210,9 @@ export function FoundingNote({ who, className = '' }) {
       <Link to="/pricing#founding">How it works</Link>
     </p>
   )
+}
+
+// Opens NIPR's free lookup in a new tab, so the form the agent is filling in stays open.
+export function NpnLookup() {
+  return <a className="label-link" href={NPN_LOOKUP_URL} target="_blank" rel="noopener noreferrer">Find my NPN</a>
 }

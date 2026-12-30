@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useToast } from './ui'
+import { useToast, NpnLookup } from './ui'
 import { submitBuyerAlert } from '../lib/store'
 import { PRODUCT_TYPES } from '../lib/data'
 import { CONTACT_EMAIL, PRICES, FOUNDING } from '../lib/site'
@@ -56,7 +56,7 @@ export default function BuyerAlertForm({ preset = {}, compact = false, source = 
       </div>
       <div className="form-row">
         <div className="form-group">
-          <label htmlFor="ba-npn">NPN or state license number <span className="req-star">*</span></label>
+          <label htmlFor="ba-npn">NPN or state license number <span className="req-star">*</span> <NpnLookup /></label>
           <input id="ba-npn" value={f.npn} onChange={set('npn')} placeholder="e.g. 12345678" aria-invalid={!!licenseProblem(f.npn)} />
           <span className="field-hint">The number, not the state. We check every buyer's license before making an introduction.</span>
           {licenseProblem(f.npn) && <span className="field-error" role="alert">{licenseProblem(f.npn)}</span>}

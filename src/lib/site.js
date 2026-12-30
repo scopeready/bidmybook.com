@@ -12,3 +12,6 @@ export const DEFAULT_TITLE = 'BidMyBook | Buy and Sell Medicare & Insurance Book
 export const DEFAULT_DESCRIPTION =
   'BidMyBook is a marketplace where licensed agents sell Medicare, life and P&C books of business to other licensed agents. Anonymous listings, NDA before disclosure, flat listing fee and no commission.'
 export const OG_IMAGE = SITE_URL + '/og.png'
+
+// NIPR's free lookup: an agent's National Producer Number by name and state.
+export const NPN_LOOKUP_URL = 'https://nipr.com/licensing-center/look-up-a-national-producer-number'

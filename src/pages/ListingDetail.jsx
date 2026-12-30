@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
-import { Seo, Modal, Icon, InitialData, useToast } from '../components/ui'
+import { Seo, Modal, Icon, InitialData, useToast, NpnLookup } from '../components/ui'
 import ListingCard from '../components/ListingCard'
 import BuyerAlertForm from '../components/BuyerAlertForm'
 import { getListing, getListings, requestNda, getMyNdaRequests, getProfile } from '../lib/store'
@@ -260,7 +260,7 @@ export default function ListingDetail() {
           </div>
           <div className="form-row">
             <div className="form-group">
-              <label htmlFor="n-lic">NPN or license number <span className="req-star">*</span></label>
+              <label htmlFor="n-lic">NPN or license number <span className="req-star">*</span> <NpnLookup /></label>
               <input id="n-lic" value={form.license} onChange={set('license')} placeholder="e.g. 12345678" aria-invalid={!!licenseProblem(form.license)} />
               {licenseProblem(form.license) && <span className="field-error" role="alert">{licenseProblem(form.license)}</span>}
             </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Seo, Icon, useToast } from '../components/ui'
+import { Seo, Icon, useToast, NpnLookup } from '../components/ui'
 import { getSupabase, hasBackend } from '../lib/supabase'
 import { saveProfile, getProfile } from '../lib/store'
 import { CONTACT_EMAIL } from '../lib/site'
@@ -110,7 +110,7 @@ export default function Auth() {
             {mode === 'register' && (
               <div className="form-row">
                 <div className="form-group">
-                  <label>NPN or license number <span className="req-star">*</span></label>
+                  <label>NPN or license number <span className="req-star">*</span> <NpnLookup /></label>
                   <input value={f.license} onChange={set('license')} placeholder="e.g. 12345678" aria-invalid={!!licenseProblem(f.license)} />
                   {licenseProblem(f.license) && <span className="field-error" role="alert">{licenseProblem(f.license)}</span>}
                 </div>
