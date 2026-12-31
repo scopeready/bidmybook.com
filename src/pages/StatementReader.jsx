@@ -125,7 +125,7 @@ export default function StatementReader() {
     <>
       <Seo
         title="Commission Statement Reader for Insurance Agents | BidMyBook"
-        description="Turn your carrier commission statements into the numbers a buyer asks for: active clients, renewal income and retention. Included with Seller Pro. Your files are never uploaded."
+        description="Turn carrier commission statements into the numbers a buyer asks for: active clients, renewal income and retention. Your files are never uploaded."
         jsonLd={[faqLd(FAQS), breadcrumbLd([['Home', '/'], ['Commission statement reader', '/statement-reader']])]}
       />
       <PageHero art="reader" tag="Included with Seller Pro" title={<>Your statements, turned into <em>buyer numbers.</em></>}>
@@ -245,7 +245,7 @@ function Reader() {
                 </div>
 
                 <h2 className="sr-sub">By product</h2>
-                <div className="table-scroll">
+                <div className="table-scroll" tabIndex={0} role="region" aria-label="Table, scroll sideways to see all columns">
                   <table className="val-table sr-table" style={{ marginTop: 0 }}>
                     <thead><tr><th>Product</th><th className="sr-num">Active</th><th className="sr-num">Kept</th><th className="sr-num">Renewals a year</th></tr></thead>
                     <tbody>{t.lines.map(([l, s]) => <tr key={l}><td>{l}</td><td className="sr-num">{n(s.active)}</td><td className="sr-num">{s.had >= 20 ? pct(s.ret) : 'Not shown'}</td><td className="sr-num">{fmtMoney(s.year)}</td></tr>)}</tbody>

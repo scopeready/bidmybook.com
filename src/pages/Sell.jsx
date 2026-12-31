@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { Seo, Icon, PageHero, useToast, Price, FoundingNote, NpnLookup } from '../components/ui'
+import { Seo, Icon, PageHero, useToast, Price, FoundingNote, NpnLookup, DemandStrip, Agree } from '../components/ui'
 import { submitListing, recallCalc } from '../lib/store'
 import { licenseProblem, phoneProblem, mixProblem, percentProblem, rangeProblem, commissionsProblem, perClientNote, priceNote } from '../lib/validate'
 import { estimateValue, fmtMoney } from '../lib/valuation'
 import { breadcrumbLd } from '../lib/head'
-import { CONTACT_EMAIL, PRICES, NOW, FOUNDING } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, NOW, FOUNDING, TERMS_VERSION } from '../lib/site'
 
 const REQUIRED = ['productType', 'states', 'clients', 'commissions', 'retention', 'yearsInForce', 'carriers']
 const OPTIONAL = ['reason', 'carrierMix', 'avgAge', 'planMix', 'trend', 'geo', 'transition', 'partial', 'crossSell', 'notes']
@@ -27,6 +27,7 @@ export default function Sell() {
     ...(nav?.prefill || {}),
   })
   const [done, setDone] = useState(false)
+  const [agreed, setAgreed] = useState(false)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
 
   const strength = useMemo(() => {
@@ -70,8 +71,9 @@ export default function Sell() {
 
   const submit = async () => {
     if (!step1Valid || !step2Valid) { toast('Please complete your contact information.', 'error'); return }
+    if (!agreed) { toast('Please tick the box to agree to the terms.', 'error'); return }
     setBusy(true)
-    const res = await submitListing({ plan, ...f, strength })
+    const res = await submitListing({ plan, ...f, strength, agreedTerms: TERMS_VERSION })
     setBusy(false)
     if (!res.ok) { toast(`We couldn't save your listing. Please try again, or email ${CONTACT_EMAIL}.`, 'error'); return }
     setDone(true)
@@ -98,8 +100,8 @@ export default function Sell() {
   return (
     <>
       <Seo
-        title={FOUNDING.active ? `Sell Your Book of Business: First ${FOUNDING.sellers} List Free, No Commission | BidMyBook` : `Sell Your Book of Business: List From $${PRICES.basic}, No Commission | BidMyBook`}
-        description="List your Medicare, life or P&C book of business in about ten minutes. Your listing is anonymous, you approve every buyer, and you pay a flat fee only after the listing is approved."
+        title="Sell Your Book of Business for a Flat Fee | BidMyBook"
+        description="List your Medicare, life or P&C book of business in about ten minutes. The listing is anonymous, you approve every buyer, and you pay a flat fee, no commission."
         jsonLd={[breadcrumbLd([['Home', '/'], ['List your book', '/sell']])]}
       />
 
@@ -108,6 +110,7 @@ export default function Sell() {
       </PageHero>
 
       <div className="wizard-wrap" style={{ paddingTop: 50 }}>
+        {step === 0 && <DemandStrip />}
         {/* PROGRESS */}
         <div className="wizard-progress">
           {['Book details', 'Your details', 'Choose plan'].map((label, i) => (
@@ -148,12 +151,13 @@ export default function Sell() {
               </ol>
               <Link to="/pricing">Compare plans</Link>
             </div>
+            <Agree id="agree-sell" checked={agreed} onChange={setAgreed} />
             <div className="wizard-nav">
               <button className="btn btn-outline-dark" onClick={() => setStep(1)}>Back</button>
-              <button className="btn btn-gold" disabled={!step2Valid || busy} onClick={submit}>{busy ? 'Submitting…' : 'Submit my listing'}</button>
+              <button className="btn btn-gold" disabled={!step2Valid || !agreed || busy} onClick={submit}>{busy ? 'Submitting…' : 'Submit my listing'}</button>
             </div>
             <p style={{ fontSize: 12.5, color: 'var(--muted)', marginTop: 16, lineHeight: 1.65 }}>
-              By submitting you agree to our <Link to="/terms">terms of use</Link>. Payment is collected after approval, not before.
+              Payment is collected after approval, not before. Listing fees are not refundable once a listing is published.
             </p>
           </div>
         )}
@@ -183,54 +187,54 @@ export default function Sell() {
 
             <div className="field-group-head"><span className="fgh-dot req" /> Required</div>
             <div className="form-group">
-              <label>Primary product type <span className="req-star">*</span></label>
-              <select value={f.productType} onChange={set('productType')}>
+              <label htmlFor="sf-1">Primary product type <span className="req-star">*</span></label>
+              <select id="sf-1" value={f.productType} onChange={set('productType')}>
                 <option value="">Select product type...</option>
                 {Object.keys(TYPE_MAP).map((t) => <option key={t}>{t}</option>)}
               </select>
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label>State(s) <span className="req-star">*</span></label>
-                <input value={f.states} onChange={set('states')} placeholder="e.g. FL, GA, NC" />
+                <label htmlFor="sf-2">State(s) <span className="req-star">*</span></label>
+                <input id="sf-2" value={f.states} onChange={set('states')} placeholder="e.g. FL, GA, NC" />
               </div>
               <div className="form-group">
-                <label>Active clients or policies <span className="req-star">*</span></label>
-                <input type="number" min="1" value={f.clients} onChange={set('clients')} placeholder="e.g. 250" aria-invalid={!!err.clients} />
+                <label htmlFor="sf-3">Active clients or policies <span className="req-star">*</span></label>
+                <input id="sf-3" type="number" min="1" value={f.clients} onChange={set('clients')} placeholder="e.g. 250" aria-invalid={!!err.clients} />
                 {err.clients && <span className="field-error" role="alert">{err.clients}</span>}
               </div>
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label>Annual renewal commissions ($) <span className="req-star">*</span></label>
-                <input type="number" min="1000" value={f.commissions} onChange={set('commissions')} placeholder="e.g. 128000" aria-invalid={!!err.commissions} />
+                <label htmlFor="sf-4">Annual renewal commissions ($) <span className="req-star">*</span></label>
+                <input id="sf-4" type="number" min="1000" value={f.commissions} onChange={set('commissions')} placeholder="e.g. 128000" aria-invalid={!!err.commissions} />
                 <span className="field-hint">Renewals only, all carriers added together, for the last 12 months. Leave out first-year commissions and bonuses.</span>
                 {err.commissions && <span className="field-error" role="alert">{err.commissions}</span>}
                 {note.perClient && <span className="field-warn">{note.perClient}</span>}
                 {calcGap > 0 && <span className="field-warn">You entered {fmtMoney(calcGap)} in the calculator. Check which figure is right; buyers compare it with your statements.</span>}
               </div>
               <div className="form-group">
-                <label>Client retention rate (%) <span className="req-star">*</span></label>
-                <input type="number" min="1" max="100" value={f.retention} onChange={set('retention')} placeholder="e.g. 92" aria-invalid={!!err.retention} />
+                <label htmlFor="sf-5">Client retention rate (%) <span className="req-star">*</span></label>
+                <input id="sf-5" type="number" min="1" max="100" value={f.retention} onChange={set('retention')} placeholder="e.g. 92" aria-invalid={!!err.retention} />
                 <span className="field-hint">Of every 100 clients a year ago, how many are still with you.</span>
                 {err.retention && <span className="field-error" role="alert">{err.retention}</span>}
               </div>
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label>Average years in force <span className="req-star">*</span></label>
-                <input type="number" min="0" value={f.yearsInForce} onChange={set('yearsInForce')} placeholder="e.g. 6" aria-invalid={!!err.yearsInForce} />
+                <label htmlFor="sf-6">Average years in force <span className="req-star">*</span></label>
+                <input id="sf-6" type="number" min="0" value={f.yearsInForce} onChange={set('yearsInForce')} placeholder="e.g. 6" aria-invalid={!!err.yearsInForce} />
                 {err.yearsInForce && <span className="field-error" role="alert">{err.yearsInForce}</span>}
               </div>
               <div className="form-group">
-                <label>Number of carriers <span className="req-star">*</span></label>
-                <input type="number" min="1" value={f.carriers} onChange={set('carriers')} placeholder="e.g. 3" aria-invalid={!!err.carriers} />
+                <label htmlFor="sf-7">Number of carriers <span className="req-star">*</span></label>
+                <input id="sf-7" type="number" min="1" value={f.carriers} onChange={set('carriers')} placeholder="e.g. 3" aria-invalid={!!err.carriers} />
                 {err.carriers && <span className="field-error" role="alert">{err.carriers}</span>}
               </div>
             </div>
             <div className="form-group">
-              <label>Reason for selling</label>
-              <select value={f.reason} onChange={set('reason')}>
+              <label htmlFor="sf-8">Reason for selling</label>
+              <select id="sf-8" value={f.reason} onChange={set('reason')}>
                 <option value="">Select a reason...</option>
                 <option>Retiring</option>
                 <option>Exiting the insurance industry</option>
@@ -241,8 +245,8 @@ export default function Sell() {
               </select>
             </div>
             <div className="form-group">
-              <label>Asking price ($) {!f.openOffers && <span className="req-star">*</span>}</label>
-              <input type="number" value={f.price} onChange={set('price')} disabled={f.openOffers} placeholder="Enter amount, or check 'open to offers' below" />
+              <label htmlFor="sf-9">Asking price ($) {!f.openOffers && <span className="req-star">*</span>}</label>
+              <input id="sf-9" type="number" value={f.price} onChange={set('price')} disabled={f.openOffers} placeholder="Enter amount, or check 'open to offers' below" />
               {note.price && <span className="field-warn">{note.price}</span>}
               <label className="checkbox-inline"><input type="checkbox" checked={f.openOffers} onChange={set('openOffers')} /> I'm open to offers (no fixed asking price)</label>
               {est && (
@@ -254,35 +258,35 @@ export default function Sell() {
 
             <div className="field-group-head"><span className="fgh-dot opt" /> Optional, and worth filling in</div>
             <div className="form-group">
-              <label>Carrier mix (by %)</label>
-              <input value={f.carrierMix} onChange={set('carrierMix')} placeholder="e.g. 60% UnitedHealthcare, 30% Humana, 10% Aetna" aria-invalid={!!err.carrierMix} />
+              <label htmlFor="sf-10">Carrier mix (by %)</label>
+              <input id="sf-10" value={f.carrierMix} onChange={set('carrierMix')} placeholder="e.g. 60% UnitedHealthcare, 30% Humana, 10% Aetna" aria-invalid={!!err.carrierMix} />
               {err.carrierMix && <span className="field-error" role="alert">{err.carrierMix}</span>}
               <span className="field-hint">Carrier names are fine here; they aren't client data. Buyers pay more for books that don't depend on one carrier.</span>
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label>Average client age</label>
-                <input type="number" value={f.avgAge} onChange={set('avgAge')} placeholder="e.g. 71" aria-invalid={!!err.avgAge} />
+                <label htmlFor="sf-11">Average client age</label>
+                <input id="sf-11" type="number" value={f.avgAge} onChange={set('avgAge')} placeholder="e.g. 71" aria-invalid={!!err.avgAge} />
                 {err.avgAge && <span className="field-error" role="alert">{err.avgAge}</span>}
               </div>
               <div className="form-group">
-                <label>Plan mix</label>
-                <input value={f.planMix} onChange={set('planMix')} placeholder="e.g. 80% MAPD, 15% Med Supp, 5% PDP" aria-invalid={!!err.planMix} />
+                <label htmlFor="sf-12">Plan mix</label>
+                <input id="sf-12" value={f.planMix} onChange={set('planMix')} placeholder="e.g. 80% MAPD, 15% Med Supp, 5% PDP" aria-invalid={!!err.planMix} />
                 <span className="field-hint">By share of clients. The parts should add up to 100%.</span>
                 {err.planMix && <span className="field-error" role="alert">{err.planMix}</span>}
               </div>
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label>Three-year commission trend</label>
-                <select value={f.trend} onChange={set('trend')}>
+                <label htmlFor="sf-13">Three-year commission trend</label>
+                <select id="sf-13" value={f.trend} onChange={set('trend')}>
                   <option value="">Select...</option>
                   <option>Growing</option><option>Flat / Stable</option><option>Declining</option>
                 </select>
               </div>
               <div className="form-group">
-                <label>Geography</label>
-                <select value={f.geo} onChange={set('geo')}>
+                <label htmlFor="sf-14">Geography</label>
+                <select id="sf-14" value={f.geo} onChange={set('geo')}>
                   <option value="">Select...</option>
                   <option>Single metro area</option><option>Multiple metros, one state</option>
                   <option>Spread across multiple states</option><option>Mostly rural</option>
@@ -291,28 +295,28 @@ export default function Sell() {
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label>Will you help with the transition?</label>
-                <select value={f.transition} onChange={set('transition')}>
+                <label htmlFor="sf-15">Will you help with the transition?</label>
+                <select id="sf-15" value={f.transition} onChange={set('transition')}>
                   <option value="">Select...</option>
                   <option>Yes, 90+ days</option><option>Yes, 60 days</option><option>Yes, 30 days</option>
                   <option>By arrangement</option><option>No</option>
                 </select>
               </div>
               <div className="form-group">
-                <label>Would you consider a partial sale?</label>
-                <select value={f.partial} onChange={set('partial')}>
+                <label htmlFor="sf-16">Would you consider a partial sale?</label>
+                <select id="sf-16" value={f.partial} onChange={set('partial')}>
                   <option value="">Select...</option>
                   <option>Yes, by product line</option><option>Yes, by state</option><option>No, full book only</option>
                 </select>
               </div>
             </div>
             <div className="form-group">
-              <label>Cross-sell potential</label>
-              <input value={f.crossSell} onChange={set('crossSell')} placeholder="e.g. Most Med Supp clients have no life policy" />
+              <label htmlFor="sf-17">Cross-sell potential</label>
+              <input id="sf-17" value={f.crossSell} onChange={set('crossSell')} placeholder="e.g. Most Med Supp clients have no life policy" />
             </div>
             <div className="form-group">
-              <label>Anything else buyers should know</label>
-              <textarea value={f.notes} onChange={set('notes')} placeholder="e.g. Loyal client base, low service burden, CRM included, staff member willing to stay on..." />
+              <label htmlFor="sf-18">Anything else buyers should know</label>
+              <textarea id="sf-18" value={f.notes} onChange={set('notes')} placeholder="e.g. Loyal client base, low service burden, CRM included, staff member willing to stay on..." />
             </div>
 
             <div className="confidential-note">
@@ -339,30 +343,30 @@ export default function Sell() {
             <p className="fc-sub">These are <strong>never shown publicly</strong>. We use them to check your license and to tell you when a buyer asks for an introduction.</p>
             <div className="form-row">
               <div className="form-group">
-                <label>First name <span className="req-star">*</span></label>
-                <input value={f.firstName} onChange={set('firstName')} autoComplete="given-name" />
+                <label htmlFor="sf-19">First name <span className="req-star">*</span></label>
+                <input id="sf-19" value={f.firstName} onChange={set('firstName')} autoComplete="given-name" />
               </div>
               <div className="form-group">
-                <label>Last name <span className="req-star">*</span></label>
-                <input value={f.lastName} onChange={set('lastName')} autoComplete="family-name" />
+                <label htmlFor="sf-20">Last name <span className="req-star">*</span></label>
+                <input id="sf-20" value={f.lastName} onChange={set('lastName')} autoComplete="family-name" />
               </div>
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label>Email address <span className="req-star">*</span></label>
-                <input type="email" value={f.email} onChange={set('email')} autoComplete="email" />
+                <label htmlFor="sf-21">Email address <span className="req-star">*</span></label>
+                <input id="sf-21" type="email" value={f.email} onChange={set('email')} autoComplete="email" />
               </div>
               <div className="form-group">
-                <label>Phone number <span className="req-star">*</span></label>
-                <input type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" placeholder="e.g. 555 123 4567" aria-invalid={!!err.phone} />
+                <label htmlFor="sf-22">Phone number <span className="req-star">*</span></label>
+                <input id="sf-22" type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" placeholder="e.g. 555 123 4567" aria-invalid={!!err.phone} />
                 <span className="field-hint">Used only if we have a question about your listing.</span>
                 {err.phone && <span className="field-error" role="alert">{err.phone}</span>}
               </div>
             </div>
             <div className="form-group">
-              <label>NPN or state license number <span className="req-star">*</span> <NpnLookup /></label>
-              <input value={f.license} onChange={set('license')} placeholder="e.g. 12345678" inputMode="numeric" aria-invalid={!!err.license} />
-              <span className="field-hint">The number, not the state. We check every seller's license against state records before a listing goes live. Your number is never shown.</span>
+              <label htmlFor="sf-23">NPN or state license number <span className="req-star">*</span> <NpnLookup /></label>
+              <input id="sf-23" value={f.license} onChange={set('license')} placeholder="e.g. 12345678" inputMode="numeric" aria-invalid={!!err.license} />
+              <span className="field-hint">The number, not the state. We check every seller's license in state and national licensing records before a listing goes live. Your number is never shown.</span>
               {err.license && <span className="field-error" role="alert">{err.license}</span>}
             </div>
             <div className="wizard-nav" style={{ marginTop: 26 }}>

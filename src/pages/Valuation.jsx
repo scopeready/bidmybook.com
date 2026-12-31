@@ -48,8 +48,8 @@ export default function Valuation() {
   return (
     <>
       <Seo
-        title="Book of Business Valuation Calculator (Medicare, Life, P&C) | BidMyBook"
-        description="Estimate what your Medicare, life or P&C book of business is worth. Free calculator based on published multiples of annual renewal commissions, adjusted for retention, client age and carrier mix."
+        title="Book of Business Valuation Calculator: Medicare, Life, P&C"
+        description="Estimate what your Medicare, life or P&C book of business is worth. A free calculator based on published multiples of annual renewal commissions."
         jsonLd={[
           faqLd(FAQS),
           breadcrumbLd([['Home', '/'], ['Valuation calculator', '/valuation']]),
@@ -95,6 +95,7 @@ export default function Valuation() {
                     ? `${est.multLow.toFixed(1)}× to ${est.multHigh.toFixed(1)}× your ${fmtMoney(parseFloat(comms) || 0)} in annual renewals. The range starts from published multiples for ${BASE_MULTIPLES[type].label} books and is adjusted for the retention, client age and carrier count you entered.`
                     : 'An estimate based on published multiples of annual renewal commissions. Not an appraisal.'}
                 </div>
+                {est && <div className="vr-note vr-cash">This is a headline price. The top of the range usually means being paid over three to five years. An all-cash offer at closing is more often {fmtMoney(Math.round(parseFloat(comms) * Math.max(est.multLow - 0.5, 0.5) / 1000) * 1000)} to {fmtMoney(Math.round(parseFloat(comms) * (est.multLow + est.multHigh) / 2 / 1000) * 1000)}.</div>}
               </div>
             </div>
 
@@ -152,7 +153,7 @@ export default function Valuation() {
             <h2 className="section-h2">What the calculator starts from.</h2>
             <p className="section-sub center-sub">Ranges are multiples of annual renewal commissions. Sources and method are in the <Link to="/guides/medicare-book-of-business-valuation">valuation guide</Link>.</p>
           </div>
-          <div className="table-scroll" style={{ maxWidth: 900, margin: '46px auto 0' }}>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Table, scroll sideways to see all columns" style={{ maxWidth: 900, margin: '46px auto 0' }}>
             <table className="val-table">
               <thead><tr><th>Product line</th><th>Typical multiple</th><th>What moves it</th></tr></thead>
               <tbody>

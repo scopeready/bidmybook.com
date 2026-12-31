@@ -14,7 +14,16 @@ const SRC = {
   cfr2274: ['42 CFR 422.2274, agent, broker and other third-party requirements (eCFR)', 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-V/section-422.2274'],
   cfr2264: ['42 CFR 422.2264, beneficiary contact (eCFR)', 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-V/section-422.2264'],
   hipaa: ['45 CFR 164.502, uses and disclosures of protected health information (eCFR)', 'https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.502'],
+  cms2027: ['CMS memo, "Contract Year 2027 Agent and Broker Compensation Rates" (June 1, 2026; copy hosted by NAIFA)', 'https://advocacy.naifa.org/hubfs/CMS%20memo.6.5.pdf'],
   ritter: ['Ritter Insurance Marketing, 2027 maximum broker commissions for Medicare Advantage and Part D', 'https://medicareful.ritterim.com/blog/2027-maximum-broker-commissions-for-medicare-advantage-and-medicare-part-d'],
+  fr2028: ['CMS, Contract Year 2028 proposed rule, CMS-4214-P2, 91 FR 76314 (November 25, 2026)', 'https://www.govinfo.gov/content/pkg/FR-2026-11-25/html/2026-23960.htm'],
+  fr2027: ['CMS, Contract Year 2027 final rule, 91 FR 17384 (April 6, 2026)', 'https://www.govinfo.gov/content/pkg/FR-2026-04-06/html/2026-06600.htm'],
+  aetna2027: ['Medical Daily, "Aetna Will Not Pay Brokers on 123 Medicare Advantage Plans in 33 States for Next Year" (August 19, 2026)', 'https://www.medicaldaily.com/aetna-medicare-advantage-broker-commission-freeze-2027-477523'],
+  milly: ['Milly Books, fees for sellers and buyers (read December 2026)', 'https://www.millybooks.com/about'],
+  mbe: ['Medicare Book Exchange, pricing (read December 2026)', 'https://www.medicarebookexchange.com/pricing'],
+  ijads: ['Insurance Journal, Agencies for Sale classifieds (read December 2026)', 'https://www.insurancejournal.com/agencies-for-sale/'],
+  bbsFees: ['BizBuySell, "Business Broker Fees"', 'https://www.bizbuysell.com/learning-center/article/business-broker-fees/'],
+  nhBuy: ['New Horizons Marketing, "Sell Your Book of Business"', 'https://www.newhorizonsmktg.com/sell-your-book-of-business'],
   ib2028: ['Insurance Business, "CMS moves to drop Medicare Advantage broker pay caps for 2028" (November 2026)', 'https://www.insurancebusinessmag.com/us/news/benefits/cms-moves-to-drop-medicare-advantage-broker-pay-caps-for-2028-599238.aspx'],
 }
 
@@ -26,10 +35,10 @@ export const GUIDES = [
     slug: 'medicare-book-of-business-valuation',
     title: 'What Is a Medicare Book of Business Worth?',
     short: 'Valuation multiples',
-    description: 'Medicare books of business usually sell for 1.5 to 2.5 times annual renewal commissions. See the published ranges by product line, what moves the multiple, and a worked example.',
-    updated: '2026-12-24',
+    description: 'Medicare books of business are usually priced at 1.5 to 2.5 times annual renewals. See published ranges by product line and what moves the multiple.',
+    updated: '2026-12-31',
     answer: 'Most Medicare books of business sell for between 1.5 and 2.5 times annual renewal commissions. A book that earns $100,000 a year in renewals would typically be priced between $150,000 and $250,000. All-cash offers tend to land at the low end of that range, and offers paid over several years or tied to retention at the high end.',
-    sources: ['newHorizons', 'spark', 'calbroker', 'gordon', 'tma', 'ij', 'cfr2274', 'ritter', 'ib2028'],
+    sources: ['newHorizons', 'spark', 'calbroker', 'gordon', 'tma', 'ij', 'cfr2274', 'cms2027', 'ritter', 'fr2028', 'ib2028', 'aetna2027'],
     faqs: [
       { q: 'What multiple do Medicare books of business sell for?', a: 'Published estimates from FMOs and advisors mostly fall between 1.5 and 2.5 times annual renewal commissions. Older sources quote 1 to 1.5 times, and deals paid over five years have been reported at 2.5 times or more.' },
       { q: 'Is the multiple applied to revenue or to renewals?', a: 'For Medicare and life books it is normally applied to annual renewal commissions, because first-year commissions and bonuses do not repeat. P&C agencies are usually quoted as a multiple of total annual commission revenue. Always confirm which figure a buyer is using.' },
@@ -39,7 +48,7 @@ export const GUIDES = [
       <>
         <h2>Published multiples by product line</h2>
         <p>Private sale prices are almost never disclosed, so nobody has a complete record of what books sell for. What exists are ranges published by FMOs, advisors and trade magazines.</p>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Table, scroll sideways to see all columns">
           <table className="val-table">
             <thead><tr><th>Product line</th><th>Typical multiple</th><th>Applied to</th><th>Source</th></tr></thead>
             <tbody>
@@ -73,12 +82,33 @@ export const GUIDES = [
           <li><strong>Seller transition.</strong> A seller who stays 60 to 90 days to introduce the buyer improves retention, and buyers pay for that.</li>
         </ul>
 
+        <h2>Headline price and cash are different numbers</h2>
+        <p>Every figure above is a published estimate or an asking price. There is no public record of closed sales, so nobody can say what books "sell for" with certainty. Two things follow.</p>
+        <ul>
+          <li><strong>The top of the range is usually paid over time.</strong> Offers of 2.5 times are typically paid out of the book's renewals over three to five years, and they shrink if clients leave. Cash at closing in the same sources runs closer to 1 to 2 times.</li>
+          <li><strong>Supplement-only and dual-eligible books often price lower.</strong> Fewer figures are published for them, and <A href={SRC.spark[1]}>Spark Advisors</A> values dual-eligible books at 1.5 to 2 times.</li>
+        </ul>
+        <p>When you compare offers, compare what you will actually receive and when.</p>
+
         <h2>Why renewals are the right base</h2>
-        <p>Buyers pay for income that repeats. For Medicare Advantage, CMS sets a maximum for agent compensation each year and renewal compensation is capped at half the initial amount. For 2027 the national maximum is $725 for an initial enrollment and $363 for a renewal, according to <A href={SRC.ritter[1]}>Ritter's summary of the CMS figures</A>. A book's renewal stream is therefore fairly predictable from its enrollment count and retention.</p>
+        <p>Buyers pay for income that repeats. For Medicare Advantage, CMS sets a maximum for agent compensation each year and renewal compensation is capped at half the initial amount. For 2027 the national maximum is $725 for an initial enrollment and $363 for a renewal, up from $694 and $347 in 2026, according to <A href={SRC.cms2027[1]}>the CMS rate memo</A> (<A href={SRC.ritter[1]}>Ritter's summary</A>). A book's renewal stream is therefore fairly predictable from its enrollment count and retention.</p>
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Table, scroll sideways to see all columns"><table className="val-table">
+          <thead><tr><th>2027 CMS maximums</th><th>Initial year</th><th>Renewal year</th></tr></thead>
+          <tbody>
+            <tr><td>Medicare Advantage, most states</td><td>$725</td><td>$363</td></tr>
+            <tr><td>Connecticut, Pennsylvania, District of Columbia</td><td>$816</td><td>$408</td></tr>
+            <tr><td>California, New Jersey</td><td>$902</td><td>$451</td></tr>
+            <tr><td>Puerto Rico, U.S. Virgin Islands</td><td>$495</td><td>$248</td></tr>
+            <tr><td>Stand-alone Part D (PDP)</td><td>$130</td><td>$65</td></tr>
+          </tbody>
+        </table></div>
+        <p>These are ceilings, not what every plan pays. Carriers can pay less, and some now pay nothing on new enrollments in certain plans (see below).</p>
         <p>Carriers pay renewals only to an agent who is licensed, appointed and has completed the annual training and testing (<A href={SRC.cfr2274[1]}>42 CFR 422.2274</A>). A buyer who lets certifications lapse loses the income they bought.</p>
 
         <h2>The regulatory risk to price in</h2>
-        <p>Medicare Advantage compensation rules are not settled. CMS's 2024 changes to agent compensation were challenged in federal court and put on hold. In November 2026 CMS proposed dropping the compensation caps altogether for the 2028 plan year, with public comments due in January 2027, <A href={SRC.ib2028[1]}>according to Insurance Business</A>. If that becomes final, carriers would set renewal pay by contract, and it could move in either direction.</p>
+        <p>Medicare Advantage compensation rules are not settled, and two things are moving at once.</p>
+        <p><strong>The caps may go.</strong> CMS's 2024 changes to agent compensation were vacated by a federal court in Texas on August 18, 2025, and the government did not appeal, so the older rules apply for 2027. Then on November 25, 2026 CMS <A href={SRC.fr2028[1]}>proposed</A> that, from the 2028 plan year, it would stop setting maximum initial and renewal compensation. Carriers would set their own rates, and CMS would deny only amounts well above what other plans report. Comments are due January 19, 2027 and the proposal is not final (<A href={SRC.ib2028[1]}>Insurance Business coverage</A>). If it is adopted, renewal pay would be set by carrier contract and could move in either direction.</p>
+        <p><strong>Some plans have stopped paying on new enrollments.</strong> Aetna will pay no commission on new enrollments in 123 Medicare Advantage plans across 33 states for the 2027 plan year, <A href={SRC.aetna2027[1]}>according to Medical Daily</A>, and CMS notes in the proposed rule that more plans are choosing to pay $0. A book concentrated in plans like these has fewer ways to grow, and a buyer will ask whether renewals on existing members continue. Get each carrier's answer in writing.</p>
         <p>Until a final rule is published, neither side can be sure what renewals will look like after 2027. That uncertainty is one reason buyers favor earn-outs, and a reason for sellers to weigh a slightly lower cash price against a higher price that depends on future rules.</p>
 
         <h2>How to get your own number</h2>
@@ -98,7 +128,7 @@ export const GUIDES = [
     slug: 'how-to-sell-a-medicare-book-of-business',
     title: 'How to Sell a Medicare Book of Business',
     short: 'Seller\'s guide',
-    description: 'A step-by-step guide to selling a Medicare book of business: what to prepare, how to find buyers, what the purchase agreement should cover and how carrier transfers work.',
+    description: 'A step-by-step guide to selling a Medicare book of business: what to prepare, how to find buyers, what the purchase agreement covers and how transfers work.',
     updated: '2026-12-24',
     answer: 'To sell a Medicare book of business you confirm with each carrier that the block can be transferred, document your renewal income and retention, find licensed buyers, sign an NDA before sharing statements, agree a price and payment structure in an asset purchase agreement, and then file agent-of-record changes with each carrier. Most sellers stay involved for 60 to 90 days to hand over client relationships.',
     sources: ['spark', 'newHorizons', 'cfr2274', 'hipaa'],
@@ -129,7 +159,7 @@ export const GUIDES = [
         <p>Keep all of it free of client names. Aggregate numbers are enough for a buyer to make an offer.</p>
 
         <h2>3. Put a realistic price on it</h2>
-        <p>Medicare books generally sell for 1.5 to 2.5 times annual renewal commissions. Use the <Link to="/valuation">calculator</Link> for a starting range and read <Link to="/guides/medicare-book-of-business-valuation">how books are valued</Link>. Decide early whether you want cash at closing or the highest total price, because you rarely get both.</p>
+        <p>Medicare books are generally priced at 1.5 to 2.5 times annual renewal commissions, and all-cash offers come in lower. Use the <Link to="/valuation">calculator</Link> for a starting range and read <Link to="/guides/medicare-book-of-business-valuation">how books are valued</Link>. Decide early whether you want cash at closing or the highest total price, because you rarely get both.</p>
 
         <h2>4. Find buyers without announcing your exit</h2>
         <p>You have five routes: an offer from your FMO, a direct sale to an agent you know, a broker, a marketplace listing, or a handover to a successor inside your own agency. They differ in price, effort and confidentiality. <Link to="/guides/ways-to-sell-your-book">Compare the options</Link>. Whichever you choose, try to hear from more than one buyer.</p>
@@ -165,8 +195,9 @@ export const GUIDES = [
   {
     slug: 'how-to-buy-a-book-of-business',
     title: 'How to Buy an Insurance Book of Business: Due Diligence Checklist',
+    seoTitle: 'How to Buy a Book of Business: Due Diligence Checklist',
     short: 'Buyer\'s guide',
-    description: 'What to verify before buying a Medicare or insurance book of business: commission statements, retention, carrier transferability, chargebacks, and the terms that protect a buyer.',
+    description: 'What to verify before buying a Medicare or insurance book of business: commission statements, retention, carrier transfers, chargebacks and buyer protections.',
     updated: '2026-12-24',
     answer: 'Before buying a book of business, verify the renewal income against carrier-issued statements, check retention year by year, confirm in writing that each carrier will transfer the block to you, and tie part of the price to the clients who actually stay. The most common ways buyers lose money are paying for income that includes first-year commissions and buying blocks a carrier will not transfer.',
     sources: ['spark', 'cfr2274', 'newHorizons'],
@@ -241,7 +272,7 @@ export const GUIDES = [
     slug: 'lump-sum-vs-earn-out',
     title: 'Lump Sum vs Earn-Out: How Book of Business Sales Are Paid',
     short: 'Deal structures',
-    description: 'The three ways a book of business sale is paid: lump sum, installments and earn-out. How each affects the price, the risk and the tax treatment, with a side-by-side comparison.',
+    description: 'The three ways a book of business sale is paid: lump sum, installments and earn-out. How each affects price, risk and tax, with a side-by-side comparison.',
     updated: '2026-12-24',
     answer: 'A book of business is paid for in one of three ways: a lump sum at closing, fixed installments over two to five years, or an earn-out where part of the price depends on how many clients stay. Lump sums pay the lowest multiple because the buyer takes all the retention risk. Earn-outs pay the highest because the seller shares it.',
     sources: ['newHorizons', 'calbroker', 'spark'],
@@ -252,7 +283,7 @@ export const GUIDES = [
     body: () => (
       <>
         <h2>The three structures side by side</h2>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Table, scroll sideways to see all columns">
           <table className="val-table">
             <thead><tr><th></th><th>Lump sum</th><th>Installments</th><th>Earn-out</th></tr></thead>
             <tbody>
@@ -301,10 +332,10 @@ export const GUIDES = [
     slug: 'cms-hipaa-rules-book-of-business-sale',
     title: 'CMS and HIPAA Rules When Selling a Medicare Book of Business',
     short: 'Compliance',
-    description: 'Which CMS and HIPAA rules affect the sale of a Medicare book of business: renewal eligibility, beneficiary data sharing, client contact rules and how to keep due diligence compliant.',
-    updated: '2026-12-24',
+    description: 'The CMS and HIPAA rules that affect selling a Medicare book of business: who can be paid renewals, sharing client data, client contact and safe diligence.',
+    updated: '2026-12-31',
     answer: 'No CMS rule prohibits selling a Medicare book of business, and CMS does not approve the sale. But three sets of rules shape how it is done: carriers pay Medicare Advantage renewals only to licensed, appointed and certified agents; CMS restricts sharing beneficiaries\' personal data between marketing organizations without written consent; and HIPAA obligations in carrier contracts limit how client health information is disclosed. Keep due diligence de-identified and have counsel review the handover.',
-    sources: ['cfr2274', 'cfr2264', 'hipaa', 'spark'],
+    sources: ['cfr2274', 'cfr2264', 'cms2027', 'fr2027', 'fr2028', 'hipaa', 'spark'],
     faqs: [
       { q: 'Does CMS regulate the sale of a Medicare book of business?', a: 'CMS does not approve or prohibit book sales. Its rules still matter: renewals are payable only to licensed, appointed and certified agents, beneficiary data sharing between marketing organizations is restricted, and contact with beneficiaries must follow the marketing rules.' },
       { q: 'Can I share my client list with a potential buyer?', a: 'Not during early due diligence. Share aggregate, de-identified figures and carrier reports with names removed. Client-level information should move only once a purchase agreement is signed and the transfer is permitted under your carrier contracts and applicable privacy rules. Ask an attorney how those rules apply to your book.' },
@@ -319,16 +350,19 @@ export const GUIDES = [
         <p>CMS rules still reach the sale in three places.</p>
 
         <h2>1. Who can be paid renewals</h2>
-        <p>Under <A href={SRC.cfr2274[1]}>42 CFR 422.2274</A>, Medicare Advantage plans may pay compensation only to agents and brokers who are licensed and appointed as state law requires and who complete training and testing each year. Renewal compensation is capped at 50% of the fair market value amount CMS sets annually.</p>
+        <p>Under <A href={SRC.cfr2274[1]}>42 CFR 422.2274</A>, Medicare Advantage plans may pay compensation only to agents and brokers who are licensed and appointed as state law requires and who complete training and testing each year. Renewal compensation is capped at 50% of the fair market value amount CMS sets annually: for 2027, up to $363 a member in most states (<A href={SRC.cms2027[1]}>CMS rate memo</A>). CMS has <A href={SRC.fr2028[1]}>proposed</A> removing its maximums from the 2028 plan year. That proposal is not final.</p>
         <p><strong>What it means for a sale:</strong> the buyer must be licensed in each client's state, appointed with each carrier and certified for the plan year, or the renewals stop. A seller who expects ongoing payments from a shared-renewal arrangement should confirm how the carrier will pay them once the seller is no longer certified.</p>
 
         <h2>2. Sharing beneficiary data</h2>
         <p>Agents and agencies are third-party marketing organizations (TPMOs) under CMS rules. The same regulation, at 422.2274(g)(4), restricts a TPMO from sharing a beneficiary's personal data with another TPMO without the beneficiary's prior express written consent.</p>
-        <p><strong>What it means for a sale:</strong> CMS has not spelled out how this applies to handing over a client list in a book sale, and other parts of the same rule have been through litigation. The cautious approach is to keep everything de-identified until closing and to ask counsel and the carriers how client records should be transferred.</p>
+        <p><strong>What it means for a sale:</strong> CMS has not spelled out how this applies to handing over a client list in a book sale. A federal court vacated the compensation parts of the 2024 rule in August 2025, but this consent requirement was not among them and is still in force. The cautious approach is to keep everything de-identified until closing and to ask counsel and the carriers how client records should be transferred.</p>
 
         <h2>3. Contacting clients after the sale</h2>
-        <p><A href={SRC.cfr2264[1]}>42 CFR 422.2264</A> governs contact with beneficiaries. Unsolicited calls and texts are not allowed, and a Scope of Appointment is needed before discussing plan options. An agent of record may contact their own clients about their existing plan.</p>
+        <p><A href={SRC.cfr2264[1]}>42 CFR 422.2264</A> governs contact with beneficiaries. Unsolicited calls and texts are not allowed, and a Scope of Appointment is needed before discussing plan options. For 2027 marketing, CMS <A href={SRC.fr2027[1]}>removed the 48-hour wait</A> between the Scope of Appointment and the appointment, but the form itself is still required. An agent of record may contact their own clients about their existing plan.</p>
         <p><strong>What it means for a sale:</strong> plan the introduction so that the buyer's first contact is as the new servicing agent on the client's current plan, ideally introduced by the seller. Don't use the handover as a sales campaign.</p>
+
+        <h2>Records that come with the book</h2>
+        <p>Agents must record marketing and sales calls with beneficiaries and keep them. From the 2027 contract year the retention period is six years, down from ten, and enrollment records are still kept for ten (<A href={SRC.fr2027[1]}>CY2027 final rule</A>). Decide in the purchase agreement who holds those records after closing and how the other side can get them if a carrier or CMS asks.</p>
 
         <h2>HIPAA</h2>
         <p>Health plans are covered entities under HIPAA. Agents usually handle member information as business associates of the carriers, under the privacy terms in their carrier contracts.</p>
@@ -358,25 +392,25 @@ export const GUIDES = [
     slug: 'ways-to-sell-your-book',
     title: 'Five Ways to Sell an Insurance Book of Business, Compared',
     short: 'Exit options',
-    description: 'FMO buyout, direct sale to another agent, business broker, online marketplace or internal succession: how each way of selling an insurance book of business compares on price, cost, speed and confidentiality.',
-    updated: '2026-12-24',
+    description: 'FMO buyout, direct sale, business broker, online marketplace or internal succession: how each way of selling a book compares on price, cost, speed and privacy.',
+    updated: '2026-12-31',
     answer: 'An agent can sell a book of business five ways: accept a buyout from an FMO or upline, sell directly to another agent, hire a business broker, list on a marketplace, or hand over to a successor inside the agency. FMO buyouts are fastest. Brokers do the most work and charge a percentage. Marketplaces cost the least and leave the negotiation to you.',
-    sources: [],
+    sources: ['bbsFees', 'milly', 'mbe', 'ijads', 'nhBuy'],
     faqs: [
       { q: 'What is the best way to sell an insurance book of business?', a: 'It depends on what you value. For speed and simplicity, an FMO or upline buyout. For hands-on help, a broker. For the widest reach at the lowest cost, a marketplace listing. Getting offers from more than one route is the surest way to know you were paid fairly.' },
-      { q: 'How much do brokers charge to sell a book of business?', a: 'Business brokers typically charge a success fee of around 10% of the sale price, sometimes with a minimum fee or an upfront retainer. Some insurance-specific marketplaces charge a smaller percentage at closing, and some charge a flat listing fee.' },
+      { q: 'How much do brokers charge to sell a book of business?', a: 'Business brokers typically charge a success fee of 8% to 12% of the sale price on small sales, often with a minimum fee or an upfront retainer. Online marketplaces for insurance books charge less: published fees in December 2026 ranged from a flat listing fee to 3% or 5% of the sale price at closing. Selling to your own FMO usually carries no fee.' },
     ],
     body: () => (
       <>
         <h2>The options at a glance</h2>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Table, scroll sideways to see all columns">
           <table className="val-table">
             <thead><tr><th>Route</th><th>Cost to seller</th><th>Speed</th><th>Buyers reached</th><th>Work for you</th></tr></thead>
             <tbody>
               <tr><td>FMO or upline buyout</td><td>None</td><td>Fast</td><td>One</td><td>Low</td></tr>
               <tr><td>Direct sale to an agent you know</td><td>Attorney fees</td><td>Varies</td><td>One or two</td><td>Medium</td></tr>
-              <tr><td>Business broker</td><td>About 10% of the price</td><td>Months</td><td>The broker's network</td><td>Low</td></tr>
-              <tr><td>Marketplace listing</td><td>Flat fee, or a small percentage</td><td>Varies</td><td>Anyone searching</td><td>Medium</td></tr>
+              <tr><td>Business broker</td><td>8% to 12% of the price</td><td>Months</td><td>The broker's network</td><td>Low</td></tr>
+              <tr><td>Marketplace listing</td><td>Flat fee, or 3% to 5% at closing</td><td>Varies</td><td>Anyone searching</td><td>Medium</td></tr>
               <tr><td>Internal succession</td><td>Attorney fees</td><td>Years</td><td>One</td><td>High</td></tr>
             </tbody>
           </table>
@@ -392,10 +426,10 @@ export const GUIDES = [
 
         <h2>Business broker</h2>
         <p>A broker values the book, prepares the marketing package, approaches buyers, and manages negotiation and closing. Some specialize in insurance agencies.</p>
-        <p><strong>Good for:</strong> larger books and sellers who want someone else to run the process.<br /><strong>Watch for:</strong> the fee, minimum fees on small books, and exclusivity periods that tie you to one broker.</p>
+        <p><strong>Good for:</strong> larger books and sellers who want someone else to run the process.<br /><strong>Watch for:</strong> the fee, which <A href={SRC.bbsFees[1]}>commonly runs 8% to 12%</A> on small sales, minimum fees on small books, and exclusivity periods that tie you to one broker.</p>
 
         <h2>Marketplace listing</h2>
-        <p>You post an anonymous description of the book and buyers come to you. Marketplaces vary: general business-for-sale sites list everything from restaurants to agencies, insurance classifieds list agencies and books, and specialist marketplaces focus on books of business. Fees range from flat listing charges to a percentage at closing or a paid membership for buyers.</p>
+        <p>You post an anonymous description of the book and buyers come to you. Marketplaces vary: general business-for-sale sites list everything from restaurants to agencies, insurance classifieds list agencies and books, and specialist marketplaces focus on books of business. Fees differ a lot. In December 2026 a trade-magazine classified was free with a <A href={SRC.ijads[1]}>$1,000 finder's fee</A> if the book sold, one agency marketplace charged sellers <A href={SRC.milly[1]}>3% at closing</A>, a Medicare marketplace charged <A href={SRC.mbe[1]}>5% at closing</A>, and BidMyBook charges a flat listing fee. Some also charge buyers a monthly membership.</p>
         <p><strong>Good for:</strong> reaching buyers outside your own circle, at low cost, without revealing who you are.<br /><strong>Watch for:</strong> you run the negotiation and closing yourself, with your attorney. Check how the site screens buyers and what a listing reveals.</p>
         <p>BidMyBook is a marketplace of this kind. Listings are anonymous, buyers' licenses are checked, both sides sign an NDA before documents are shared, and the fee is flat. <Link to="/pricing">See pricing</Link>.</p>
 
@@ -415,7 +449,7 @@ export const GUIDES = [
     slug: 'carrier-transfer-checklist',
     title: 'Carrier Transfer Checklist and Client Transition Letter',
     short: 'Transfers and handover',
-    description: 'A checklist for moving a book of business to its buyer: what to ask each carrier about agent-of-record changes, what buyer and seller each do, and a client introduction letter you can adapt.',
+    description: 'A checklist for moving a book of business to its buyer: what to ask each carrier, what buyer and seller each do, and a client introduction letter to adapt.',
     updated: '2026-12-24',
     answer: 'A book of business moves to its buyer one carrier at a time, through each carrier\'s agent-of-record or block transfer process. Carrier policies differ: some accept a form signed by both agents, some require the buyer to be in the same upline, some need each member\'s signature, and some do not allow transfers. Get each carrier\'s policy in writing before agreeing a price, and allow 30 to 90 days.',
     sources: ['spark', 'cfr2274', 'cfr2264'],
@@ -486,7 +520,7 @@ export const GUIDES = [
     slug: 'glossary',
     title: 'Book of Business Glossary: Terms Used in Insurance Book Sales',
     short: 'Glossary',
-    description: 'Plain-English definitions of the terms used when buying or selling an insurance book of business: agent of record, renewals, vesting, earn-out, chargeback, APA, FMO and more.',
+    description: 'Plain-English definitions of the terms used when buying or selling an insurance book of business: agent of record, vesting, earn-out, chargeback and more.',
     updated: '2026-12-24',
     answer: 'A book of business is the set of in-force policies and client relationships an insurance agent services, together with the right to the renewal commissions those policies pay. These are the terms you will meet when one is bought or sold.',
     sources: ['cfr2274'],

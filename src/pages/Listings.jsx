@@ -74,7 +74,7 @@ export default function Listings() {
     <>
       <Seo
         title="Insurance Books of Business for Sale | BidMyBook"
-        description="Browse Medicare Advantage, Medicare Supplement, life and P&C books of business for sale. Every listing shows renewal income, retention, client count and asking multiple. Sellers stay anonymous until they approve a buyer."
+        description="Browse Medicare Advantage, Medicare Supplement, life and P&C books of business for sale. Each listing shows renewal income, retention and the asking multiple."
         jsonLd={[
           breadcrumbLd([['Home', '/'], ['Listings', '/listings']]),
           ...(itemList.length ? [{ '@type': 'ItemList', name: 'Books of business for sale', itemListElement: itemList }] : []),

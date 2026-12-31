@@ -89,6 +89,7 @@ const routes = [
   { path: '/mutual-nda', priority: '0.5' },
   { path: '/terms', priority: '0.2' },
   { path: '/privacy', priority: '0.2' },
+  { path: '/accessibility', priority: '0.2' },
   ...listings.map((l) => ({ path: `/listings/${l.id}`, priority: '0.7', lastmod: l.listedAt ? l.listedAt.slice(0, 10) : today })),
   { path: '/account' },
   { path: '/dashboard' },

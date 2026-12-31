@@ -5,7 +5,7 @@ import { breadcrumbLd } from '../lib/head'
 import { CONTACT_EMAIL, PRICES, FOUNDING } from '../lib/site'
 import { NDA_VERSION, NDA_DATE, NDA_NOTICE, NDA_INTRO, NDA_SECTIONS, NDA_SIGNATURE_FIELDS } from '../content/nda'
 
-const UPDATED = 'December 29, 2026'
+const UPDATED = 'December 31, 2026'
 
 function LegalPage({ title, tag, intro, children }) {
   return (
@@ -70,8 +70,9 @@ export function Terms() {
         <p>The site, the listings and the forms we publish are provided as is, without warranties of any kind. To the fullest extent the law permits, BidMyBook is not liable for indirect, incidental or consequential losses, lost profits, or losses caused by another user, and our total liability for any claim arising from your use of the site is limited to the fees you paid to BidMyBook in the twelve months before the claim.</p>
         <p>Nothing in these terms excludes or limits liability for our own fraud, willful misconduct or gross negligence, or any liability that cannot lawfully be excluded or limited.</p>
 
-        <h2>12. Changes and contact</h2>
-        <p>We may update these terms and will change the date above when we do. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <Link to="/about#contact">contact form</Link>.</p>
+        <h2>12. How you agree, changes and contact</h2>
+        <p>You agree to these terms when you tick the agreement box on a listing, buyer registration, introduction request or account form. We keep the date of the terms you agreed to with your submission. BidMyBook is for licensed insurance professionals acting in the course of business, not for personal or household use.</p>
+        <p>We may update these terms and will change the date above when we do. If a change is material, we will also post a notice on the site and email registered users before it takes effect. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <Link to="/about#contact">contact form</Link>.</p>
       </LegalPage>
     </>
   )
@@ -94,17 +95,39 @@ export function Privacy() {
         <p>BidMyBook does not ask for, store or process the personal information of insurance clients or policyholders. Client data exchanged during due diligence passes directly between seller and buyer. We are not a custodian of it.</p>
         <p>The commission statement reader opens your files inside your own browser. The files, client names and policy numbers are not sent to us or saved by the site. If you choose to use the results in a listing, only totals are filled in: client count, renewal income, retention, states, carriers and product mix.</p>
 
+        <h2>Health information and HIPAA</h2>
+        <p>BidMyBook is not a HIPAA covered entity and is not a business associate of any carrier, agent or user. We do not receive protected health information and do not sign business associate agreements. Do not send us client names, Medicare numbers, policy numbers or health details.</p>
+
         <h2>How we use your information</h2>
-        <p>To review and publish listings, check licenses against state records, introduce buyers and sellers who have both agreed to be introduced, send the notices you asked for, collect fees and answer your questions. We do not sell personal information.</p>
+        <p>To review and publish listings, look up license numbers in licensing records, introduce buyers and sellers who have both agreed to be introduced, send the notices you asked for, collect fees and answer your questions.</p>
+        <p>We do not sell personal information, and we do not share it for advertising. To make any request about your information, including a do-not-sell request, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
         <h2>Who sees it</h2>
-        <p>A seller's identity is shared with a buyer only after the seller approves that buyer. A buyer's name, license details and note are shared with the seller of the listing they ask about. We use service providers for hosting, database storage, email and payments, and they process data only on our instructions. We may disclose information if the law requires it.</p>
+        <p>A seller's identity is shared with a buyer only after the seller approves that buyer. A buyer's name, license details and note are shared with the seller of the listing they ask about. We may disclose information if the law requires it.</p>
+        <p>We use these service providers, which process data only to provide their service to us:</p>
+        <ul>
+          <li>Vercel: website hosting and visit counts that use no cookies</li>
+          <li>Supabase: the database that stores submissions and accounts</li>
+          <li>GoHighLevel: our contact records for sellers and buyers</li>
+          <li>Zapier: an alert to us when a form is submitted</li>
+          <li>Microsoft 365: email</li>
+          <li>Stripe: card payments, once fees are charged</li>
+        </ul>
+
+        <h2>Tracking</h2>
+        <p>The site sets no advertising or tracking cookies, and no third party collects information through it about what you do on other websites over time. Because we do not track you across sites, the site behaves the same whether or not your browser sends a Do Not Track signal.</p>
+
+        <h2>Security</h2>
+        <p>Submissions are sent over an encrypted connection and can be read only by the people who run BidMyBook. No system is perfectly secure, so share only what a listing or request needs.</p>
+
+        <h2>Who the site is for</h2>
+        <p>BidMyBook is for licensed insurance professionals. It is not directed to children, and we do not knowingly collect information from anyone under 18.</p>
 
         <h2>Keeping and deleting it</h2>
         <p>We keep submissions for as long as they are needed for the purpose you gave them and for our records. To see, correct or delete your information, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
         <h2>Changes</h2>
-        <p>We will update the date above when this policy changes.</p>
+        <p>This policy is effective {UPDATED}. We will update that date when the policy changes. If a change is material, we will also post a notice on the site and email registered users before it takes effect.</p>
       </LegalPage>
     </>
   )
@@ -115,7 +138,7 @@ export function MutualNda() {
     <>
       <Seo
         title="Mutual NDA Form for Selling an Insurance Book | BidMyBook"
-        description="The standard mutual non-disclosure agreement BidMyBook offers sellers and buyers of insurance books of business. Read it, have your attorney review it, then sign with the other party."
+        description="The standard mutual non-disclosure agreement for sellers and buyers of insurance books of business. Read it, have your attorney review it, then sign."
         jsonLd={[breadcrumbLd([['Home', '/'], ['Mutual NDA', '/mutual-nda']])]}
       />
       <PageHero tag="Standard form" title="Mutual non-disclosure agreement">
@@ -174,6 +197,34 @@ export function MutualNda() {
   )
 }
 
+export function Accessibility() {
+  return (
+    <>
+      <Seo
+        title="Accessibility | BidMyBook"
+        description="How BidMyBook is built and tested for accessibility, what we know still needs work, and how to tell us about a problem."
+        jsonLd={[breadcrumbLd([['Home', '/'], ['Accessibility', '/accessibility']])]}
+      />
+      <LegalPage tag="Accessibility" title="Accessibility" intro="We want every agent to be able to use this site.">
+        <h2>What we aim for</h2>
+        <p>We build BidMyBook to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. That means text you can read against its background, forms that work with a keyboard and a screen reader, pages that reflow on a phone and at 200% zoom, and animation that stops when your device asks for reduced motion.</p>
+
+        <h2>How we test</h2>
+        <p>Each release is checked with automated accessibility tools (Lighthouse and axe) on the main pages, at desktop and phone widths. Automated tools do not catch everything, so some problems may remain.</p>
+
+        <h2>Known limits</h2>
+        <ul>
+          <li>The mutual NDA is offered as a Word file. If you need it in another format, ask and we will send one.</li>
+          <li>The commission statement reader reads Excel and CSV files, not PDFs.</li>
+        </ul>
+
+        <h2>Tell us about a problem</h2>
+        <p>If something on the site is hard to use, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and say which page and what happened. We reply within three business days, and we can take a listing, a buyer registration or a request by email or phone if the form does not work for you.</p>
+      </LegalPage>
+    </>
+  )
+}
+
 export function Affiliates() {
   return (
     <>
@@ -185,6 +236,7 @@ export function Affiliates() {
       <LegalPage tag="Partners" title="Affiliate program" intro="For people who work with agents nearing retirement or agencies that are acquiring.">
         <h2>How it works</h2>
         <p>You receive a referral link. When a seller buys a listing through it, you earn 20% of the listing fee. When a buyer subscribes through it, you earn $25 a month for as long as they stay subscribed. Payouts are monthly by PayPal or ACH.</p>
+        {FOUNDING.active && <p><strong>During the founding offer:</strong> Basic listings and buyer introductions are free, so there is no fee to share on those yet. A Pro listing pays 20% of its ${FOUNDING.pro} fee. The full rates above apply once the offer ends.</p>}
 
         <h2>Who it suits</h2>
         <p>Insurance consultants, FMO and agency staff, Medicare marketing organizations, industry podcasters and newsletter writers, state association members, and anyone with relationships among independent agents.</p>

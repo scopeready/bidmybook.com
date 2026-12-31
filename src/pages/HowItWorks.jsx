@@ -6,7 +6,7 @@ import { PRICES, NOW, FOUNDING } from '../lib/site'
 
 const FAQS = [
   { q: 'Can a buyer contact my clients after seeing my listing?', a: 'No. A listing carries no name, agency, phone number, website or client detail. What you share after an introduction is up to you: totals and reports with client names and identifiers removed. An NDA does not make it lawful to hand over client details, so client names stay back until the purchase agreement is signed and the carrier approves the transfer.' },
-  { q: 'How do I know a buyer is serious?', a: 'Every buyer gives us a license number, and we check it against state records before the request reaches you. You see who the buyer is, where they are licensed and what they wrote about their plans, and you approve or decline each one. Asking a buyer for proof of funds or a lender pre-approval before sharing statements is normal.' },
+  { q: 'How do I know a buyer is serious?', a: 'Every buyer gives us a license number, and we check it in state and national licensing records before the request reaches you. You see who the buyer is, where they are licensed and what they wrote about their plans, and you approve or decline each one. Asking a buyer for proof of funds or a lender pre-approval before sharing statements is normal. Our check is a lookup of the license number in a licensing database on that day. It shows that the license exists and is active. It is not an identity check, a background check or proof that the buyer can pay.' },
   { q: 'Can I sell part of my book?', a: 'Yes. You can list a single product line, state or carrier block. Whether a partial transfer is possible depends on each carrier, because some only move an agent\'s whole block. Confirm with your carriers before you set a price.' },
   { q: 'What happens to my clients during the transition?', a: 'The buyer becomes the agent of record through each carrier\'s transfer process. Most sellers stay involved for 60 to 90 days: they introduce the buyer by letter and phone, and stay available for questions. Retention after the sale is usually tied to the price through an earn-out or holdback, so a careful handoff is in both sides\' interest.' },
   { q: 'Do Medicare rules apply to selling a book of business?', a: 'Some do. The sale itself is a private business transaction, but Medicare Advantage renewals are only paid to an agent who is licensed, appointed and has completed the annual training and testing. CMS also restricts how beneficiary information is shared between marketing organizations, and HIPAA obligations in your carrier contracts still apply. Read our compliance guide and have counsel review your deal.' },
@@ -20,7 +20,7 @@ const STEPS = [
     n: '01', title: 'Submit your listing',
     body: [
       ['Sellers', 'fill in the listing form: product mix, states, client count, annual renewal commissions, retention, carrier count and an asking price (or "offers invited"). It takes about ten minutes and asks for no client names.'],
-      ['We', 'review each listing by hand, check your license against state records and email you with any questions. You pay the listing fee only after it is approved. Then it goes live.'],
+      ['We', 'review each listing by hand, check your license in state and national licensing records and email you with any questions. You pay the listing fee only after it is approved. Then it goes live.'],
     ],
   },
   {
@@ -51,7 +51,7 @@ export default function HowItWorks() {
     <>
       <Seo
         title="How Selling or Buying a Book of Business Works | BidMyBook"
-        description="The four steps from anonymous listing to carrier transfer: listing review, buyer license checks, NDA, due diligence and closing. Plus answers to common questions."
+        description="The steps from anonymous listing to carrier transfer: listing review, buyer license lookups, NDA, due diligence and closing, with answers to common questions."
         jsonLd={[faqLd(FAQS), breadcrumbLd([['Home', '/'], ['How it works', '/how-it-works']])]}
       />
 
@@ -103,7 +103,7 @@ export default function HowItWorks() {
                 <li>Register your criteria so new listings reach you first</li>
                 <li>Browse listings and compare asking multiples</li>
                 <li>Request an introduction with your license number</li>
-                <li>We check your license and send the Buyer Access link</li>
+                <li>{NOW.buyer === 0 ? 'We check your license. There is no charge during the founding offer' : 'We check your license and send the Buyer Access link'}</li>
                 <li>The seller approves, and you both sign the NDA</li>
                 <li>Review statements, retention and carrier reports</li>
                 <li>Confirm each carrier will process the transfer to you</li>

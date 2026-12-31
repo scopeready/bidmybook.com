@@ -17,8 +17,8 @@ export default function Resources() {
   return (
     <>
       <Seo
-        title="Resources for Selling or Buying a Book of Business | BidMyBook"
-        description="Guides, checklists and a valuation calculator for insurance agents selling or buying a book of business: valuation multiples, deal structures, carrier transfers, CMS and HIPAA rules, and how to choose an attorney."
+        title="Checklists and Guides for Book of Business Sales | BidMyBook"
+        description="Guides, checklists and a valuation calculator for agents selling or buying a book of business, plus how to choose an attorney for the purchase agreement."
         jsonLd={[breadcrumbLd([['Home', '/'], ['Resources', '/resources']])]}
       />
       <PageHero art="guides" photo="guides" tag="Resources" title={<>Guides and checklists for <em>both sides.</em></>}>
@@ -111,6 +111,18 @@ export default function Resources() {
                 <span className="dl-btn">Open</span>
               </Link>
             </div>
+          </div>
+
+          <div className="res-section" id="money">
+            <h2>Paying safely: escrow and financing</h2>
+            <p>BidMyBook never holds money and takes no part in the payment. That leaves two things for the buyer and seller to arrange.</p>
+            <ul className="plain-list">
+              <li><strong>Where the money sits at closing.</strong> For a lump sum or a down payment, an attorney's trust account or a licensed escrow service holds the funds until the carrier transfers are confirmed. Put the release conditions in the purchase agreement.</li>
+              <li><strong>How installments are secured.</strong> Most Medicare sales are paid over time. A promissory note, a security interest in the commissions and a clear default clause matter more than escrow does.</li>
+              <li><strong>How the buyer pays.</strong> Some buyers use an SBA 7(a) loan or a lender with an insurance-agency program. <a href="https://www.liveoak.bank/business-loans/insurance-agency/" target="_blank" rel="noopener noreferrer">Live Oak Bank</a> and Oak Street Funding both lend for agency and book purchases. Ask any lender whether it will lend against Medicare renewals, because not all do.</li>
+              <li><strong>Proof before statements.</strong> A seller can reasonably ask for a lender pre-approval or proof of funds before sharing commission statements.</li>
+            </ul>
+            <p className="fine-print">We name lenders as examples only. BidMyBook has no relationship with them and receives nothing from them.</p>
           </div>
 
           <div className="res-section" id="attorneys">

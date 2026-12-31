@@ -21,7 +21,7 @@ export default function Buyers() {
     <>
       <Seo
         title="Buy a Medicare or Insurance Book of Business | BidMyBook"
-        description="Register your acquisition criteria and get emailed when a matching Medicare, life or P&C book of business is listed. Free alerts, license-checked introductions, NDA before disclosure."
+        description="Register what you want to buy and get an email when a matching Medicare, life or P&C book of business is listed. Free alerts, license-checked introductions."
         jsonLd={[faqLd(FAQS), breadcrumbLd([['Home', '/'], ['For buyers', '/buyers']])]}
       />
       <PageHero art="buyers" tag="For buyers" title={<>Buy a book of <em>renewals.</em></>}>

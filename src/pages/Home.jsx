@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Seo, Reveal, Faq, Icon, useListings, Price, FoundingNote } from '../components/ui'
+import { Seo, Reveal, Faq, Icon, useListings, Price, FoundingNote, FeeComparison } from '../components/ui'
 import ListingCard from '../components/ListingCard'
 import { HeroScene, Photo, hasPhoto } from '../components/art'
 import { getSaved, toggleSaved } from '../lib/store'
 import { isReal, isOpen } from '../lib/listings'
 import { faqLd } from '../lib/head'
-import { PRICES, NOW, FOUNDING, money } from '../lib/site'
+import { PRICES, NOW, FOUNDING, DEMAND, money } from '../lib/site'
 
 export const HOME_FAQS = [
   { q: 'What is BidMyBook?', a: 'BidMyBook is an online marketplace where licensed insurance agents sell their books of business to other licensed agents and agencies. It focuses on Medicare Advantage, Medicare Supplement, life, annuity and P&C books. Sellers post an anonymous listing for a flat fee, buyers request an introduction, and both sides sign an NDA before any confidential information is shared.' },
@@ -83,12 +83,12 @@ export default function Home() {
         <div className="side side-sell">
           <div className="side-rule" />
           <Photo name="seller" className="side-photo" />
-          <div className="section-tag" style={{ color: 'rgba(255,255,255,.45)' }}>For sellers</div>
+          <div className="section-tag" style={{ color: 'rgba(255,255,255,.66)' }}>For sellers</div>
           <h2>Turn your renewals<br />into a <em>sale price.</em></h2>
           <p>Put your renewals in front of licensed buyers who already understand Medicare, without telling the whole industry you're leaving.</p>
           <ul className="side-features">
             <li><span className="feat-check"><Icon name="check" size={16} /></span> Your name and agency stay hidden until you approve a buyer</li>
-            <li><span className="feat-check"><Icon name="check" size={16} /></span> Buyers in six states have asked us for books so far</li>
+            <li><span className="feat-check"><Icon name="check" size={16} /></span> {DEMAND.buyers} licensed buyers in {DEMAND.states.length} states have asked us for books so far</li>
             <li><span className="feat-check"><Icon name="check" size={16} /></span> Sell the whole book, or one product line or state</li>
             <li><span className="feat-check"><Icon name="check" size={16} /></span> Free valuation estimate before you list</li>
             <li><span className="feat-check"><Icon name="check" size={16} /></span> No payment until your listing is approved</li>
@@ -117,23 +117,9 @@ export default function Home() {
           <div className="text-center">
             <div className="section-tag">What selling costs</div>
             <h2 className="section-h2">A flat fee instead of <em>a cut of your sale.</em></h2>
-            <p className="section-sub center-sub">Business brokers usually charge a success fee of around 10% of the sale price. BidMyBook charges a listing fee once, and nothing when you close.</p>
+            <p className="section-sub center-sub">Here is what each way of selling a book costs the seller, on the same sale. BidMyBook charges a listing fee once, and nothing when you close.</p>
           </div>
-          <Reveal>
-            <div className="table-scroll" style={{ maxWidth: 860, margin: '44px auto 0' }}>
-              <table className="val-table">
-                <thead>
-                  <tr><th>Sale price</th><th>10% broker success fee</th><th>BidMyBook Pro listing</th><th>You keep the difference</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>$100,000</td><td>$10,000</td><td className="highlight">${PRICES.pro}</td><td>$9,701</td></tr>
-                  <tr><td>$250,000</td><td>$25,000</td><td className="highlight">${PRICES.pro}</td><td>$24,701</td></tr>
-                  <tr><td>$500,000</td><td>$50,000</td><td className="highlight">${PRICES.pro}</td><td>$49,701</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
-          <p className="table-note">A broker does more hands-on work than a marketplace: packaging, negotiating and managing the closing. If you want that service, a broker may be worth the fee. If you can run your own sale with an attorney, a flat listing keeps the money in your pocket. <Link to="/guides/ways-to-sell-your-book">Compare your options</Link>.</p>
+          <Reveal><FeeComparison /></Reveal>
         </div>
       </section>
 
@@ -185,7 +171,7 @@ export default function Home() {
               <div className="step">
                 <div className="step-num">02</div>
                 <h3>Buyers ask for an introduction</h3>
-                <p>A buyer who wants more sends a license number and a note. We check the license, the buyer subscribes to Buyer Access, and the request comes to you.</p>
+                <p>A buyer who wants more sends a license number and a note. We check the license{NOW.buyer === 0 ? '' : ', the buyer subscribes to Buyer Access,'} and the request comes to you.</p>
               </div>
               <div className="step">
                 <div className="step-num">03</div>

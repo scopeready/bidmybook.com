@@ -11,8 +11,8 @@ export function GuidesIndex() {
   return (
     <>
       <Seo
-        title="Guides to Buying and Selling an Insurance Book of Business | BidMyBook"
-        description="Sourced, plain-English guides for agents: what a Medicare book of business is worth, how to sell or buy one, deal structures, carrier transfers, and the CMS and HIPAA rules that apply."
+        title="Guides to Buying and Selling an Insurance Book of Business"
+        description="Sourced, plain-English guides for agents: what a Medicare book is worth, how to sell or buy one, deal structures, carrier transfers and the CMS rules."
         jsonLd={[
           breadcrumbLd([['Home', '/'], ['Guides', '/guides']]),
           { '@type': 'ItemList', name: 'BidMyBook guides', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: canonicalFor(`/guides/${g.slug}`) })) },
@@ -64,7 +64,7 @@ export function GuidePage() {
 
   return (
     <>
-      <Seo title={`${g.title} | BidMyBook`} description={g.description} path={path} type="article" jsonLd={ld} />
+      <Seo title={`${g.title} | BidMyBook`.length <= 60 ? `${g.title} | BidMyBook` : (g.seoTitle || g.title)} description={g.description} path={path} type="article" jsonLd={ld} />
       <header className="guide-hero">
         <div className="guide-hero-inner">
           <nav className="detail-crumb" aria-label="Breadcrumb"><Link to="/guides">Guides</Link> · {g.short}</nav>

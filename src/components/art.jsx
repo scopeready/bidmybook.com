@@ -40,7 +40,7 @@ export function HeroScene() {
     <figure className="hero-scene">
       <svg
         className="art hs" viewBox="0 0 520 560" role="img"
-        aria-label="Illustration of a sale. An anonymous example listing for a Medicare Supplement book with $85,000 a year in renewals receives three offers from licensed buyers and sells for $178,500, with a $99 listing fee and no commission."
+        aria-label="Illustration of a sale. An anonymous example listing for a Medicare Supplement book with $85,000 a year in renewals receives three example offers from licensed buyers. The seller accepts $178,500, pays a $99 listing fee and no commission. All figures are made up."
       >
         <g className="hs-book">
           <text x="20" y="22" className="art-cap">Your book</text>
@@ -79,13 +79,13 @@ export function HeroScene() {
         <g className="hs-pay">
           <text x="20" y="476" className="art-cap">Your payday</text>
           <rect x="20" y="486" width="480" height="62" rx="10" fill={G} />
-          <text x="42" y="515" fontSize="10.5" fill="#3a2c08" style={{ letterSpacing: '1.2px', textTransform: 'uppercase', fontWeight: 700 }}>Sold for</text>
+          <text x="42" y="515" fontSize="10.5" fill="#3a2c08" style={{ letterSpacing: '1.2px', textTransform: 'uppercase', fontWeight: 700 }}>Example sale price</text>
           <text x="42" y="538" className="art-serif" fontSize="23" fill="#0a0a0a">$178,500</text>
           <text x="478" y="514" textAnchor="end" fontSize="12" fill="#1c1503">Listing fee $99, paid once</text>
           <text x="478" y="533" textAnchor="end" fontSize="12" fill="#1c1503" fontWeight="700">Commission to BidMyBook $0</text>
         </g>
       </svg>
-      <figcaption>Example book and example offers, shown for illustration.</figcaption>
+      <figcaption>An illustration with made-up numbers. Buyers you approve make their offers to you directly. BidMyBook does not run an auction.</figcaption>
     </figure>
   )
 }

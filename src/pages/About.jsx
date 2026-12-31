@@ -29,7 +29,7 @@ export default function About() {
     <>
       <Seo
         title="About BidMyBook and How to Contact Us"
-        description="BidMyBook is a marketplace for buying and selling Medicare, life and P&C books of business. What we do, how we make money, what we don't do, and how to reach us."
+        description="BidMyBook is a marketplace for buying and selling Medicare, life and P&C books of business. What we do, how we make money, who runs it and how to reach us."
         jsonLd={[
           breadcrumbLd([['Home', '/'], ['About', '/about']]),
           { '@type': 'AboutPage', url: SITE_URL + '/about', about: { '@id': ORG_ID } },
@@ -121,7 +121,7 @@ export default function About() {
             <div className="pillar">
               <div className="pillar-icon"><Icon name="shield" size={26} /></div>
               <h3>People check the listings</h3>
-              <p>Every listing and every buyer request is reviewed by a person, and license numbers are checked against state records before anyone is introduced.</p>
+              <p>Every listing and every buyer request is reviewed by a person, and license numbers are checked in state and national licensing records before anyone is introduced.</p>
             </div>
           </div>
         </Reveal>

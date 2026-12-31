@@ -1,4 +1,4 @@
-import { PRICES, NOW, FOUNDING, NPN_LOOKUP_URL } from '../lib/site'
+import { PRICES, NOW, FOUNDING, NPN_LOOKUP_URL, DEMAND, FEES_CHECKED } from '../lib/site'
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { PageArt, Photo, hasPhoto } from './art'
 import { Link, useLocation } from 'react-router-dom'
@@ -215,4 +215,54 @@ export function FoundingNote({ who, className = '' }) {
 // Opens NIPR's free lookup in a new tab, so the form the agent is filling in stays open.
 export function NpnLookup() {
   return <a className="label-link" href={NPN_LOOKUP_URL} target="_blank" rel="noopener noreferrer">Find my NPN</a>
+}
+
+// Who is looking to buy, from real requests. Shown to sellers in place of made-up activity.
+export function DemandStrip({ dark = false }) {
+  return (
+    <aside className={`demand${dark ? ' demand-dark' : ''}`} aria-label="Buyers on file">
+      <div className="demand-head">
+        <strong>{DEMAND.buyers} licensed buyers</strong> have asked us for books so far, in {DEMAND.states.length} states.
+      </div>
+      <ul className="demand-lines">
+        {DEMAND.lines.map(([label, n]) => <li key={label}><span className="demand-n">{n}</span> asked about {label}</li>)}
+      </ul>
+      <div className="demand-foot">Licensed in {DEMAND.states.slice(0, -1).join(', ')} and {DEMAND.states.slice(-1)}. Some buyers asked about more than one line. Counted {DEMAND.asOf}.</div>
+    </aside>
+  )
+}
+
+// What each way of selling costs the seller on the same sale.
+const fee = (n) => '$' + Math.round(n).toLocaleString('en-US')
+export function FeeComparison({ sale = 250000 }) {
+  const rows = [
+    ['Sell to your FMO or an agency that buys books', 'No fee', fee(0), 'One buyer, who also sets the price'],
+    ['Trade-magazine classified ad', 'Free to list, $1,000 finder\u2019s fee if it sells', fee(1000), 'The fee is paid on the honor system'],
+    ['Online marketplaces that charge at closing', '3% to 5% of the sale price', `${fee(sale * 0.03)} to ${fee(sale * 0.05)}`, 'Some require escrow'],
+    ['Business broker', '8% to 12%, often with a minimum fee', `${fee(sale * 0.08)} to ${fee(sale * 0.12)}`, 'Packages the book and negotiates for you'],
+  ]
+  return (
+    <>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Table, scroll sideways to see all columns" style={{ maxWidth: 980, margin: '44px auto 0' }}>
+        <table className="val-table fee-table">
+          <thead><tr><th>Way to sell</th><th>What the seller pays</th><th>On a {fee(sale)} sale</th><th>Worth knowing</th></tr></thead>
+          <tbody>
+            {rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}
+            <tr className="fee-us"><td>BidMyBook</td><td>A flat listing fee, paid once. Nothing at closing</td><td className="highlight">{NOW.basic === 0 ? `$0 or $${NOW.pro} during the founding offer ($${PRICES.basic} or $${PRICES.pro} after)` : `$${PRICES.basic} or $${PRICES.pro}`}</td><td>You run the sale with your attorney</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="table-note">Fees are the ones each kind of service publishes, checked {FEES_CHECKED}. A lower fee is not always a better deal: an FMO buyout costs nothing but gives you one offer, and a broker does work a marketplace does not. <Link to="/guides/ways-to-sell-your-book">Compare the options and see the sources</Link>.</p>
+    </>
+  )
+}
+
+// Unchecked by default. The user's tick is recorded with the terms date.
+export function Agree({ checked, onChange, id = 'agree' }) {
+  return (
+    <label className="agree" htmlFor={id}>
+      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span>I am a licensed insurance agent or act for a licensed agency, and I agree to the <Link to="/terms" target="_blank">terms of use</Link> and <Link to="/privacy" target="_blank">privacy policy</Link>.</span>
+    </label>
+  )
 }

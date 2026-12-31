@@ -1,12 +1,12 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
-import { Seo, Modal, Icon, InitialData, useToast, NpnLookup } from '../components/ui'
+import { Seo, Modal, Icon, InitialData, useToast, NpnLookup, Agree } from '../components/ui'
 import ListingCard from '../components/ListingCard'
 import BuyerAlertForm from '../components/BuyerAlertForm'
 import { getListing, getListings, requestNda, getMyNdaRequests, getProfile } from '../lib/store'
 import { fmtMoney, fmtMult, estimateValue, BASE_MULTIPLES } from '../lib/valuation'
 import { breadcrumbLd } from '../lib/head'
-import { CONTACT_EMAIL, PRICES, FOUNDING } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, FOUNDING, TERMS_VERSION } from '../lib/site'
 import { licenseProblem } from '../lib/validate'
 import { NotFound } from './Legal'
 
@@ -23,6 +23,7 @@ export default function ListingDetail() {
   const [loaded, setLoaded] = useState(Boolean(initial && initial.some((l) => l.id === id)))
   const [open, setOpen] = useState(false)
   const [requested, setRequested] = useState(false)
+  const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', license: '', state: '', message: '' })
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
@@ -58,8 +59,9 @@ export default function ListingDetail() {
     e.preventDefault()
     if (!form.name || !form.email || !form.license) { toast('Please add your name, email and license number.', 'error'); return }
     if (licenseProblem(form.license)) { toast(licenseProblem(form.license), 'error'); return }
+    if (!agreed) { toast('Please tick the box to agree to the terms.', 'error'); return }
     setBusy(true)
-    const res = await requestNda(l, form)
+    const res = await requestNda(l, { ...form, agreedTerms: TERMS_VERSION })
     setBusy(false)
     if (!res.ok) { toast(`We couldn't send that. Please try again, or email ${CONTACT_EMAIL}.`, 'error'); return }
     setRequested(true)
@@ -273,6 +275,7 @@ export default function ListingDetail() {
             <label htmlFor="n-msg">Note to the seller (optional)</label>
             <textarea id="n-msg" value={form.message} onChange={set('message')} placeholder="Your experience, carriers you're appointed with, funding and timeline" />
           </div>
+          <Agree id="agree-intro" checked={agreed} onChange={setAgreed} />
           <button className="btn btn-gold btn-block" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send request'}</button>
         </form>
         <p className="form-fine">

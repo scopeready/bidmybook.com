@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useToast, NpnLookup } from './ui'
+import { useToast, NpnLookup, Agree } from './ui'
 import { submitBuyerAlert } from '../lib/store'
 import { PRODUCT_TYPES } from '../lib/data'
-import { CONTACT_EMAIL, PRICES, FOUNDING } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, FOUNDING, TERMS_VERSION } from '../lib/site'
 import { licenseProblem } from '../lib/validate'
 
 const SIZES = ['Any size', 'Under $50K in annual commissions', '$50K to $150K', '$150K to $500K', '$500K+']
@@ -18,6 +18,7 @@ export default function BuyerAlertForm({ preset = {}, compact = false, source = 
   })
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
+  const [agreed, setAgreed] = useState(false)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const toggleType = (key) => setF({ ...f, types: f.types.includes(key) ? f.types.filter((t) => t !== key) : [...f.types, key] })
 
@@ -25,8 +26,9 @@ export default function BuyerAlertForm({ preset = {}, compact = false, source = 
     e.preventDefault()
     if (!f.name || !f.email || !f.npn || !f.states) { toast('Please add your name, email, license number and target states.', 'error'); return }
     if (licenseProblem(f.npn)) { toast(licenseProblem(f.npn), 'error'); return }
+    if (!agreed) { toast('Please tick the box to agree to the terms.', 'error'); return }
     setBusy(true)
-    const res = await submitBuyerAlert({ ...f, source, listingCode: preset.listingCode || null })
+    const res = await submitBuyerAlert({ ...f, source, listingCode: preset.listingCode || null, agreedTerms: TERMS_VERSION })
     setBusy(false)
     if (!res.ok) { toast(`We couldn't save that. Please try again, or email ${CONTACT_EMAIL}.`, 'error'); return }
     setDone(true)
@@ -84,6 +86,7 @@ export default function BuyerAlertForm({ preset = {}, compact = false, source = 
           <input id="ba-notes" value={f.notes} onChange={set('notes')} placeholder="Funding, timeline, carriers you're appointed with" />
         </div>
       </div>
+      <Agree id="agree-buyer" checked={agreed} onChange={setAgreed} />
       <button className="btn btn-gold btn-block" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Add me to the buyer list'}</button>
       <p className="form-fine">Free. Your details go to BidMyBook only and are never shown publicly. See our <Link to="/privacy">privacy policy</Link>.</p>
     </form>

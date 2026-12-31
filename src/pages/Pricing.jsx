@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Seo, Reveal, Faq, Icon, PageHero, Price } from '../components/ui'
+import { Seo, Reveal, Faq, Icon, PageHero, Price, FeeComparison } from '../components/ui'
 import { faqLd, breadcrumbLd } from '../lib/head'
 import { PRICES, NOW, FOUNDING } from '../lib/site'
 
@@ -24,7 +24,7 @@ const FAQS = [
   ...(FOUNDING.active ? [{ q: 'What is the founding offer?', a: `While BidMyBook is new, the first ${FOUNDING.sellers} sellers whose listings are approved pay no listing fee on Basic, or $${FOUNDING.pro} instead of $${PRICES.pro} on Pro. Buyers pay nothing for introductions until ${FOUNDING.listings} books have been listed. The prices shown crossed out are what new users pay after the offer ends. Anyone who qualifies before then keeps what they were given.` }] : []),
   { q: 'Does BidMyBook take a commission on the sale?', a: `No. Sellers pay a one-time listing fee of $${PRICES.basic} or $${PRICES.pro} and buyers pay $${PRICES.buyer} a month while they are requesting introductions. There is no success fee, percentage or closing charge, so the seller keeps the full sale price.` },
   { q: 'When do I pay?', a: 'After your listing has been reviewed and approved. Submitting a listing costs nothing. We email a secure payment link once we have checked your license and confirmed the listing is ready to publish.' },
-  { q: 'Can I upgrade from Basic to Pro later?', a: `Yes. Pay the $${PRICES.pro - PRICES.basic} difference at any time and the listing moves to the top of the listings page and is emailed to matching buyers.` },
+  { q: 'Can I upgrade from Basic to Pro later?', a: `Yes. Pay the $${NOW.pro - NOW.basic} difference at any time and the listing moves to the top of the listings page and is emailed to matching buyers.` },
   { q: 'What happens after I submit a listing?', a: 'A person reviews it and checks your license, normally within one business day, and emails you any questions along with a payment link. Once you pay, the listing is published. On Pro it is also emailed to matching buyers, and we send your access code for the commission statement reader so you can check your figures against your statements. When a buyer asks for an introduction, we check their license and send the request to you to approve or decline.' },
   { q: 'Are listing fees refundable?', a: 'You pay only after your listing is approved, and the fee is not refundable once the listing is published. Pro listings are covered by the 60-day promise: if no license-checked buyer asks for an introduction in 60 days, we review the pricing with you, send the listing to matching buyers again and add 60 days to its term.' },
   { q: 'Why do buyers pay a subscription?', a: `Browsing and listing alerts are free. The $${PRICES.buyer} monthly fee applies once a buyer wants introductions to sellers. It keeps requests to people who intend to buy, which protects sellers' time, and it can be cancelled at any time.` },
@@ -36,7 +36,7 @@ export default function Pricing() {
   return (
     <>
       <Seo
-        title={`Pricing: $${PRICES.basic} to List a Book of Business, No Commission | BidMyBook`}
+        title={`Pricing: $${PRICES.basic} to List a Book, No Commission | BidMyBook`}
         description={`Sellers pay a one-time listing fee of $${PRICES.basic} or $${PRICES.pro}. Buyers browse free and pay $${PRICES.buyer} a month for introductions. No commission or success fee on any sale.`}
         jsonLd={[
           faqLd(FAQS),
@@ -133,7 +133,7 @@ export default function Pricing() {
           <h2 className="section-h2 light">What each plan includes.</h2>
         </div>
         <Reveal>
-          <div className="table-scroll">
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Table, scroll sideways to see all columns">
             <div className="ctable" role="table">
               <div className="ctable-head" role="row">
                 <div role="columnheader">Feature</div><div role="columnheader">Basic · {NOW.basic === 0 ? 'Free' : `$${NOW.basic}`}</div><div className="featured-col" role="columnheader">Pro · ${NOW.pro}</div><div role="columnheader">Buyer · {NOW.buyer === 0 ? 'Free' : `$${NOW.buyer}/mo`}</div>
@@ -154,23 +154,12 @@ export default function Pricing() {
       <section className="section white-section">
         <div className="container">
           <div className="text-center">
-            <div className="section-tag">The alternative</div>
-            <h2 className="section-h2">Flat fee compared with <em>a success fee.</em></h2>
-            <p className="section-sub center-sub">Business brokers usually charge around 10% of the sale price at closing. Here is what that comes to against a Pro listing.</p>
+            <div className="section-tag">The alternatives</div>
+            <h2 className="section-h2">What each way of selling <em>costs you.</em></h2>
+            <p className="section-sub center-sub">The same sale, five ways. We have left nothing out, including the routes that cost less than we do.</p>
           </div>
-          <div className="table-scroll" style={{ maxWidth: 860, margin: '44px auto 0' }}>
-            <table className="val-table">
-              <thead>
-                <tr><th>Sale price</th><th>10% success fee</th><th>BidMyBook Pro</th><th>Difference</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>$100,000</td><td>$10,000</td><td className="highlight">${PRICES.pro}</td><td>$9,701</td></tr>
-                <tr><td>$250,000</td><td>$25,000</td><td className="highlight">${PRICES.pro}</td><td>$24,701</td></tr>
-                <tr><td>$500,000</td><td>$50,000</td><td className="highlight">${PRICES.pro}</td><td>$49,701</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="table-note">Brokers earn their fee by packaging the book, finding buyers and negotiating for you. BidMyBook publishes your listing, checks each buyer's license number against state records and provides a standard mutual NDA form for you and the buyer to sign. You run the negotiation and closing with your own attorney. <Link to="/guides/ways-to-sell-your-book">See how the options compare</Link>.</p>
+          <FeeComparison />
+          <p className="table-note">BidMyBook publishes your listing, looks up each buyer's license number in state records and provides a standard mutual NDA form for you and the buyer to sign. You run the negotiation and closing with your own attorney.</p>
         </div>
       </section>
 
@@ -193,8 +182,8 @@ export default function Pricing() {
       </section>
 
       <section className="final-cta" style={{ padding: '90px 5%' }}>
-        <h2 style={{ fontSize: 'clamp(36px,5vw,60px)' }}>List from ${PRICES.basic}.<br />Keep the whole sale price.</h2>
-        <p>Submit your listing now and pay only once it is approved.</p>
+        <h2 style={{ fontSize: 'clamp(36px,5vw,60px)' }}>{NOW.basic === 0 ? 'List free.' : `List from $${NOW.basic}.`}<br />Keep the whole sale price.</h2>
+        <p>{NOW.basic === 0 ? `Basic is free for the first ${FOUNDING.sellers} sellers. On Pro, you pay only once your listing is approved.` : 'Submit your listing now and pay only once it is approved.'}</p>
         <div className="cta-group">
           <Link to="/sell" className="btn btn-dark">List my book</Link>
           <Link to="/buyers" className="cta-secondary">I'm looking to buy</Link>
