@@ -1046,3 +1046,5 @@ a.dl-card { text-decoration: none; display: block; }
 
 .table-scroll:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .founder-section .section-tag { color: var(--gold); }
+.filter-note { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin-top: 12px; }
+.filter-note a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); }

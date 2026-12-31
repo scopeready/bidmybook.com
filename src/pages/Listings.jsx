@@ -124,6 +124,7 @@ export default function Listings() {
                   <label htmlFor={`s-${s}`}>{s}</label>
                 </div>
               ))}
+              <p className="filter-note">Only states with a book listed appear here. Buyers and sellers in every state can use BidMyBook. <Link to="/buyers">Get an email when a book is listed in your state</Link>.</p>
             </fieldset>
             <fieldset className="filter-section">
               <legend>Annual renewal commissions</legend>
