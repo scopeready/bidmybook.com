@@ -4,7 +4,7 @@ import { Seo, Reveal, Icon, PageHero, useToast } from '../components/ui'
 import { Photo, hasPhoto } from '../components/art'
 import { submitContact } from '../lib/store'
 import { breadcrumbLd, ORG_ID } from '../lib/head'
-import { CONTACT_EMAIL, PRICES, NOW, FOUNDING, SITE_URL } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, NOW, FOUNDING, SITE_URL, OPERATOR, MAIL_ADDRESS } from '../lib/site'
 
 const FOUNDER_ID = SITE_URL + '/about#darin-weidauer'
 
@@ -140,6 +140,10 @@ export default function About() {
               <div className="contact-item">
                 <div className="ci-icon"><Icon name="mail" size={22} /></div>
                 <div><div className="ci-label">Email</div><div className="ci-value"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div><div className="ci-sub">Sellers, buyers and attorneys</div></div>
+              </div>
+              <div className="contact-item">
+                <div className="ci-icon"><Icon name="pin" size={22} /></div>
+                <div><div className="ci-label">Mail</div><div className="ci-value">{MAIL_ADDRESS}</div><div className="ci-sub">BidMyBook is operated by {OPERATOR}</div></div>
               </div>
               <div className="contact-item">
                 <div className="ci-icon"><Icon name="doc" size={22} /></div>

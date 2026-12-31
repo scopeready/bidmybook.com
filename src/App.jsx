@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import { ToastProvider, ScrollManager } from './components/ui'
 import { getProfile } from './lib/store'
-import { CONTACT_EMAIL } from './lib/site'
+import { CONTACT_EMAIL, OPERATOR, MAIL_ADDRESS } from './lib/site'
 import Home from './pages/Home'
 import Listings from './pages/Listings'
 import ListingDetail from './pages/ListingDetail'
@@ -107,6 +107,7 @@ function Footer() {
       </div>
       <div className="footer-bottom">
         <div>© {new Date().getFullYear()} BidMyBook. All rights reserved.</div>
+        <address className="footer-address">BidMyBook is operated by {OPERATOR}, {MAIL_ADDRESS}</address>
       </div>
       <p className="footer-legal">
         BidMyBook is a listing marketplace. It is not a broker, a party to any sale, a law firm or an insurance agency, and nothing on this site is legal, tax, financial or insurance advice. Listing figures are supplied by sellers and are not audited. Transfers of insurance business depend on state law, carrier policy and your contracts, and each party is responsible for meeting its own privacy and regulatory obligations. Have an attorney review any transaction.
