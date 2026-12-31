@@ -2,8 +2,7 @@
 export const SITE_URL = 'https://www.bidmybook.com'
 export const SITE_NAME = 'BidMyBook'
 export const CONTACT_EMAIL = 'hello@bidmybook.com'
-// The business that owns and runs BidMyBook, and its mailing address.
-export const OPERATOR = 'ECOS Insurance Solutions'
+// BidMyBook is its own business. Its mailing address:
 export const MAIL_ADDRESS = '6760 Buckskin Ave, Las Vegas, NV 89108'
 export const PRICES = { basic: 99, pro: 299, buyer: 79 }
 // Founding-member offer. Set active to false to return to the standard prices above.

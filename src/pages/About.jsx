@@ -4,7 +4,7 @@ import { Seo, Reveal, Icon, PageHero, useToast } from '../components/ui'
 import { Photo, hasPhoto } from '../components/art'
 import { submitContact } from '../lib/store'
 import { breadcrumbLd, ORG_ID } from '../lib/head'
-import { CONTACT_EMAIL, PRICES, NOW, FOUNDING, SITE_URL, OPERATOR, MAIL_ADDRESS } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, NOW, FOUNDING, SITE_URL, MAIL_ADDRESS } from '../lib/site'
 
 const FOUNDER_ID = SITE_URL + '/about#darin-weidauer'
 
@@ -93,7 +93,7 @@ export default function About() {
           <Reveal className="story-text">
             <div className="section-tag">Who runs it</div>
             <h2>Run by a working <em>agency owner.</em></h2>
-            <p>BidMyBook is owned and run by Darin Weidauer. He is the founder of <a href="https://www.ecosinsurancesolutions.com/" target="_blank" rel="noopener">ECOS Insurance Solutions</a>, an independent agency that serves Medicare, life and annuity clients in 17 states.</p>
+            <p>BidMyBook is owned and run by Darin Weidauer. He is the founder of <a href="https://www.ecosinsurancesolutions.com/" target="_blank" rel="noopener">ECOS Insurance Solutions</a>, an independent agency that serves Medicare, life and annuity clients in 17 states. BidMyBook is its own business, separate from the agency.</p>
             <p>Darin is a gerontologist with a master's in long-term care from the USC Leonard Davis School of Gerontology, an MBA from Pepperdine University, and a master's in dispute resolution from the Straus Institute at Pepperdine's law school. He served 22 years in the U.S. Air Force, taught at Loyola Marymount University, and is a Registered Social Security Analyst.</p>
             <p>He also built <a href="https://www.myecos360.com/about/darin-weidauer/" target="_blank" rel="noopener">MyECOS360</a>, the operating framework his agency runs on, and wrote <em>Retire With Confidence: The Medicare Guide</em>.</p>
             <p>He holds the same kind of license as the agents who use this site. When a seller describes a book by carrier mix, retention and commissions, the person reading it knows what those numbers mean.</p>
@@ -143,7 +143,7 @@ export default function About() {
               </div>
               <div className="contact-item">
                 <div className="ci-icon"><Icon name="pin" size={22} /></div>
-                <div><div className="ci-label">Mail</div><div className="ci-value">{MAIL_ADDRESS}</div><div className="ci-sub">BidMyBook is operated by {OPERATOR}</div></div>
+                <div><div className="ci-label">Mail</div><div className="ci-value">{MAIL_ADDRESS}</div><div className="ci-sub">BidMyBook mailing address</div></div>
               </div>
               <div className="contact-item">
                 <div className="ci-icon"><Icon name="doc" size={22} /></div>

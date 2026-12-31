@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Seo, PageHero } from '../components/ui'
 import { breadcrumbLd } from '../lib/head'
-import { CONTACT_EMAIL, PRICES, FOUNDING, OPERATOR, MAIL_ADDRESS } from '../lib/site'
+import { CONTACT_EMAIL, PRICES, FOUNDING, MAIL_ADDRESS } from '../lib/site'
 import { NDA_VERSION, NDA_DATE, NDA_NOTICE, NDA_INTRO, NDA_SECTIONS, NDA_SIGNATURE_FIELDS } from '../content/nda'
 
 const UPDATED = 'December 31, 2026'
@@ -31,7 +31,7 @@ export function Terms() {
       />
       <LegalPage tag="Legal" title="Terms of use" intro="The rules for using BidMyBook, written to be read.">
         <h2>1. A marketplace, not an adviser</h2>
-        <p>BidMyBook.com ("BidMyBook," "we," "us") is owned and operated by {OPERATOR}, {MAIL_ADDRESS}. It is a listing marketplace that connects sellers and buyers of insurance books of business. We do not provide legal, financial, tax or insurance advice, and we are not a broker, escrow agent or party to any sale. Have any transaction reviewed by your own licensed legal and financial professionals.</p>
+        <p>BidMyBook.com ("BidMyBook," "we," "us") is an independent business with its mailing address at {MAIL_ADDRESS}. It is a listing marketplace that connects sellers and buyers of insurance books of business. We do not provide legal, financial, tax or insurance advice, and we are not a broker, escrow agent or party to any sale. Have any transaction reviewed by your own licensed legal and financial professionals.</p>
 
         <h2>2. Your responsibilities</h2>
         <p>Sellers are responsible for the accuracy and completeness of what they submit. Buyers are responsible for their own due diligence before entering into any transaction. Both parties are responsible for complying with state and federal law, carrier contracts and CMS requirements that apply to license status, agent-of-record changes, commissions and client data.</p>
@@ -75,7 +75,7 @@ export function Terms() {
 
         <h2>13. How you agree, changes and contact</h2>
         <p>You agree to these terms when you tick the agreement box on a listing, buyer registration, introduction request or account form. We keep the date of the terms you agreed to with your submission. BidMyBook is for licensed insurance professionals acting in the course of business, not for personal or household use.</p>
-        <p>We may update these terms and will change the date above when we do. If a change is material, we will also post a notice on the site and email registered users before it takes effect. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <Link to="/about#contact">contact form</Link>. By mail: {OPERATOR}, {MAIL_ADDRESS}.</p>
+        <p>We may update these terms and will change the date above when we do. If a change is material, we will also post a notice on the site and email registered users before it takes effect. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <Link to="/about#contact">contact form</Link>. By mail: BidMyBook, {MAIL_ADDRESS}.</p>
       </LegalPage>
     </>
   )
@@ -127,7 +127,7 @@ export function Privacy() {
         <p>BidMyBook is for licensed insurance professionals. It is not directed to children, and we do not knowingly collect information from anyone under 18.</p>
 
         <h2>Who we are</h2>
-        <p>BidMyBook is owned and operated by {OPERATOR}. Mail reaches us at {MAIL_ADDRESS}, and email at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        <p>BidMyBook is an independent business. Mail reaches us at {MAIL_ADDRESS}, and email at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
         <h2>Keeping and deleting it</h2>
         <p>We keep submissions for as long as they are needed for the purpose you gave them and for our records. To see, correct or delete your information, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
